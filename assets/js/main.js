@@ -114,12 +114,12 @@
   if (demo) {
     var demoPlay = demo.querySelector('.process__play');
     var timeline = [
-      { stage: 'identify', duration: 2500 },
-      { stage: 'plan', duration: 1900 },
-      { stage: 'collect', duration: 3800 },
-      { stage: 'shred', duration: 1900 },
-      { stage: 'pulp', duration: 1900 },
-      { stage: 'discharge', duration: 3000 }
+      { stage: 'identify', duration: 1250 },
+      { stage: 'plan', duration: 950 },
+      { stage: 'collect', duration: 1900 },
+      { stage: 'shred', duration: 950 },
+      { stage: 'pulp', duration: 950 },
+      { stage: 'discharge', duration: 1500 }
     ];
     var stageIndex = 0;
     var demoTimer = null;
