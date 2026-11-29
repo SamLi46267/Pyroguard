@@ -740,3 +740,126 @@ ul { margin: 0; padding: 0; list-style: none; }
   .process.is-animated .process__scene *,
   .process.is-animated .process__chamber::before { animation: none !important; }
 }
+
+/* Process illustration */
+.process__scene {
+  background:
+    linear-gradient(90deg, rgba(7, 25, 23, .82), rgba(7, 25, 23, .48)),
+    url("../img/hero-1.jpg") center 42% / cover;
+}
+.process__scene::after {
+  content: "ILLUSTRATIVE PROCESS";
+  position: absolute;
+  top: 7%;
+  left: 4%;
+  color: rgba(255, 255, 255, .72);
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.process__ground {
+  inset: 78% 0 0;
+  background: linear-gradient(180deg, #28372d, #101f1c);
+  border-top: 2px solid #728969;
+}
+.process__route {
+  position: absolute;
+  left: 6%;
+  right: 7%;
+  top: 80%;
+  border-top: 1px dashed rgba(220, 237, 197, .5);
+}
+.process__robot {
+  transition: transform .8s ease;
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .35));
+}
+.process__shell {
+  inset: 16% 8% 17%;
+  border: 2px solid #9da9a3;
+  border-radius: 13% 15% 5% 5%;
+  background: linear-gradient(150deg, #d9dfda, #8e9b95 55%, #52645e);
+  box-shadow: inset 0 -8px 0 rgba(22, 45, 37, .25);
+}
+.process__shell span {
+  color: #243a32;
+}
+.process__sensor {
+  z-index: 1;
+  border-color: #bacbc4;
+  background: linear-gradient(90deg, #8aefb8 22%, #263f39 24%);
+  box-shadow: 0 0 14px rgba(122, 235, 170, .45);
+}
+.process__chamber {
+  inset: 39% 14% 13% 19%;
+  border: 2px solid #c0d2c5;
+  border-radius: 5px;
+  background: rgba(20, 39, 30, .93);
+}
+.process__chamber::before { display: none; }
+.process__material {
+  position: absolute;
+  inset: 48% 4% 4%;
+  border-radius: 40% 35% 4px 4px;
+  background: #bd824a;
+  opacity: 0;
+}
+.process__rotor {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  top: 17%;
+  left: 38%;
+  border: 3px dashed #d4e0c4;
+  border-radius: 50%;
+  opacity: 0;
+}
+.process__intake, .process__outlet {
+  position: absolute;
+  bottom: 22%;
+  width: 14%;
+  height: 21%;
+  background: #43564d;
+  border: 2px solid #a5b5a8;
+}
+.process__intake { left: 0; transform: skew(-18deg); border-radius: 4px 0 0 4px; }
+.process__outlet { right: 0; transform: skew(18deg); border-radius: 0 4px 4px 0; }
+.process__track {
+  border-width: 6px;
+  border-color: #182720;
+  background:
+    radial-gradient(circle at 18% 50%, #8b9c91 0 10%, #33493d 11% 15%, transparent 16%),
+    radial-gradient(circle at 50% 50%, #8b9c91 0 10%, #33493d 11% 15%, transparent 16%),
+    radial-gradient(circle at 82% 50%, #8b9c91 0 10%, #33493d 11% 15%, transparent 16%),
+    repeating-linear-gradient(90deg, #34483b 0 4%, #111d17 4% 6%);
+}
+.process__scan {
+  background: linear-gradient(110deg, transparent, rgba(143, 244, 175, .65));
+  filter: drop-shadow(0 0 8px #94efb3);
+}
+.process__leaves { z-index: 1; }
+.process__leaves i { box-shadow: inset 2px -2px 0 rgba(90, 49, 19, .3); }
+.process__spray {
+  background: repeating-linear-gradient(160deg, #cce59c 0 3px, transparent 3px 12px);
+}
+.process[data-stage="shred"] .process__material,
+.process[data-stage="pulp"] .process__material,
+.process[data-stage="discharge"] .process__material,
+.process[data-stage="shred"] .process__rotor,
+.process[data-stage="pulp"] .process__rotor { opacity: 1; }
+.process[data-stage="pulp"] .process__material,
+.process[data-stage="discharge"] .process__material { background: #9cb773; }
+.process.is-animated:is([data-stage="shred"], [data-stage="pulp"]) .process__rotor {
+  animation: process-rotate 1.5s linear infinite;
+}
+.process.is-animated[data-stage="collect"] .process__track {
+  animation: process-track .5s linear infinite;
+}
+.process.is-animated[data-stage="pulp"] .process__material {
+  animation: process-pulp 1.3s ease-in-out infinite alternate;
+}
+@keyframes process-rotate { to { transform: rotate(360deg); } }
+@keyframes process-track { to { background-position: 0 0, 0 0, 0 0, -22px 0; } }
+@keyframes process-pulp { to { transform: scaleY(.72); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) {
+  .process__robot { transition: none; }
+}

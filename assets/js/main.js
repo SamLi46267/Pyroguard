@@ -162,7 +162,8 @@
       step.addEventListener('click', function () {
         stopPlayback('Play demo');
         finished = false;
-        demo.classList.remove('is-paused');
+        demo.classList.remove('is-paused', 'is-animated');
+        void demo.offsetWidth;
         demo.classList.add('is-animated');
         showStage(i);
       });
