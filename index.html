@@ -211,9 +211,10 @@
     <div class="process" id="process-demo" data-stage="identify">
       <figure class="process__scene" aria-hidden="true">
         <div class="process__ground"></div>
-        <div class="process__route"></div>
+        <div class="process__route"><i></i><i></i><i></i></div>
         <div class="process__scan"></div>
         <div class="process__leaves"><i></i><i></i><i></i><i></i></div>
+        <div class="process__target"></div>
         <div class="process__robot">
           <div class="process__sensor"></div>
           <div class="process__shell">
@@ -231,6 +232,7 @@
       <div class="process__controls" hidden>
         <div class="process__steps" role="group" aria-label="Demonstration steps">
           <button type="button" data-stage="identify" aria-pressed="true">Identify</button>
+          <button type="button" data-stage="plan" aria-pressed="false">Plan route</button>
           <button type="button" data-stage="collect" aria-pressed="false">Collect</button>
           <button type="button" data-stage="shred" aria-pressed="false">Shred</button>
           <button type="button" data-stage="pulp" aria-pressed="false">Pulp</button>
@@ -242,11 +244,15 @@
       <div class="process__captions">
         <article data-stage="identify">
           <h3>Identify dry leaf litter</h3>
-          <p>PyroGuard uses AI to recognize accumulations of dry leaves and plan its route.</p>
+          <p>PyroGuard scans the forest floor and uses AI to locate a pile of dry leaves ahead.</p>
+        </article>
+        <article data-stage="plan">
+          <h3>Plan a route to the leaf pile</h3>
+          <p>With the pile located, PyroGuard plots a route from its current position to the leaves. The dashed line shows the planned approach.</p>
         </article>
         <article data-stage="collect">
           <h3>Collect the leaves</h3>
-          <p>The tracked robot moves across the forest floor and gathers dry leaves into its intake.</p>
+          <p>The tracked robot follows the planned route, then draws the leaves into its intake.</p>
         </article>
         <article data-stage="shred">
           <h3>Shred the leaves</h3>
