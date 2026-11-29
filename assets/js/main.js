@@ -109,6 +109,83 @@
     nums.forEach(function (n) { n.textContent = n.getAttribute('data-count'); });
   }
 
+  /* ---------- how it works ---------- */
+  var demo = document.getElementById('process-demo');
+  if (demo) {
+    var controls = demo.querySelector('.process__controls');
+    var steps = [].slice.call(controls.querySelectorAll('[data-stage]'));
+    var captions = demo.querySelector('.process__captions');
+    var descriptions = [].slice.call(captions.children);
+    var demoPlay = controls.querySelector('.process__play');
+    var stageDuration = 4500;
+    var stageIndex = 0;
+    var demoTimer = null;
+    var deadline = 0;
+    var remaining = stageDuration;
+    var finished = false;
+
+    function showStage(index) {
+      stageIndex = index;
+      remaining = stageDuration;
+      demo.dataset.stage = steps[index].dataset.stage;
+      steps.forEach(function (step, i) {
+        step.setAttribute('aria-pressed', String(i === index));
+        descriptions[i].hidden = i !== index;
+      });
+    }
+
+    function stopPlayback(label) {
+      clearTimeout(demoTimer);
+      demoTimer = null;
+      demoPlay.textContent = label;
+      captions.setAttribute('aria-live', 'polite');
+    }
+
+    function playStage() {
+      deadline = performance.now() + remaining;
+      demoTimer = setTimeout(function () {
+        if (stageIndex === steps.length - 1) {
+          finished = true;
+          stopPlayback('Replay demo');
+          return;
+        }
+        showStage(stageIndex + 1);
+        playStage();
+      }, remaining);
+    }
+
+    showStage(0);
+    captions.setAttribute('aria-live', 'polite');
+    controls.hidden = false;
+
+    steps.forEach(function (step, i) {
+      step.addEventListener('click', function () {
+        stopPlayback('Play demo');
+        finished = false;
+        demo.classList.remove('is-paused');
+        demo.classList.add('is-animated');
+        showStage(i);
+      });
+    });
+
+    demoPlay.addEventListener('click', function () {
+      if (demoTimer !== null) {
+        remaining = Math.max(0, deadline - performance.now());
+        demo.classList.add('is-paused');
+        stopPlayback('Resume demo');
+        return;
+      }
+
+      captions.setAttribute('aria-live', 'off');
+      if (finished) showStage(0);
+      finished = false;
+      demo.classList.add('is-animated');
+      demo.classList.remove('is-paused');
+      demoPlay.textContent = 'Pause demo';
+      playStage();
+    });
+  }
+
   /* ---------- film ---------- */
   var film = document.querySelector('.film');
   var video = document.getElementById('promo');

@@ -40,6 +40,7 @@
       <a class="is-active" href="#top">Home</a>
       <a href="#about">About us</a>
       <a href="#advantages">Products &amp; Services</a>
+      <a href="#how-it-works">How it works</a>
       <a href="#press">Press</a>
       <a href="#team">Team Members</a>
       <a href="#contact">Contact</a>
@@ -194,6 +195,69 @@
         <h3>IoT Management Platform</h3>
         <span class="adv__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section section--soft" id="how-it-works" aria-labelledby="process-title">
+  <div class="container">
+    <div class="sec-title centered">
+      <h2 id="process-title">How PyroGuard Works</h2>
+      <span class="rule"></span>
+      <p class="sec-title__lead">From dry leaf litter to pulp in one pass.</p>
+    </div>
+
+    <div class="process" id="process-demo" data-stage="identify">
+      <figure class="process__scene" aria-hidden="true">
+        <div class="process__ground"></div>
+        <div class="process__scan"></div>
+        <div class="process__leaves"><i></i><i></i><i></i><i></i></div>
+        <div class="process__robot">
+          <div class="process__sensor"></div>
+          <div class="process__shell">
+            <span>PYROGUARD</span>
+            <div class="process__chamber"></div>
+          </div>
+          <div class="process__track"></div>
+        </div>
+        <div class="process__spray"></div>
+        <div class="process__deposit"></div>
+      </figure>
+
+      <div class="process__controls" hidden>
+        <div class="process__steps" role="group" aria-label="Demonstration steps">
+          <button type="button" data-stage="identify" aria-pressed="true">Identify</button>
+          <button type="button" data-stage="collect" aria-pressed="false">Collect</button>
+          <button type="button" data-stage="shred" aria-pressed="false">Shred</button>
+          <button type="button" data-stage="pulp" aria-pressed="false">Pulp</button>
+          <button type="button" data-stage="discharge" aria-pressed="false">Discharge</button>
+        </div>
+        <button type="button" class="process__play">Play demo</button>
+      </div>
+
+      <div class="process__captions">
+        <article data-stage="identify">
+          <h3>Identify dry leaf litter</h3>
+          <p>PyroGuard uses AI to recognize accumulations of dry leaves and plan its route.</p>
+        </article>
+        <article data-stage="collect">
+          <h3>Collect the leaves</h3>
+          <p>The tracked robot moves across the forest floor and gathers dry leaves into its intake.</p>
+        </article>
+        <article data-stage="shred">
+          <h3>Shred the leaves</h3>
+          <p>Inside the robot, the collected leaves are broken into smaller pieces.</p>
+        </article>
+        <article data-stage="pulp">
+          <h3>Process the shredded leaves into pulp</h3>
+          <p>PyroGuard turns the shredded material into a moist pulp on site.</p>
+        </article>
+        <article data-stage="discharge">
+          <h3>Discharge the pulp</h3>
+          <p>The robot returns the processed pulp to the forest floor, reducing the buildup of dry fuel and helping the material break down into compost.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
