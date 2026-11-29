@@ -229,43 +229,9 @@
         <div class="process__deposit"></div>
       </figure>
 
-      <div class="process__controls" hidden>
-        <div class="process__steps" role="group" aria-label="Demonstration steps">
-          <button type="button" data-stage="identify" aria-pressed="true">Identify</button>
-          <button type="button" data-stage="plan" aria-pressed="false">Plan route</button>
-          <button type="button" data-stage="collect" aria-pressed="false">Collect</button>
-          <button type="button" data-stage="shred" aria-pressed="false">Shred</button>
-          <button type="button" data-stage="pulp" aria-pressed="false">Pulp</button>
-          <button type="button" data-stage="discharge" aria-pressed="false">Discharge</button>
-        </div>
-        <button type="button" class="process__play">Play demo</button>
-      </div>
-
-      <div class="process__captions">
-        <article data-stage="identify">
-          <h3>Identify dry leaf litter</h3>
-          <p>PyroGuard scans the forest floor and uses AI to locate a pile of dry leaves ahead.</p>
-        </article>
-        <article data-stage="plan">
-          <h3>Plan a route to the leaf pile</h3>
-          <p>With the pile located, PyroGuard plots a route from its current position to the leaves. The dashed line shows the planned approach.</p>
-        </article>
-        <article data-stage="collect">
-          <h3>Collect the leaves</h3>
-          <p>The tracked robot follows the planned route, then draws the leaves into its intake.</p>
-        </article>
-        <article data-stage="shred">
-          <h3>Shred the leaves</h3>
-          <p>Inside the robot, the collected leaves are broken into smaller pieces.</p>
-        </article>
-        <article data-stage="pulp">
-          <h3>Process the shredded leaves into pulp</h3>
-          <p>PyroGuard turns the shredded material into a moist pulp on site.</p>
-        </article>
-        <article data-stage="discharge">
-          <h3>Discharge the pulp</h3>
-          <p>The robot returns the processed pulp to the forest floor, reducing the buildup of dry fuel and helping the material break down into compost.</p>
-        </article>
+      <div class="process__footer">
+        <p id="process-summary">PyroGuard scans for dry leaves, plots a route to the pile, and follows it to collect the leaves. It shreds them into smaller pieces, turns them into moist pulp, and returns the pulp to the forest floor.</p>
+        <button type="button" class="process__play" aria-describedby="process-summary" hidden>Play animation</button>
       </div>
     </div>
   </div>

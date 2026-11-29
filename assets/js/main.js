@@ -112,41 +112,39 @@
   /* ---------- how it works ---------- */
   var demo = document.getElementById('process-demo');
   if (demo) {
-    var controls = demo.querySelector('.process__controls');
-    var steps = [].slice.call(controls.querySelectorAll('[data-stage]'));
-    var captions = demo.querySelector('.process__captions');
-    var descriptions = [].slice.call(captions.children);
-    var demoPlay = controls.querySelector('.process__play');
-    var stageDuration = 4500;
+    var demoPlay = demo.querySelector('.process__play');
+    var timeline = [
+      { stage: 'identify', duration: 2500 },
+      { stage: 'plan', duration: 1900 },
+      { stage: 'collect', duration: 3800 },
+      { stage: 'shred', duration: 1900 },
+      { stage: 'pulp', duration: 1900 },
+      { stage: 'discharge', duration: 3000 }
+    ];
     var stageIndex = 0;
     var demoTimer = null;
     var deadline = 0;
-    var remaining = stageDuration;
+    var remaining = timeline[0].duration;
     var finished = false;
 
     function showStage(index) {
       stageIndex = index;
-      remaining = stageDuration;
-      demo.dataset.stage = steps[index].dataset.stage;
-      steps.forEach(function (step, i) {
-        step.setAttribute('aria-pressed', String(i === index));
-        descriptions[i].hidden = i !== index;
-      });
+      remaining = timeline[index].duration;
+      demo.dataset.stage = timeline[index].stage;
     }
 
     function stopPlayback(label) {
       clearTimeout(demoTimer);
       demoTimer = null;
       demoPlay.textContent = label;
-      captions.setAttribute('aria-live', 'polite');
     }
 
     function playStage() {
       deadline = performance.now() + remaining;
       demoTimer = setTimeout(function () {
-        if (stageIndex === steps.length - 1) {
+        if (stageIndex === timeline.length - 1) {
           finished = true;
-          stopPlayback('Replay demo');
+          stopPlayback('Replay animation');
           return;
         }
         showStage(stageIndex + 1);
@@ -154,35 +152,21 @@
       }, remaining);
     }
 
-    showStage(0);
-    captions.setAttribute('aria-live', 'polite');
-    controls.hidden = false;
-
-    steps.forEach(function (step, i) {
-      step.addEventListener('click', function () {
-        stopPlayback('Play demo');
-        finished = false;
-        demo.classList.remove('is-paused', 'is-animated');
-        void demo.offsetWidth;
-        demo.classList.add('is-animated');
-        showStage(i);
-      });
-    });
+    demoPlay.hidden = false;
 
     demoPlay.addEventListener('click', function () {
       if (demoTimer !== null) {
         remaining = Math.max(0, deadline - performance.now());
         demo.classList.add('is-paused');
-        stopPlayback('Resume demo');
+        stopPlayback('Resume animation');
         return;
       }
 
-      captions.setAttribute('aria-live', 'off');
       if (finished) showStage(0);
       finished = false;
       demo.classList.add('is-animated');
       demo.classList.remove('is-paused');
-      demoPlay.textContent = 'Pause demo';
+      demoPlay.textContent = 'Pause animation';
       playStage();
     });
   }
