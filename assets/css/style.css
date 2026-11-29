@@ -677,16 +677,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: repeating-linear-gradient(160deg, #c5d68e 0 5px, #748f54 5px 11px);
 }
 
-.process.is-animated[data-stage="identify"] .process__scan { animation: process-scan 0.688s ease-in-out 2; }
-.process.is-animated[data-stage="identify"] .process__target { animation: process-detect 0.219s 0.875s ease-out both; }
-.process.is-animated[data-stage="plan"] .process__route { animation: process-plot 1.063s ease-out both; }
-.process.is-animated[data-stage="collect"] .process__robot { animation: process-approach 1.625s ease-in-out both; }
-.process.is-animated[data-stage="collect"] .process__leaves { animation: process-intake 0.688s 1.625s ease-in both; }
+.process.is-animated[data-stage="identify"] .process__scan { animation: process-scan 0.764s ease-in-out 2; }
+.process.is-animated[data-stage="identify"] .process__target { animation: process-detect 0.243s 0.972s ease-out both; }
+.process.is-animated[data-stage="plan"] .process__route { animation: process-plot 1.181s ease-out both; }
+.process.is-animated[data-stage="collect"] .process__robot { animation: process-approach 1.806s ease-in-out both; }
+.process.is-animated[data-stage="collect"] .process__leaves { animation: process-intake 0.764s 1.806s ease-in both; }
 .process.is-animated:is([data-stage="shred"], [data-stage="pulp"]) .process__chamber::before {
-  animation: process-material 0.438s linear 4;
+  animation: process-material 0.487s linear 4;
 }
-.process.is-animated[data-stage="discharge"] .process__spray { animation: process-discharge 0.594s ease-out 3; }
-.process.is-animated[data-stage="discharge"] .process__deposit { animation: process-deposit 0.938s ease-out both; }
+.process.is-animated[data-stage="discharge"] .process__spray { animation: process-discharge 0.66s ease-out 3; }
+.process.is-animated[data-stage="discharge"] .process__deposit { animation: process-deposit 1.042s ease-out both; }
 .process.is-animated.is-paused .process__scene *,
 .process.is-animated.is-paused .process__chamber::before { animation-play-state: paused; }
 
@@ -867,13 +867,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .process[data-stage="pulp"] .process__material,
 .process[data-stage="discharge"] .process__material { background: #9cb773; }
 .process.is-animated:is([data-stage="shred"], [data-stage="pulp"]) .process__rotor {
-  animation: process-rotate 0.938s linear infinite;
+  animation: process-rotate 1.042s linear infinite;
 }
 .process.is-animated[data-stage="collect"] .process__track {
-  animation: process-track 0.325s linear 5;
+  animation: process-track 0.361s linear 5;
 }
 .process.is-animated[data-stage="pulp"] .process__material {
-  animation: process-pulp 0.813s ease-in-out infinite alternate;
+  animation: process-pulp 0.903s ease-in-out infinite alternate;
 }
 @keyframes process-rotate { to { transform: rotate(360deg); } }
 @keyframes process-track { to { background-position: 0 0, 0 0, 0 0, -22px 0; } }
