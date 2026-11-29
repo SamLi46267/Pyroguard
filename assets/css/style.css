@@ -610,13 +610,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 4px;
   background: #273639;
 }
-.process__chamber::before {
-  content: "";
-  position: absolute;
-  inset: 18% 8%;
-  border-radius: 3px;
-  opacity: 0;
-}
 .process__scan {
   position: absolute;
   inset: 36% calc(100% - var(--route-start) - 3%) 22% 6%;
@@ -668,27 +661,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .process:is([data-stage="plan"], [data-stage="collect"]) .process__route,
 .process[data-stage="discharge"] :is(.process__spray, .process__deposit) { opacity: 1; }
 .process:is([data-stage="identify"], [data-stage="plan"]) .process__robot { left: var(--route-start); }
-.process[data-stage="shred"] .process__chamber::before {
-  opacity: 1;
-  background: repeating-linear-gradient(130deg, #f4ba72 0 4px, transparent 4px 10px);
-}
-.process[data-stage="pulp"] .process__chamber::before {
-  opacity: 1;
-  background: repeating-linear-gradient(160deg, #c5d68e 0 5px, #748f54 5px 11px);
-}
 
 .process.is-animated[data-stage="identify"] .process__scan { animation: process-scan 0.764s ease-in-out 2; }
 .process.is-animated[data-stage="identify"] .process__target { animation: process-detect 0.243s 0.972s ease-out both; }
 .process.is-animated[data-stage="plan"] .process__route { animation: process-plot 1.181s ease-out both; }
 .process.is-animated[data-stage="collect"] .process__robot { animation: process-approach 1.806s ease-in-out both; }
 .process.is-animated[data-stage="collect"] .process__leaves { animation: process-intake 0.764s 1.806s ease-in both; }
-.process.is-animated:is([data-stage="shred"], [data-stage="pulp"]) .process__chamber::before {
-  animation: process-material 0.487s linear 4;
-}
 .process.is-animated[data-stage="discharge"] .process__spray { animation: process-discharge 0.66s ease-out 3; }
 .process.is-animated[data-stage="discharge"] .process__deposit { animation: process-deposit 1.042s ease-out both; }
-.process.is-animated.is-paused .process__scene *,
-.process.is-animated.is-paused .process__chamber::before { animation-play-state: paused; }
+.process.is-animated.is-paused .process__scene[aria-hidden] * { animation-play-state: paused; }
 
 @keyframes process-scan { 50% { transform: rotate(9deg); opacity: .42; } }
 @keyframes process-detect { from { transform: scale(1.3); opacity: 0; } }
@@ -697,8 +678,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   to { clip-path: inset(-10px); }
 }
 @keyframes process-approach { from { left: var(--route-start); } }
-@keyframes process-intake { to { transform: translate(93%, -75%) scale(.25); opacity: 0; } }
-@keyframes process-material { to { background-position: 14px 0; } }
+@keyframes process-intake {
+  45% { transform: translate(54%, -33%) rotate(-14deg) scale(.72); }
+  78% { opacity: 1; }
+  100% { transform: translate(126%, -110%) rotate(20deg) scale(.25); opacity: 0; }
+}
 @keyframes process-discharge { from { transform: scale(.08); opacity: .3; } }
 @keyframes process-deposit { from { transform: scaleX(.1); opacity: 0; } }
 
@@ -731,8 +715,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .process__footer { flex-direction: column; align-items: flex-start; padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .process.is-animated .process__scene *,
-  .process.is-animated .process__chamber::before { animation: none !important; }
+  .process.is-animated .process__scene * { animation: none !important; }
 }
 
 /* Process illustration */
@@ -813,7 +796,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 5px;
   background: rgba(20, 39, 30, .93);
 }
-.process__chamber::before { display: none; }
 .process__material {
   position: absolute;
   inset: 48% 4% 4%;
@@ -821,16 +803,71 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: #bd824a;
   opacity: 0;
 }
-.process__rotor {
+.process__blades {
   position: absolute;
-  width: 24%;
+  width: 29%;
   aspect-ratio: 1;
-  top: 17%;
-  left: 38%;
-  border: 3px dashed #d4e0c4;
-  border-radius: 50%;
+  left: 21%;
+  top: 48%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(circle, #30434a 0 12%, transparent 14%),
+    conic-gradient(#f3f8fc, #9dadb7, #f3f8fc, #9dadb7, #f3f8fc);
+  clip-path: polygon(0 24%, 35% 34%, 45% 20%, 76% 0, 66% 35%, 80% 45%, 100% 76%, 65% 66%, 55% 80%, 24% 100%, 34% 65%, 20% 55%);
   opacity: 0;
 }
+.process__water {
+  position: absolute;
+  inset: 0 8% 11% 43%;
+  border-top: 3px solid #75d6ff;
+  opacity: 0;
+}
+.process__water i {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 56%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(#bcefff 0 3px, transparent 3px 5px);
+  transform-origin: top;
+  rotate: var(--spray-angle, 0deg);
+}
+.process__water i:nth-child(1) { left: 18%; --spray-angle: 18deg; }
+.process__water i:nth-child(2) { left: 45%; }
+.process__water i:nth-child(3) { left: 72%; --spray-angle: -18deg; }
+.process__brush {
+  position: absolute;
+  z-index: 1;
+  left: -7%;
+  bottom: 3%;
+  width: 19%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #faf1d7 0 9%, #8b8066 10% 21%, #e9d8a8 23% 35%, transparent 36%),
+    repeating-conic-gradient(#ded4b5 0deg 9deg, transparent 9deg 20deg);
+  box-shadow: inset 0 0 0 1px rgba(239, 221, 170, .3);
+}
+.process__mechanism {
+  position: absolute;
+  top: 15%;
+  left: 4%;
+  right: 4%;
+  z-index: 2;
+}
+.process__mechanism span {
+  display: none;
+  width: fit-content;
+  border-left: 3px solid #9ee7b1;
+  padding: 3px 8px;
+  background: #102820;
+  color: #fff;
+  font-size: clamp(11px, 1.55vw, 17px);
+  font-weight: 700;
+}
+.process[data-stage="collect"] [data-mechanism="collect"],
+.process[data-stage="shred"] [data-mechanism="shred"],
+.process[data-stage="pulp"] [data-mechanism="pulp"] { display: block; }
 .process__intake, .process__outlet {
   position: absolute;
   bottom: 22%;
@@ -862,12 +899,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .process[data-stage="shred"] .process__material,
 .process[data-stage="pulp"] .process__material,
 .process[data-stage="discharge"] .process__material,
-.process[data-stage="shred"] .process__rotor,
-.process[data-stage="pulp"] .process__rotor { opacity: 1; }
+.process[data-stage="shred"] .process__blades,
+.process[data-stage="pulp"] .process__water { opacity: 1; }
+.process[data-stage="shred"] .process__material {
+  background: radial-gradient(ellipse at center, #f4ba72 25%, transparent 38%) 0 0 / 8px 5px, #81532f;
+}
 .process[data-stage="pulp"] .process__material,
 .process[data-stage="discharge"] .process__material { background: #9cb773; }
-.process.is-animated:is([data-stage="shred"], [data-stage="pulp"]) .process__rotor {
-  animation: process-rotate 1.042s linear infinite;
+.process.is-animated[data-stage="collect"] .process__brush {
+  animation: process-brush 0.25s linear infinite;
+}
+.process.is-animated[data-stage="shred"] .process__blades {
+  animation: process-rotate .42s linear infinite;
+}
+.process.is-animated[data-stage="pulp"] .process__water i {
+  animation: process-water .34s linear infinite;
 }
 .process.is-animated[data-stage="collect"] .process__track {
   animation: process-track 0.361s linear 5;
@@ -876,6 +922,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   animation: process-pulp 0.903s ease-in-out infinite alternate;
 }
 @keyframes process-rotate { to { transform: rotate(360deg); } }
+@keyframes process-brush { to { transform: rotate(-360deg); } }
+@keyframes process-water { to { background-position-y: 5px; } }
 @keyframes process-track { to { background-position: 0 0, 0 0, 0 0, -22px 0; } }
 @keyframes process-pulp { to { transform: scaleY(.72); transform-origin: bottom; } }
 @media (prefers-reduced-motion: reduce) {

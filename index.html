@@ -219,18 +219,28 @@
           <div class="process__sensor"></div>
           <div class="process__shell">
             <span>PYROGUARD</span>
-            <div class="process__chamber"><span class="process__material"></span><span class="process__rotor"></span></div>
+            <div class="process__chamber">
+              <span class="process__material"></span>
+              <span class="process__blades"></span>
+              <span class="process__water"><i></i><i></i><i></i></span>
+            </div>
           </div>
           <div class="process__intake"></div>
           <div class="process__outlet"></div>
           <div class="process__track"></div>
+          <div class="process__brush"></div>
         </div>
         <div class="process__spray"></div>
         <div class="process__deposit"></div>
+        <div class="process__mechanism">
+          <span data-mechanism="collect">Stiff brush collector</span>
+          <span data-mechanism="shred">Shredding blades</span>
+          <span data-mechanism="pulp">Internal water spray</span>
+        </div>
       </figure>
 
       <div class="process__footer">
-        <p id="process-summary">PyroGuard scans for dry leaves, plots a route to the pile, and follows it to collect the leaves. It shreds them into smaller pieces, turns them into moist pulp, and returns the pulp to the forest floor.</p>
+        <p id="process-summary">PyroGuard scans for dry leaves and follows a planned route to the pile. A rotating stiff brush at the front sweeps leaves into the intake. Inside, blades shred the leaves, then a water spray moistens the shreds into pulp. The robot returns the pulp to the forest floor.</p>
         <button type="button" class="process__play" aria-describedby="process-summary" hidden>Play animation</button>
       </div>
     </div>
