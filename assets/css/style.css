@@ -901,7 +901,7 @@ button:focus-visible .flipper__track {
 }
 .line-mask > span {
   display: inline-block;
-  transition: transform 0.95s var(--expo-out), opacity 0.72s ease;
+  transition: transform 1.05s var(--expo-out), opacity 0.82s ease;
   will-change: transform, opacity;
 }
 .js-motion [data-line-reveal]:not(.is-in) .line-mask > span {
@@ -910,7 +910,7 @@ button:focus-visible .flipper__track {
 }
 
 .reveal {
-  transition: opacity 0.78s var(--expo-out), transform 0.78s var(--expo-out);
+  transition: opacity 0.88s var(--expo-out), transform 0.88s var(--expo-out);
   will-change: opacity, transform;
 }
 .js-motion .reveal:not(.is-in) {
@@ -929,7 +929,7 @@ button:focus-visible .flipper__track {
 }
 .curtain img {
   transform: scale(1);
-  transition: transform 1.05s var(--expo-out);
+  transition: transform 1.12s var(--expo-out);
   will-change: transform;
 }
 .js-motion .curtain:not(.is-in) img {
@@ -944,7 +944,7 @@ button:focus-visible .flipper__track {
   background: var(--lichen);
   transform-origin: bottom center;
   transform: scaleY(0);
-  transition: transform 0.92s var(--expo-out);
+  transition: transform 1.0s var(--expo-out);
   pointer-events: none;
   z-index: 3;
 }
@@ -1706,21 +1706,23 @@ button:focus-visible .flipper__track {
   color: var(--cream-muted);
 }
 
-/* ---------- Footer & Contact (#contact — Oryzo Ember-Leaf Particle Canvas) ---------- */
+/* ---------- Site-Wide Ambient Flowing Leaves & Hover Spotlight ---------- */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---------- Footer & Contact (#contact) ---------- */
 .footer {
   position: relative;
   background: var(--obsidian);
   color: var(--cream);
   overflow: hidden;
   padding: clamp(72px, 8vw, 112px) 0 0;
-}
-.footer-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
 }
 .footer > .container {
   position: relative;
@@ -2023,6 +2025,7 @@ button:focus-visible .flipper__track {
   }
   .dossier__panel { transform: none !important; }
   .dossier__sweep,
-  .film__play::before { animation: none !important; display: none !important; }
+  .film__play::before,
+  .ambient-canvas { animation: none !important; display: none !important; }
   .flipper__track { transition: none !important; }
 }

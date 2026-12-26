@@ -1,11 +1,11 @@
 /* =========================================================
-   PyroGuard Forest Bot — 6-Stage 3D Cutaway + Canvas 2D FX
-   Drives the Blender Cycles cutaway robot over the Cycles
-   woodland floor with dynamic camera zooms, sub-pixel anchor
-   aligned FX (scan cone, route spline, brush sweep, shredder
-   blades, pressurized water mist, parabolic pulp discharge),
-   autoplay (>= 0.2 visible), looping, Pause/Replay, hidden-tab
-   pause, and prefers-reduced-motion fallbacks.
+   PyroGuard Forest Bot — 6-Stage 3/4 Perspective 3D Cutaway
+   Synced to exact perspective anchors projected from Blender
+   Cycles (process_anchors.json). Renders 3D-extruded spinning
+   8-tooth shredder blades inside the bright aluminum cavity,
+   matte fibrous non-liquid leaf puree & compost pellets,
+   dynamic clamped camera zooms, autoplay (>= 0.35 visible),
+   looping, Pause/Replay, hidden-tab pause, and reduced-motion.
    ========================================================= */
 (function () {
   'use strict';
@@ -28,70 +28,77 @@
   var reducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Exact normalized anchors projected from Blender OrthoCam (process_anchors.json) */
+  /* Exact normalized 3/4 perspective anchors projected from Blender PerspCutCam */
   var ANCHORS = {
-    sensor: { x: 0.1823, y: 0.3000 },
-    brushUpper: { x: 0.1226, y: 0.4774 },
-    brushLower: { x: 0.1226, y: 0.6323 },
-    intake: { x: 0.1581, y: 0.5903 },
-    bladeLeft: { x: 0.3581, y: 0.5194 },
-    bladeRight: { x: 0.4419, y: 0.5194 },
-    chamberTL: { x: 0.2484, y: 0.3968 },
-    chamberBR: { x: 0.7129, y: 0.6161 },
-    nozzles: [
-      { x: 0.5258, y: 0.4871 },
-      { x: 0.5903, y: 0.4871 },
-      { x: 0.6548, y: 0.4871 }
+    sensor: { x: 0.2332, y: 0.2979 },
+    brushUpper: { x: 0.1575, y: 0.4676 },
+    brushLower: { x: 0.1605, y: 0.6018 },
+    brushRear: { x: 0.7808, y: 0.5864 },
+    intake: { x: 0.1949, y: 0.5629 },
+    bladeLeft: { x: 0.3580, y: 0.5107 },
+    bladeRight: { x: 0.4480, y: 0.5184 },
+    bladeRx: 0.0447,
+    bladeRy: 0.0920,
+    chamberPoly: [
+      { x: 0.2213, y: 0.4338 },
+      { x: 0.6741, y: 0.4677 },
+      { x: 0.6716, y: 0.6905 },
+      { x: 0.2251, y: 0.6416 }
     ],
-    chuteExit: { x: 0.9065, y: 0.5710 },
-    trackBottom: { x: 0.4677, y: 0.7310 }
+    nozzles: [
+      { x: 0.5115, y: 0.4975 },
+      { x: 0.5704, y: 0.5023 },
+      { x: 0.6304, y: 0.5071 }
+    ],
+    chuteExit: { x: 0.9353, y: 0.5983 },
+    trackBottom: { x: 0.4215, y: 0.7859 }
   };
 
-  var BOT_START_LEFT = 55; /* % of scene width */
-  var BOT_END_LEFT = 11;   /* % of scene width */
+  var BOT_START_LEFT = 54; /* % of scene width */
+  var BOT_END_LEFT = 10;   /* % of scene width */
 
   var timeline = [
     {
       stage: 'identify',
       label: 'Identify',
-      duration: 1900,
+      duration: 1950,
       spec: 'YOLOv11 optical scan · leaf pile detection',
-      desc: 'PyroGuard scans the forest floor with its onboard vision sensor to separate dry leaf piles from terrain.'
+      desc: 'PyroGuard scans the sunlit forest floor with its onboard vision sensor to separate golden dry leaf piles from terrain.'
     },
     {
       stage: 'plan',
       label: 'Plan',
-      duration: 1450,
+      duration: 1500,
       spec: 'Autonomous route plotting · 30° slope-aware',
       desc: 'The navigation module plots a direct, slope-aware approach path toward the detected leaf accumulation.'
     },
     {
       stage: 'collect',
       label: 'Collect',
-      duration: 2750,
-      spec: 'Stiff rotary brush · front intake sweep',
-      desc: 'Dual tank tracks advance to the pile while the twin white rotary brushes sweep dry leaves cleanly into the intake.'
+      duration: 2800,
+      spec: 'Dual-side rotary brushes · front intake sweep',
+      desc: 'Dual tank tracks climb to the pile while the symmetric stiff white rotary brushes sweep dry yellow leaves into the intake.'
     },
     {
       stage: 'shred',
       label: 'Shred',
-      duration: 1850,
-      spec: 'Dual 8-tooth blades · dry leaf maceration',
-      desc: 'Inside the sealed cutaway chamber, counter-rotating steel blades shred collected flammable leaves into fine fragments.'
+      duration: 2050,
+      spec: 'Dual 8-tooth alloy blades · dry leaf shredding',
+      desc: 'Inside the bright aluminum-alloy chamber, counter-rotating 8-tooth blades shred dry flammable leaves into fine fragments.'
     },
     {
       stage: 'pulp',
       label: 'Pulp',
-      duration: 1850,
-      spec: 'Pressurized water mist · fire-retardant slurry',
-      desc: 'Three brass nozzles spray pressurized water mist over the shredded debris, transforming dry fuel into dense wet pulp.'
+      duration: 2000,
+      spec: 'Light water mist · dense fibrous leaf puree',
+      desc: 'Three brass nozzles mist the shredded leaves just enough to bind them into thick, matte, non-liquid fibrous compost mash.'
     },
     {
       stage: 'discharge',
       label: 'Discharge',
-      duration: 2400,
-      spec: 'On-site pulp ejection · organic compost',
-      desc: 'The rear chute returns moist leaf pulp directly to the forest floor, cutting ignition risk and speeding composting.'
+      duration: 2450,
+      spec: 'Extruded compost pellets · on-site return',
+      desc: 'The rear chute ejects solid extruded leaf-puree clumps directly to the forest floor, removing ignition fuel and feeding the soil.'
     }
   ];
 
@@ -119,53 +126,66 @@
   var chamberShreds = [];
   var dustPuffs = [];
   var mistDrops = [];
-  var pulpDrops = [];
+  var pulpClumps = [];
+  var mashFlecks = [];
   var i;
 
-  var LEAF_COLORS = ['#b55d1c', '#d87e2e', '#8f4419', '#e5a344', '#6e3716'];
+  var GOLD_LEAVES = ['#d49c1a', '#e3b82b', '#b87612', '#f0cb42', '#9e5e0c'];
   for (i = 0; i < 36; i++) {
     intakeLeaves.push({
       seed: i * 0.37,
       offsetX: (Math.random() - 0.5) * 0.11,
       offsetY: (Math.random() - 0.5) * 0.05,
-      size: 4 + Math.random() * 6,
+      size: 4.5 + Math.random() * 6,
       spin: (Math.random() - 0.5) * 8,
-      color: LEAF_COLORS[i % LEAF_COLORS.length]
+      color: GOLD_LEAVES[i % GOLD_LEAVES.length]
     });
   }
-  for (i = 0; i < 44; i++) {
+  for (i = 0; i < 46; i++) {
     chamberShreds.push({
       angle: Math.random() * Math.PI * 2,
-      radius: 0.18 + Math.random() * 0.78,
-      speed: 2.2 + Math.random() * 3.8,
-      size: 2.5 + Math.random() * 4.5,
+      radius: 0.16 + Math.random() * 0.80,
+      speed: 2.8 + Math.random() * 4.4,
+      size: 2.8 + Math.random() * 4.5,
       phase: Math.random() * Math.PI * 2,
-      color: LEAF_COLORS[i % LEAF_COLORS.length]
+      color: GOLD_LEAVES[i % GOLD_LEAVES.length]
     });
   }
   for (i = 0; i < 18; i++) {
     dustPuffs.push({
       phase: i / 18,
       driftY: Math.random() * 0.04,
-      size: 5 + Math.random() * 11
+      size: 5 + Math.random() * 10
     });
   }
   for (i = 0; i < 42; i++) {
     mistDrops.push({
       nozzle: i % 3,
       phase: Math.random(),
-      spread: (Math.random() - 0.5) * 0.85,
-      speed: 1.4 + Math.random() * 1.1,
-      size: 1.5 + Math.random() * 2.5
+      spread: (Math.random() - 0.5) * 0.82,
+      speed: 1.5 + Math.random() * 1.1,
+      size: 1.2 + Math.random() * 2.0
     });
   }
-  for (i = 0; i < 50; i++) {
-    pulpDrops.push({
-      phase: i / 50,
-      vxFactor: 0.76 + Math.random() * 0.56,
-      vyFactor: 0.78 + Math.random() * 0.44,
-      size: 3 + Math.random() * 5.2,
+  for (i = 0; i < 38; i++) {
+    pulpClumps.push({
+      phase: i / 38,
+      vxFactor: 0.72 + Math.random() * 0.58,
+      vyFactor: 0.82 + Math.random() * 0.42,
+      size: 3.4 + Math.random() * 4.6,
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 7,
       shade: Math.random()
+    });
+  }
+  for (i = 0; i < 48; i++) {
+    mashFlecks.push({
+      u: 0.04 + Math.random() * 0.92,
+      v: Math.random(),
+      w: 2.2 + Math.random() * 4.2,
+      h: 1.1 + Math.random() * 2.0,
+      ang: (Math.random() - 0.5) * 1.6,
+      tone: i % 3
     });
   }
 
@@ -184,11 +204,13 @@
   function lerp(a, b, t) {
     return a + (b - a) * t;
   }
-  function lerpHexColor(rgbA, rgbB, t) {
-    var r = Math.round(lerp(rgbA[0], rgbB[0], t));
-    var g = Math.round(lerp(rgbA[1], rgbB[1], t));
-    var b = Math.round(lerp(rgbA[2], rgbB[2], t));
-    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  function lerpRgb(rgbA, rgbB, t) {
+    return (
+      'rgb(' +
+      Math.round(lerp(rgbA[0], rgbB[0], t)) + ',' +
+      Math.round(lerp(rgbA[1], rgbB[1], t)) + ',' +
+      Math.round(lerp(rgbA[2], rgbB[2], t)) + ')'
+    );
   }
 
   function cumulativeBefore(idx) {
@@ -199,19 +221,17 @@
 
   function resizeCanvas() {
     if (!cameraEl || !canvas || !ctx) return;
-    var rect = cameraEl.getBoundingClientRect();
-    /* Use unscaled layout dimensions so FX stay pixel-locked through CSS camera zooms */
-    var w = Math.max(1, cameraEl.offsetWidth || Math.round(rect.width) || 960);
-    var h = Math.max(1, cameraEl.offsetHeight || Math.round(rect.height) || 405);
+    var w = Math.max(1, cameraEl.offsetWidth || 960);
+    var h = Math.max(1, cameraEl.offsetHeight || 405);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cw = w;
     ch = h;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lastCamKey = '';
   }
 
-  /* Compute exact robot box inside unscaled .process__camera coordinates */
   function getBotRect(leftPct, yOffsetPx) {
     var bw = botWrap ? botWrap.offsetWidth : cw * 0.38;
     var bh = bw * 0.5;
@@ -228,9 +248,24 @@
     };
   }
 
+  function traceChamberQuad(bot) {
+    var cp = ANCHORS.chamberPoly;
+    var p0 = pt(bot, cp[0]);
+    var p1 = pt(bot, cp[1]);
+    var p2 = pt(bot, cp[2]);
+    var p3 = pt(bot, cp[3]);
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.lineTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.closePath();
+    return [p0, p1, p2, p3];
+  }
+
   var lastCamKey = '';
 
-  function applyCamera(stage, bot) {
+  function applyCamera(stage) {
     if (!cameraEl) return;
     if (reducedMotion) {
       if (lastCamKey !== 'reduced') {
@@ -250,8 +285,9 @@
     var fx = 0.5;
     var fy = 0.55;
     var endBot = getBotRect(BOT_END_LEFT, 0);
-    var chCenterFx = (endBot.x + (ANCHORS.chamberTL.x + ANCHORS.chamberBR.x) * 0.5 * endBot.w) / cw;
-    var chCenterFy = (endBot.y + (ANCHORS.chamberTL.y + ANCHORS.chamberBR.y) * 0.5 * endBot.h) / ch;
+    var cp = ANCHORS.chamberPoly;
+    var chCenterFx = (endBot.x + (cp[0].x + cp[1].x + cp[2].x + cp[3].x) * 0.25 * endBot.w) / cw;
+    var chCenterFy = (endBot.y + (cp[0].y + cp[1].y + cp[2].y + cp[3].y) * 0.25 * endBot.h) / ch;
 
     if (stage === 'identify') {
       scale = 1.0;
@@ -267,12 +303,12 @@
       fy = 0.68;
     } else if (stage === 'shred') {
       scale = isCompact ? 1.38 : 1.54;
-      fx = clamp(chCenterFx, 0.18, 0.65);
-      fy = clamp(chCenterFy, 0.45, 0.82);
+      fx = clamp(chCenterFx, 0.16, 0.65);
+      fy = clamp(chCenterFy, 0.45, 0.84);
     } else if (stage === 'pulp') {
-      scale = isCompact ? 1.44 : 1.62;
-      fx = clamp(chCenterFx + 0.04, 0.20, 0.68);
-      fy = clamp(chCenterFy, 0.45, 0.82);
+      scale = isCompact ? 1.44 : 1.60;
+      fx = clamp(chCenterFx + 0.04, 0.18, 0.68);
+      fy = clamp(chCenterFy, 0.45, 0.84);
     } else if (stage === 'discharge') {
       scale = 1.05;
       fx = 0.52;
@@ -294,15 +330,158 @@
 
   function setButtonLabel() {
     if (!playBtn) return;
-    if (playing) {
-      playBtn.textContent = 'Pause animation';
-    } else if (finishedHold) {
-      playBtn.textContent = 'Play again';
-    } else if (stageIndex > 0 || stageElapsed > 0) {
-      playBtn.textContent = 'Resume animation';
-    } else {
-      playBtn.textContent = 'Play animation';
+    if (playing) playBtn.textContent = 'Pause animation';
+    else if (finishedHold) playBtn.textContent = 'Play again';
+    else if (stageIndex > 0 || stageElapsed > 0) playBtn.textContent = 'Resume animation';
+    else playBtn.textContent = 'Play animation';
+  }
+
+  /* 3D-extruded machined 8-tooth shredder blade foreshortened to match 3/4 perspective */
+  function drawBlade3D(cx, cy, rx, ry, angle, spinFast) {
+    var teeth = 8;
+    var rIn = 0.72;
+    var rOut = 1.04;
+    var depthX = Math.max(2.5, rx * 0.18);
+    var depthY = Math.max(1.0, ry * 0.04);
+
+    function traceGear(ox, oy) {
+      ctx.beginPath();
+      for (var k = 0; k < teeth; k++) {
+        var baseA = angle + (k / teeth) * Math.PI * 2;
+        var step = (Math.PI * 2) / teeth;
+        var a0 = baseA;
+        var a1 = baseA + step * 0.24;
+        var a2 = baseA + step * 0.44;
+        var a3 = baseA + step * 0.62;
+        var x0 = ox + Math.cos(a0) * rx * rIn;
+        var y0 = oy + Math.sin(a0) * ry * rIn;
+        var x1 = ox + Math.cos(a1) * rx * rOut;
+        var y1 = oy + Math.sin(a1) * ry * rOut;
+        var x2 = ox + Math.cos(a2) * rx * rOut * 0.96;
+        var y2 = oy + Math.sin(a2) * ry * rOut * 0.96;
+        var x3 = ox + Math.cos(a3) * rx * rIn;
+        var y3 = oy + Math.sin(a3) * ry * rIn;
+        if (k === 0) ctx.moveTo(x0, y0);
+        else ctx.lineTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.lineTo(x3, y3);
+      }
+      ctx.closePath();
     }
+
+    ctx.save();
+    /* Extruded rear metallic bevel */
+    traceGear(cx - depthX, cy - depthY);
+    ctx.fillStyle = '#47505a';
+    ctx.fill();
+
+    /* Bright brushed-aluminum alloy front face */
+    traceGear(cx, cy);
+    var grad = ctx.createRadialGradient(cx - rx * 0.22, cy - ry * 0.25, 1, cx, cy, ry * 1.15);
+    grad.addColorStop(0, '#f4f7fb');
+    grad.addColorStop(0.55, '#c2cbd4');
+    grad.addColorStop(1, '#79838e');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.0, rx * 0.045);
+    ctx.strokeStyle = '#333b44';
+    ctx.stroke();
+
+    /* Fast-spin metallic highlight arcs during Shred stage */
+    if (spinFast && !reducedMotion) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, ry / Math.max(0.01, rx));
+      ctx.rotate(angle * 1.6);
+      for (var s = 0; s < 4; s++) {
+        var sa = (s / 4) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx * 0.98, sa, sa + 0.56);
+        ctx.strokeStyle = s % 2 === 0 ? 'rgba(255, 255, 255, 0.72)' : 'rgba(233, 231, 120, 0.55)';
+        ctx.lineWidth = Math.max(1.8, rx * 0.14);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /* Central drive collar & retaining bolt */
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx * 0.30, ry * 0.30, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#2d343c';
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#e5ebf2';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx * 0.13, ry * 0.13, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#eef2f6';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* Dense matte fibrous non-liquid leaf mash mound clipped strictly inside angled 3D chamber */
+  function drawFibrousPuree(bot, fillLevel, greenMix) {
+    var cp = ANCHORS.chamberPoly;
+    var p0 = pt(bot, cp[0]);
+    var p1 = pt(bot, cp[1]);
+    var p2 = pt(bot, cp[2]);
+    var p3 = pt(bot, cp[3]);
+    var level = clamp(fillLevel, 0.08, 0.62);
+
+    var baseCol = lerpRgb([184, 134, 30], [92, 124, 52], greenMix);
+    var ridgeCol = lerpRgb([218, 174, 56], [124, 156, 70], greenMix);
+    var darkFleck = lerpRgb([118, 76, 16], [58, 78, 30], greenMix);
+    var lightFleck = lerpRgb([238, 206, 98], [164, 186, 96], greenMix);
+
+    ctx.save();
+    traceChamberQuad(bot);
+    ctx.clip();
+
+    var segs = 14;
+    ctx.beginPath();
+    ctx.moveTo(p3.x - 2, p3.y + 4);
+    for (var s = 0; s <= segs; s++) {
+      var u = s / segs;
+      var bx = lerp(p3.x, p2.x, u);
+      var by = lerp(p3.y, p2.y, u);
+      var topX = lerp(p0.x, p1.x, u);
+      var topY = lerp(p0.y, p1.y, u);
+      /* Coarse bumpy organic silhouette — zero glossy sine-wave liquid ripples */
+      var bump = 0.78 + 0.22 * Math.sin(u * 13.7 + 0.8) + 0.14 * Math.cos(u * 23.1);
+      var hFrac = level * bump * (0.72 + 0.28 * Math.sin(u * Math.PI));
+      var px = lerp(bx, topX, hFrac);
+      var py = lerp(by, topY, hFrac);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(p2.x + 2, p2.y + 4);
+    ctx.closePath();
+    ctx.fillStyle = baseCol;
+    ctx.fill();
+
+    /* Matte shaded upper ridge crest */
+    ctx.lineWidth = Math.max(1.2, bot.h * 0.012);
+    ctx.strokeStyle = ridgeCol;
+    ctx.stroke();
+
+    /* Organic fibrous crumb flecks across the mash body */
+    for (var f = 0; f < mashFlecks.length; f++) {
+      var fl = mashFlecks[f];
+      var fx = lerp(p3.x, p2.x, fl.u);
+      var fyBot = lerp(p3.y, p2.y, fl.u);
+      var fyTop = lerp(p0.y, p1.y, fl.u);
+      var fy = lerp(fyBot, fyTop, fl.v * level * 0.82);
+      var sc = clamp(cw / 960, 0.45, 1.15);
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(fl.ang);
+      ctx.fillStyle = fl.tone === 0 ? darkFleck : (fl.tone === 1 ? lightFleck : '#7a5a26');
+      ctx.globalAlpha = fl.tone === 2 ? 0.45 : 0.78;
+      ctx.fillRect(-fl.w * sc * 0.5, -fl.h * sc * 0.5, fl.w * sc, fl.h * sc);
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   function drawCornerBrackets(x, y, w, h, len, color, alpha, scalePulse) {
@@ -328,51 +507,38 @@
     ctx.restore();
   }
 
-  function drawSpinBlur(cx, cy, r, t, speed, bladeCount, color, alpha) {
+  function drawBrushBlur(cx, cy, rx, ry, t, speed, color, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
+    ctx.scale(1, ry / Math.max(0.01, rx));
     ctx.rotate(t * speed);
-    for (var k = 0; k < bladeCount; k++) {
-      var a0 = (k / bladeCount) * Math.PI * 2;
+    for (var k = 0; k < 4; k++) {
+      var a0 = (k / 4) * Math.PI * 2;
       ctx.beginPath();
-      ctx.arc(0, 0, r, a0, a0 + 0.52);
+      ctx.arc(0, 0, rx, a0, a0 + 0.52);
       ctx.strokeStyle = color;
-      ctx.globalAlpha = alpha * (k % 2 === 0 ? 1 : 0.65);
-      ctx.lineWidth = Math.max(2, r * 0.22);
+      ctx.globalAlpha = alpha * (k % 2 === 0 ? 1 : 0.6);
+      ctx.lineWidth = Math.max(1.6, rx * 0.22);
       ctx.stroke();
     }
     ctx.restore();
   }
 
-  function drawSlurryPool(bot, progress, greenMix) {
-    var tl = pt(bot, ANCHORS.chamberTL);
-    var br = pt(bot, ANCHORS.chamberBR);
-    var x = tl.x + 2;
-    var w = Math.max(10, br.x - tl.x - 4);
-    var maxH = Math.max(8, (br.y - tl.y) * 0.44);
-    var poolH = maxH * clamp(progress, 0.08, 1);
-    var baseY = br.y - 2;
-    var fill = lerpHexColor([142, 81, 34], [116, 156, 70], greenMix);
-    var topHi = lerpHexColor([214, 146, 72], [186, 222, 122], greenMix);
-
+  /* Irregular matte compost pellet/clump polygon (non-liquid extruded fiber) */
+  function drawClump(x, y, sz, rot, color) {
     ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(x, baseY);
-    for (var sx = 0; sx <= 16; sx++) {
-      var u = sx / 16;
-      var wx = x + u * w;
-      var wave = Math.sin(u * Math.PI * 4 + stageElapsed * 0.008) * (greenMix > 0.1 ? 3.0 : 1.4);
-      ctx.lineTo(wx, baseY - poolH + wave);
-    }
-    ctx.lineTo(x + w, baseY);
+    ctx.moveTo(-sz * 0.9, -sz * 0.35);
+    ctx.lineTo(-sz * 0.25, -sz * 0.72);
+    ctx.lineTo(sz * 0.78, -sz * 0.45);
+    ctx.lineTo(sz * 0.95, sz * 0.22);
+    ctx.lineTo(sz * 0.18, sz * 0.68);
+    ctx.lineTo(-sz * 0.72, sz * 0.42);
     ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.globalAlpha = 0.88;
     ctx.fill();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = topHi;
-    ctx.globalAlpha = 0.72;
-    ctx.stroke();
     ctx.restore();
   }
 
@@ -383,6 +549,7 @@
     var item = timeline[stageIndex];
     var p = clamp(stageElapsed / item.duration, 0, 1);
     var sec = stageElapsed / 1000;
+    var pScale = clamp(cw / 960, 0.40, 1.25);
 
     var leftPct = BOT_END_LEFT;
     var yOff = 0;
@@ -394,13 +561,13 @@
       var moveP = easeInOut(clamp(p / 0.74, 0, 1));
       leftPct = lerp(BOT_START_LEFT, BOT_END_LEFT, moveP);
       if (p < 0.74 && !reducedMotion) {
-        yOff = Math.sin(sec * 24) * 1.6;
-        rotDeg = -0.6 + Math.sin(sec * 12) * 0.4;
+        yOff = Math.sin(sec * 24) * 1.5;
+        rotDeg = -0.55 + Math.sin(sec * 12) * 0.35;
       }
     } else if (item.stage === 'shred' && !reducedMotion) {
-      yOff = Math.sin(sec * 65) * 0.85;
+      yOff = Math.sin(sec * 62) * 0.8;
     } else if (item.stage === 'pulp' && !reducedMotion) {
-      yOff = Math.sin(sec * 42) * 0.45;
+      yOff = Math.sin(sec * 38) * 0.4;
     }
 
     if (botWrap) {
@@ -410,7 +577,7 @@
     }
 
     var bot = getBotRect(leftPct, yOff);
-    applyCamera(item.stage, bot);
+    applyCamera(item.stage);
 
     var sensor = pt(bot, ANCHORS.sensor);
     var brushU = pt(bot, ANCHORS.brushUpper);
@@ -418,24 +585,34 @@
     var intake = pt(bot, ANCHORS.intake);
     var bladeL = pt(bot, ANCHORS.bladeLeft);
     var bladeR = pt(bot, ANCHORS.bladeRight);
-    var chTL = pt(bot, ANCHORS.chamberTL);
-    var chBR = pt(bot, ANCHORS.chamberBR);
+    var bRx = ANCHORS.bladeRx * bot.w;
+    var bRy = ANCHORS.bladeRy * bot.h;
     var chute = pt(bot, ANCHORS.chuteExit);
     var trackB = pt(bot, ANCHORS.trackBottom);
 
-    /* Leaf pile zone on the left forest floor */
+    /* Leaf pile zone on the golden forest floor */
     var pileX = cw * 0.015;
     var pileW = cw * 0.19;
-    var pileY = ch * 0.65;
-    var pileH = ch * 0.21;
+    var pileY = ch * 0.63;
+    var pileH = ch * 0.22;
+
+    /* ---- Always render crisp 3D-extruded 8-tooth blades on the bright Blender axles ---- */
+    var bladeSpeed = item.stage === 'shred' ? 14.5 : (item.stage === 'pulp' ? 3.5 : 1.15);
+    var bladeSpin = reducedMotion ? 0.35 : sec * bladeSpeed;
+    ctx.save();
+    traceChamberQuad(bot);
+    ctx.clip();
+    drawBlade3D(bladeL.x, bladeL.y, bRx, bRy, bladeSpin, item.stage === 'shred');
+    drawBlade3D(bladeR.x, bladeR.y, bRx, bRy, -bladeSpin + 0.39, item.stage === 'shred');
+    ctx.restore();
 
     /* ---- STAGE 01: IDENTIFY ---- */
     if (item.stage === 'identify') {
       var sweep = reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(sec * 4.2);
       var grad = ctx.createLinearGradient(sensor.x, sensor.y, pileX + pileW * 0.5, pileY + pileH);
-      grad.addColorStop(0, 'rgba(233, 231, 120, 0.48)');
-      grad.addColorStop(0.65, 'rgba(233, 231, 120, 0.16)');
-      grad.addColorStop(1, 'rgba(220, 80, 0, 0.08)');
+      grad.addColorStop(0, 'rgba(233, 231, 120, 0.55)');
+      grad.addColorStop(0.65, 'rgba(233, 231, 120, 0.22)');
+      grad.addColorStop(1, 'rgba(220, 80, 0, 0.10)');
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(sensor.x, sensor.y);
@@ -445,31 +622,24 @@
       ctx.fillStyle = grad;
       ctx.fill();
 
-      /* Sweeping laser scanline */
       var scanT = reducedMotion ? 0.55 : (sec * 0.9) % 1;
-      var sx1 = lerp(sensor.x, pileX + pileW * 0.04, scanT);
-      var sy1 = lerp(sensor.y, pileY + pileH * 0.18, scanT);
-      var sx2 = lerp(sensor.x, pileX + pileW * 1.02, scanT);
-      var sy2 = lerp(sensor.y, pileY + pileH * 1.02, scanT);
-      ctx.strokeStyle = 'rgba(233, 231, 120, 0.92)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(233, 231, 120, 0.96)';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(sx1, sy1);
-      ctx.lineTo(sx2, sy2);
+      ctx.moveTo(lerp(sensor.x, pileX + pileW * 0.04, scanT), lerp(sensor.y, pileY + pileH * 0.18, scanT));
+      ctx.lineTo(lerp(sensor.x, pileX + pileW * 1.02, scanT), lerp(sensor.y, pileY + pileH * 1.02, scanT));
       ctx.stroke();
 
-      /* Sensor eye flare */
-      ctx.fillStyle = 'rgba(233, 231, 120, 0.95)';
+      ctx.fillStyle = '#e9e778';
       ctx.beginPath();
       ctx.arc(sensor.x, sensor.y, Math.max(3, bot.w * 0.011), 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      if (p > 0.25 || reducedMotion) {
-        var lockA = reducedMotion ? 1 : clamp((p - 0.25) / 0.25, 0, 1);
+      if (p > 0.22 || reducedMotion) {
+        var lockA = reducedMotion ? 1 : clamp((p - 0.22) / 0.24, 0, 1);
         var lockS = reducedMotion ? 1 : lerp(1.22, 1.0, easeOutCubic(lockA));
         drawCornerBrackets(pileX, pileY, pileW, pileH, Math.max(12, cw * 0.018), '#dc5000', lockA, lockS);
-
         var tagFont = Math.max(9.5, Math.round(cw * 0.01));
         ctx.save();
         ctx.font = '600 ' + tagFont + 'px "JetBrains Mono", ui-monospace, monospace';
@@ -478,7 +648,7 @@
         var lx = pileX + 4;
         var ly = pileY - tagFont - 12;
         ctx.globalAlpha = lockA;
-        ctx.fillStyle = 'rgba(16, 9, 4, 0.90)';
+        ctx.fillStyle = 'rgba(16, 9, 4, 0.88)';
         ctx.fillRect(lx, ly, tw + 14, tagFont + 8);
         ctx.fillStyle = '#e9e778';
         ctx.fillText(label, lx + 7, ly + tagFont + 1);
@@ -488,25 +658,24 @@
 
     /* ---- STAGE 02: PLAN ---- */
     if (item.stage === 'plan') {
-      drawCornerBrackets(pileX, pileY, pileW, pileH, Math.max(12, cw * 0.018), '#e9e778', 0.65, 1.0);
-      var routeStartX = bot.x + bot.w * 0.08;
+      drawCornerBrackets(pileX, pileY, pileW, pileH, Math.max(12, cw * 0.018), '#e9e778', 0.85, 1.0);
+      var routeStartX = bot.x + bot.w * 0.14;
       var routeEndX = pileX + pileW * 0.86;
-      var routeY = ch * 0.86;
+      var routeY = ch * 0.87;
       var prog = reducedMotion ? 1 : easeOutCubic(clamp(p / 0.72, 0, 1));
       var curEndX = lerp(routeStartX, routeEndX, prog);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(233, 231, 120, 0.92)';
-      ctx.lineWidth = Math.max(2.2, cw * 0.0024);
+      ctx.strokeStyle = '#dc5000';
+      ctx.lineWidth = Math.max(2.6, cw * 0.0028);
       ctx.setLineDash([10, 8]);
-      ctx.lineDashOffset = reducedMotion ? 0 : sec * 32;
+      ctx.lineDashOffset = reducedMotion ? 0 : sec * 34;
       ctx.beginPath();
       ctx.moveTo(routeStartX, routeY);
       ctx.lineTo(curEndX, routeY);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      /* Travelling chevrons & waypoints */
       for (var w = 0; w < 3; w++) {
         var wpX = lerp(routeStartX, routeEndX, (w + 1) / 3.5);
         if (wpX <= curEndX) {
@@ -519,35 +688,19 @@
           ctx.stroke();
         }
       }
-      if (prog > 0.15) {
-        var chv = (sec * 1.4) % 1;
-        var chvX = lerp(routeStartX, routeEndX, chv);
-        ctx.strokeStyle = '#dc5000';
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.moveTo(chvX + 7, routeY - 7);
-        ctx.lineTo(chvX - 3, routeY);
-        ctx.lineTo(chvX + 7, routeY + 7);
-        ctx.stroke();
-      }
       ctx.restore();
     }
 
-    /* Responsive particle scale so 320-375px mobile looks crisp, not oversized */
-    var pScale = clamp(cw / 960, 0.38, 1.25);
-
     /* ---- STAGE 03: COLLECT ---- */
     if (item.stage === 'collect') {
-      var driving = p < 0.78;
-      if (driving && !reducedMotion) {
-        /* Dust puffs behind moving tank treads */
+      if (p < 0.78 && !reducedMotion) {
         ctx.save();
         for (var d = 0; d < dustPuffs.length; d++) {
           var dp = dustPuffs[d];
           var age = (sec * 1.8 + dp.phase) % 1;
-          var dx = bot.x + bot.w * 0.86 + age * bot.w * 0.34;
+          var dx = bot.x + bot.w * 0.80 + age * bot.w * 0.28;
           var dy = trackB.y - age * ch * dp.driftY;
-          ctx.fillStyle = 'rgba(182, 134, 82, ' + ((1 - age) * 0.28).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(202, 168, 92, ' + ((1 - age) * 0.26).toFixed(3) + ')';
           ctx.beginPath();
           ctx.arc(dx, dy, dp.size * pScale * (0.6 + age * 1.1), 0, Math.PI * 2);
           ctx.fill();
@@ -555,26 +708,22 @@
         ctx.restore();
       }
 
-      /* Twin front rotary brush motion-blur rings */
       if (!reducedMotion) {
-        var brR = bot.h * 0.11;
-        drawSpinBlur(brushU.x, brushU.y, brR, sec, -18, 4, '#ffffff', 0.42);
-        drawSpinBlur(brushL.x, brushL.y, brR, sec, 18, 4, '#ffffff', 0.42);
+        drawBrushBlur(brushU.x, brushU.y, bot.w * 0.045, bot.h * 0.11, sec, -18, '#ffffff', 0.48);
+        drawBrushBlur(brushL.x, brushL.y, bot.w * 0.045, bot.h * 0.11, sec, 18, '#ffffff', 0.48);
       }
 
-      /* Swirling autumn leaf particles vacuumed straight into front intake */
-      var sweepStart = 0.56;
       ctx.save();
       for (var li = 0; li < intakeLeaves.length; li++) {
         var lf = intakeLeaves[li];
         var lp = reducedMotion
           ? 0.5
-          : clamp((p - sweepStart + (li / intakeLeaves.length) * 0.22) / 0.34, 0, 1);
+          : clamp((p - 0.54 + (li / intakeLeaves.length) * 0.24) / 0.34, 0, 1);
         var startX = pileX + pileW * 0.5 + lf.offsetX * cw;
         var startY = ch * 0.81 + lf.offsetY * ch;
         var lx = lerp(startX, intake.x, easeInOut(lp));
-        var ly = lerp(startY, intake.y - Math.sin(lp * Math.PI) * bot.h * 0.18, lp);
-        var lAlpha = lp >= 0.99 ? 0 : (1 - lp * 0.55);
+        var ly = lerp(startY, intake.y - Math.sin(lp * Math.PI) * bot.h * 0.16, lp);
+        var lAlpha = lp >= 0.99 ? 0 : (1 - lp * 0.5);
         if (lAlpha > 0.02) {
           ctx.save();
           ctx.translate(lx, ly);
@@ -582,7 +731,7 @@
           ctx.globalAlpha = lAlpha;
           ctx.fillStyle = lf.color;
           ctx.beginPath();
-          ctx.ellipse(0, 0, lf.size * pScale * (1 - lp * 0.4), lf.size * pScale * 0.48 * (1 - lp * 0.4), 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, lf.size * pScale * (1 - lp * 0.38), lf.size * pScale * 0.46 * (1 - lp * 0.38), 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -592,57 +741,53 @@
 
     /* ---- STAGE 04: SHRED ---- */
     if (item.stage === 'shred') {
-      drawSlurryPool(bot, lerp(0.18, 0.72, p), 0.0);
+      drawFibrousPuree(bot, lerp(0.14, 0.46, p), 0.0);
 
-      var bRad = bot.h * 0.105;
-      if (!reducedMotion) {
-        drawSpinBlur(bladeL.x, bladeL.y, bRad, sec, 20, 5, '#ffedd7', 0.48);
-        drawSpinBlur(bladeR.x, bladeR.y, bRad, sec, -20, 5, '#e9e778', 0.42);
-      }
-
-      /* 44 swirling shredded dry leaf fragments inside the exact cutaway chamber */
-      var cMidX = lerp(bladeL.x, chBR.x - bot.w * 0.06, 0.35);
-      var cMidY = (chTL.y + chBR.y) * 0.5;
-      var rx = (chBR.x - chTL.x) * 0.44;
-      var ry = (chBR.y - chTL.y) * 0.38;
+      /* Redraw blades crisp over rising dry shred bed so teeth read clearly */
       ctx.save();
+      traceChamberQuad(bot);
+      ctx.clip();
+      drawBlade3D(bladeL.x, bladeL.y, bRx, bRy, bladeSpin, true);
+      drawBlade3D(bladeR.x, bladeR.y, bRx, bRy, -bladeSpin + 0.39, true);
+
+      var cp = ANCHORS.chamberPoly;
+      var cMidX = lerp(bladeL.x, pt(bot, cp[1]).x, 0.24);
+      var cMidY = (bladeL.y + bladeR.y) * 0.5;
+      var rx = (pt(bot, cp[1]).x - pt(bot, cp[0]).x) * 0.40;
+      var ry = (pt(bot, cp[3]).y - pt(bot, cp[0]).y) * 0.42;
       for (var si = 0; si < chamberShreds.length; si++) {
         var sh = chamberShreds[si];
         var ang = sh.angle + (reducedMotion ? 0 : sec * sh.speed);
         var sx = cMidX + Math.cos(ang) * rx * sh.radius * 0.72;
         var sy = cMidY + Math.sin(ang * 1.3 + sh.phase) * ry * sh.radius * 0.85;
-        var sSz = Math.max(1.6, sh.size * pScale);
+        var sSz = Math.max(1.8, sh.size * pScale);
         ctx.save();
         ctx.translate(sx, sy);
         ctx.rotate(ang * 2);
         ctx.fillStyle = sh.color;
-        ctx.globalAlpha = 0.92;
-        ctx.fillRect(-sSz * 0.5, -sSz * 0.25, sSz, sSz * 0.5);
+        ctx.globalAlpha = 0.94;
+        ctx.fillRect(-sSz * 0.55, -sSz * 0.24, sSz * 1.1, sSz * 0.48);
         ctx.restore();
       }
       ctx.restore();
     }
 
-    /* ---- STAGE 05: PULP ---- */
+    /* ---- STAGE 05: PULP (Light Mist -> Thick Matte Non-Liquid Fibrous Mash) ---- */
     if (item.stage === 'pulp') {
-      var greenMix = reducedMotion ? 0.85 : easeOutCubic(clamp(p / 0.82, 0, 1));
-      drawSlurryPool(bot, 0.82, greenMix);
+      var greenMix = reducedMotion ? 0.88 : easeOutCubic(clamp(p / 0.84, 0, 1));
+      drawFibrousPuree(bot, 0.48, greenMix);
 
-      if (!reducedMotion) {
-        drawSpinBlur(bladeL.x, bladeL.y, bot.h * 0.095, sec, 5.5, 4, '#d9dfda', 0.22);
-        drawSpinBlur(bladeR.x, bladeR.y, bot.h * 0.095, sec, -5.5, 4, '#d9dfda', 0.22);
-      }
-
-      /* 3 pressurized cyan-white water mist jets from exact brass nozzle tips */
-      var floorY = chBR.y - 4;
       ctx.save();
+      traceChamberQuad(bot);
+      ctx.clip();
+      var floorY = lerp(pt(bot, ANCHORS.chamberPoly[3]).y, pt(bot, ANCHORS.chamberPoly[2]).y, 0.72) - 4;
       for (var ni = 0; ni < ANCHORS.nozzles.length; ni++) {
         var nz = pt(bot, ANCHORS.nozzles[ni]);
-        var coneW = bot.w * 0.044;
+        var coneW = bot.w * 0.036;
         var mGrad = ctx.createLinearGradient(nz.x, nz.y, nz.x, floorY);
-        mGrad.addColorStop(0, 'rgba(205, 244, 255, 0.78)');
-        mGrad.addColorStop(0.65, 'rgba(138, 224, 250, 0.30)');
-        mGrad.addColorStop(1, 'rgba(138, 224, 250, 0.02)');
+        mGrad.addColorStop(0, 'rgba(195, 238, 252, 0.65)');
+        mGrad.addColorStop(0.65, 'rgba(155, 224, 245, 0.22)');
+        mGrad.addColorStop(1, 'rgba(155, 224, 245, 0.02)');
         ctx.beginPath();
         ctx.moveTo(nz.x - 1.5, nz.y);
         ctx.lineTo(nz.x - coneW, floorY);
@@ -656,87 +801,80 @@
         var md = mistDrops[mi];
         var mnz = pt(bot, ANCHORS.nozzles[md.nozzle]);
         var mp = reducedMotion ? md.phase : (sec * md.speed + md.phase) % 1;
-        var mx = mnz.x + md.spread * bot.w * 0.046 * mp;
+        var mx = mnz.x + md.spread * bot.w * 0.038 * mp;
         var my = lerp(mnz.y, floorY, mp);
-        ctx.fillStyle = 'rgba(220, 248, 255, ' + ((1 - mp * 0.7) * 0.85).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(225, 248, 255, ' + ((1 - mp * 0.72) * 0.76).toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(mx, my, Math.max(0.9, md.size * pScale), 0, Math.PI * 2);
+        ctx.arc(mx, my, Math.max(0.8, md.size * pScale), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     }
 
-    /* ---- STAGE 06: DISCHARGE ---- */
+    /* ---- STAGE 06: DISCHARGE (Solid Extruded Fibrous Compost Clumps & Matte Pile) ---- */
     if (item.stage === 'discharge') {
-      drawSlurryPool(bot, lerp(0.82, 0.24, p), 1.0);
+      drawFibrousPuree(bot, lerp(0.48, 0.16, p), 1.0);
 
-      var groundY = ch * 0.86;
+      var groundY = ch * 0.87;
       var moundBuild = reducedMotion ? 1 : easeOutCubic(clamp(p / 0.85, 0, 1));
       var moundCX = chute.x + cw * 0.14;
-      var moundRX = cw * (0.04 + 0.072 * moundBuild);
-      var moundRY = ch * (0.015 + 0.036 * moundBuild);
+      var moundRX = cw * (0.042 + 0.072 * moundBuild);
+      var moundRY = ch * (0.018 + 0.044 * moundBuild);
 
-      /* Organic textured moss-green compost mound with contact shadow & wet pulp flecks */
+      /* Matte coarse textured compost mound with ground contact shadow & fiber crumbs */
       ctx.save();
-      ctx.fillStyle = 'rgba(8, 12, 4, 0.50)';
+      ctx.fillStyle = 'rgba(18, 14, 6, 0.36)';
       ctx.beginPath();
-      ctx.ellipse(moundCX, groundY + 4, moundRX * 1.12, moundRY * 0.42, 0, 0, Math.PI * 2);
+      ctx.ellipse(moundCX, groundY + 4, moundRX * 1.12, moundRY * 0.38, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      var mg = ctx.createRadialGradient(moundCX - moundRX * 0.18, groundY - moundRY * 0.72, 2, moundCX, groundY, moundRX * 1.15);
-      mg.addColorStop(0, '#a3c66c');
-      mg.addColorStop(0.45, '#688a3c');
-      mg.addColorStop(1, '#364921');
+      var mg = ctx.createLinearGradient(moundCX, groundY - moundRY * 1.2, moundCX, groundY + 4);
+      mg.addColorStop(0, '#789b44');
+      mg.addColorStop(0.55, '#597834');
+      mg.addColorStop(1, '#394c22');
       ctx.fillStyle = mg;
       ctx.beginPath();
       ctx.moveTo(moundCX - moundRX, groundY + 3);
       ctx.bezierCurveTo(
-        moundCX - moundRX * 0.78, groundY - moundRY * 0.65,
-        moundCX - moundRX * 0.42, groundY - moundRY * 1.08,
-        moundCX - moundRX * 0.12, groundY - moundRY * 0.96
+        moundCX - moundRX * 0.76, groundY - moundRY * 0.68,
+        moundCX - moundRX * 0.40, groundY - moundRY * 1.14,
+        moundCX - moundRX * 0.10, groundY - moundRY * 0.96
       );
       ctx.bezierCurveTo(
-        moundCX + moundRX * 0.12, groundY - moundRY * 1.24,
-        moundCX + moundRX * 0.48, groundY - moundRY * 0.88,
-        moundCX + moundRX * 0.72, groundY - moundRY * 0.45
+        moundCX + moundRX * 0.14, groundY - moundRY * 1.28,
+        moundCX + moundRX * 0.50, groundY - moundRY * 0.90,
+        moundCX + moundRX * 0.74, groundY - moundRY * 0.46
       );
-      ctx.quadraticCurveTo(moundCX + moundRX * 0.92, groundY - moundRY * 0.12, moundCX + moundRX, groundY + 3);
-      ctx.quadraticCurveTo(moundCX, groundY + moundRY * 0.34, moundCX - moundRX, groundY + 3);
+      ctx.quadraticCurveTo(moundCX + moundRX * 0.92, groundY - moundRY * 0.14, moundCX + moundRX, groundY + 3);
+      ctx.quadraticCurveTo(moundCX, groundY + moundRY * 0.30, moundCX - moundRX, groundY + 3);
       ctx.closePath();
       ctx.fill();
 
-      for (var fi = 0; fi < 28; fi++) {
-        var fu = (fi / 27) * 2 - 1;
-        var fx = moundCX + fu * moundRX * 0.78;
-        var fh = Math.max(0.15, 1 - fu * fu);
-        var fy = groundY - fh * moundRY * (0.22 + ((fi * 17) % 10) * 0.065);
-        var fr = Math.max(1.2, (2.2 + (fi % 4) * 1.1) * pScale);
-        ctx.fillStyle = fi % 3 === 0 ? 'rgba(182, 214, 122, 0.72)' : (fi % 2 === 0 ? 'rgba(72, 92, 38, 0.85)' : 'rgba(116, 78, 38, 0.48)');
-        ctx.beginPath();
-        ctx.ellipse(fx, fy, fr * 1.3, fr * 0.65, (fi % 5 - 2) * 0.25, 0, Math.PI * 2);
-        ctx.fill();
+      for (var fi = 0; fi < 36; fi++) {
+        var fu = (fi / 35) * 2 - 1;
+        var fx = moundCX + fu * moundRX * 0.80;
+        var fh = Math.max(0.14, 1 - fu * fu);
+        var fy = groundY - fh * moundRY * (0.20 + ((fi * 17) % 10) * 0.072);
+        var fr = Math.max(1.4, (2.2 + (fi % 4) * 1.0) * pScale);
+        var fcol = fi % 4 === 0 ? '#a1be64' : (fi % 3 === 0 ? '#415524' : (fi % 2 === 0 ? '#7c622c' : '#65853b'));
+        drawClump(fx, fy, fr, (fi % 5 - 2) * 0.4, fcol);
       }
       ctx.restore();
 
-      /* Parabolic stream of 50 responsive moist compost pulp droplets from rear chute */
-      ctx.save();
-      for (var pi = 0; pi < pulpDrops.length; pi++) {
-        var pd = pulpDrops[pi];
-        var pp = reducedMotion ? pd.phase : (sec * 1.35 + pd.phase) % 1;
-        var vx = cw * 0.18 * pd.vxFactor;
-        var vy = -ch * 0.10 * pd.vyFactor;
-        var grav = ch * 0.64;
+      /* Parabolic stream of solid extruded fibrous compost pellets tumbling from chute */
+      for (var pi = 0; pi < pulpClumps.length; pi++) {
+        var pc = pulpClumps[pi];
+        var pp = reducedMotion ? pc.phase : (sec * 1.25 + pc.phase) % 1;
+        var vx = cw * 0.175 * pc.vxFactor;
+        var vy = -ch * 0.08 * pc.vyFactor;
+        var grav = ch * 0.62;
         var px = chute.x + vx * pp;
         var py = chute.y + vy * pp + 0.5 * grav * pp * pp;
-        if (py > groundY + 3) continue;
-        var dSz = Math.max(1.4, pd.size * pScale);
-        ctx.fillStyle = pd.shade > 0.45 ? '#8eb456' : '#5f823a';
-        ctx.globalAlpha = 0.90 - pp * 0.18;
-        ctx.beginPath();
-        ctx.ellipse(px, py, dSz * 1.2, dSz * 0.72, 0.45, 0, Math.PI * 2);
-        ctx.fill();
+        if (py > groundY + 2) continue;
+        var cSz = Math.max(1.6, pc.size * pScale);
+        var cCol = pc.shade > 0.62 ? '#7ea046' : (pc.shade > 0.30 ? '#5c7c34' : '#7a622e');
+        drawClump(px, py, cSz, pc.rot + pp * pc.spin, cCol);
       }
-      ctx.restore();
     }
   }
 
@@ -896,7 +1034,7 @@
           pausePlayback(false);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.35 }
     ).observe(demo);
   } else if (!reducedMotion) {
     inView = true;

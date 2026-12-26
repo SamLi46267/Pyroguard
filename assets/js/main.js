@@ -159,12 +159,12 @@
     selectModule(0, true);
   }
 
-  /* ---------- 5. Reveals & Floema Curtains (Viewport-Tuned + Bottom Safeguard) ---------- */
+  /* ---------- 5. Reveals & Floema Curtains (Later In-View Timing + Bottom Safeguard) ---------- */
   var revealTargets = $$('.reveal, [data-line-reveal], [data-curtain]');
   var revealNearViewport = function (vh) {
     var docH = document.documentElement.scrollHeight;
     var atBottom = window.scrollY + vh >= docH - 16;
-    var cutoff = atBottom ? vh + 240 : vh - 30;
+    var cutoff = atBottom ? vh + 240 : vh * 0.82;
     revealTargets.forEach(function (el) {
       if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < cutoff) {
         el.classList.add('is-in');
@@ -182,7 +182,7 @@
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -18% 0px' }
     );
     revealTargets.forEach(function (el) { ro.observe(el); });
   } else {
@@ -204,7 +204,7 @@
       el.textContent = Math.round(target).toLocaleString('en-US');
       return;
     }
-    var dur = 950;
+    var dur = 1050;
     var start = performance.now();
     var step = function (now) {
       var p = clamp((now - start) / dur, 0, 1);
@@ -225,7 +225,7 @@
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -16% 0px' }
     );
     counters.forEach(function (c) { co.observe(c); });
   } else {
@@ -325,6 +325,7 @@
   var heroEl = $('#top');
   var paraA = $('[data-parallax="a"]');
   var paraB = $('[data-parallax="b"]');
+  var currentAmbientTheme = 'dark';
   var smoothY = window.scrollY;
   var rafId = 0;
 
@@ -341,18 +342,23 @@
 
     root.style.setProperty('--page-progress', pageProg.toFixed(4));
 
-    // Adaptive 3-theme header + chapter indicator
+    // Adaptive 3-theme header + chapter indicator + ambient canvas theme
     if (hdr && themeSections.length) {
       var probeY = 40;
+      var midY = vh * 0.45;
       var activeSection = themeSections[0];
+      var ambientSection = themeSections[0];
       for (var i = 0; i < themeSections.length; i++) {
         var sr = themeSections[i].getBoundingClientRect();
         if (sr.top <= probeY && sr.bottom > probeY) {
           activeSection = themeSections[i];
-          break;
+        }
+        if (sr.top <= midY && sr.bottom > midY) {
+          ambientSection = themeSections[i];
         }
       }
       var theme = activeSection.getAttribute('data-nav-theme') || 'dark';
+      currentAmbientTheme = ambientSection.getAttribute('data-nav-theme') || theme;
       hdr.classList.toggle('is-scrolled', targetY > 24);
       hdr.classList.toggle('theme-light', theme === 'light');
       hdr.classList.toggle('theme-forest', theme === 'forest');
@@ -390,10 +396,10 @@
         }
       }
 
-      // Floema scroll-zooming Field Film frame
+      // Floema scroll-zooming Field Film frame (later in-view start per Option A)
       if (filmStage && filmZoom) {
         var fr = filmStage.getBoundingClientRect();
-        var fp = clamp((vh * 0.86 - fr.top) / (vh * 0.56), 0, 1);
+        var fp = clamp((vh * 0.72 - fr.top) / (vh * 0.52), 0, 1);
         var fe = 1 - Math.pow(1 - fp, 3);
         filmStage.style.setProperty('--film-p', fe.toFixed(4));
       }
@@ -430,41 +436,91 @@
     });
   }
 
-  /* ---------- 10. Oryzo-Inspired Ember-to-Leaf Footer Particle Canvas ---------- */
-  var footerEl = $('#contact');
-  var canvas = $('[data-ember-canvas]');
-  if (footerEl && canvas && !reducedMotion && canvas.getContext) {
+  /* ---------- 10. Site-Wide Theme-Adaptive Flowing Leaves & Hover Spotlight ---------- */
+  var canvas = $('[data-ambient-canvas]');
+  if (canvas && !reducedMotion && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var cw = 0;
     var ch = 0;
     var particles = [];
     var pointer = { x: -9999, y: -9999, active: false };
     var glowPos = { x: 0, y: 0, alpha: 0 };
-    var footerVisible = false;
     var pRaf = 0;
 
+    var PALETTES = {
+      dark: {
+        leafA: [116, 152, 92],
+        leafB: [233, 231, 120],
+        ember: [220, 92, 24],
+        glowA: [220, 80, 0],
+        glowB: [233, 231, 120],
+        glowAlpha: 0.22,
+        leafAlpha: 0.24,
+        emberBoost: 1.0
+      },
+      light: {
+        leafA: [96, 124, 62],
+        leafB: [198, 148, 36],
+        ember: [196, 118, 28],
+        glowA: [220, 120, 24],
+        glowB: [233, 206, 98],
+        glowAlpha: 0.10,
+        leafAlpha: 0.16,
+        emberBoost: 0.55
+      },
+      forest: {
+        leafA: [92, 168, 96],
+        leafB: [233, 231, 120],
+        ember: [222, 178, 72],
+        glowA: [233, 231, 120],
+        glowB: [120, 198, 118],
+        glowAlpha: 0.15,
+        leafAlpha: 0.24,
+        emberBoost: 0.72
+      }
+    };
+
+    var curPal = {
+      leafA: PALETTES.dark.leafA.slice(),
+      leafB: PALETTES.dark.leafB.slice(),
+      ember: PALETTES.dark.ember.slice(),
+      glowA: PALETTES.dark.glowA.slice(),
+      glowB: PALETTES.dark.glowB.slice(),
+      glowAlpha: PALETTES.dark.glowAlpha,
+      leafAlpha: PALETTES.dark.leafAlpha,
+      emberBoost: PALETTES.dark.emberBoost
+    };
+
+    var lerpArr = function (a, b, t) {
+      a[0] += (b[0] - a[0]) * t;
+      a[1] += (b[1] - a[1]) * t;
+      a[2] += (b[2] - a[2]) * t;
+    };
+    var rgbStr = function (a, alpha) {
+      return 'rgba(' + Math.round(a[0]) + ',' + Math.round(a[1]) + ',' + Math.round(a[2]) + ',' + alpha.toFixed(3) + ')';
+    };
+
     var initParticles = function () {
-      var rect = footerEl.getBoundingClientRect();
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = Math.max(1, Math.floor(rect.width));
-      ch = Math.max(1, Math.floor(rect.height));
+      cw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1280);
+      ch = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 800);
       canvas.width = Math.floor(cw * dpr);
       canvas.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var count = cw < 640 ? 24 : 62;
+      var count = cw < 640 ? 24 : 56;
       particles = [];
       for (var i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * cw,
           y: Math.random() * ch,
           vx: 0.16 + Math.random() * 0.34,
-          vy: -0.22 - Math.random() * 0.42,
-          r: 3.5 + Math.random() * 8.0,
+          vy: -0.18 - Math.random() * 0.38,
+          r: 3.4 + Math.random() * 7.2,
           angle: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.015,
-          baseAlpha: 0.15 + Math.random() * 0.25,
-          kind: Math.random() > 0.42 ? 'leaf' : 'ember'
+          alphaVar: 0.55 + Math.random() * 0.75,
+          kind: Math.random() > 0.36 ? 'leaf' : 'ember'
         });
       }
       if (glowPos.x === 0 && glowPos.y === 0) {
@@ -475,20 +531,29 @@
 
     var drawParticles = function () {
       pRaf = 0;
-      if (!footerVisible) return;
+      if (document.hidden) return;
       ctx.clearRect(0, 0, cw, ch);
 
-      // Smooth pointer-follow spotlight with inertia matching Oryzo AI footer glow
-      var targetAlpha = pointer.active ? 1 : 0;
-      glowPos.alpha += (targetAlpha - glowPos.alpha) * 0.08;
+      var targetPal = PALETTES[currentAmbientTheme] || PALETTES.dark;
+      lerpArr(curPal.leafA, targetPal.leafA, 0.06);
+      lerpArr(curPal.leafB, targetPal.leafB, 0.06);
+      lerpArr(curPal.ember, targetPal.ember, 0.06);
+      lerpArr(curPal.glowA, targetPal.glowA, 0.06);
+      lerpArr(curPal.glowB, targetPal.glowB, 0.06);
+      curPal.glowAlpha += (targetPal.glowAlpha - curPal.glowAlpha) * 0.06;
+      curPal.leafAlpha += (targetPal.leafAlpha - curPal.leafAlpha) * 0.06;
+      curPal.emberBoost += (targetPal.emberBoost - curPal.emberBoost) * 0.06;
+
+      var targetGlowOn = pointer.active ? 1 : 0;
+      glowPos.alpha += (targetGlowOn - glowPos.alpha) * 0.08;
       if (pointer.active) {
         glowPos.x += (pointer.x - glowPos.x) * 0.12;
         glowPos.y += (pointer.y - glowPos.y) * 0.12;
       }
       if (glowPos.alpha > 0.01) {
-        var glow = ctx.createRadialGradient(glowPos.x, glowPos.y, 14, glowPos.x, glowPos.y, 290);
-        glow.addColorStop(0, 'rgba(220, 80, 0, ' + (0.24 * glowPos.alpha).toFixed(3) + ')');
-        glow.addColorStop(0.55, 'rgba(233, 231, 120, ' + (0.08 * glowPos.alpha).toFixed(3) + ')');
+        var glow = ctx.createRadialGradient(glowPos.x, glowPos.y, 16, glowPos.x, glowPos.y, 280);
+        glow.addColorStop(0, rgbStr(curPal.glowA, curPal.glowAlpha * glowPos.alpha));
+        glow.addColorStop(0.55, rgbStr(curPal.glowB, curPal.glowAlpha * 0.34 * glowPos.alpha));
         glow.addColorStop(1, 'rgba(16, 9, 4, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, cw, ch);
@@ -499,8 +564,8 @@
         p.x += p.vx;
         p.y += p.vy;
         p.angle += p.spin;
-        if (p.x > cw + 20) p.x = -20;
-        if (p.y < -20) p.y = ch + 20;
+        if (p.x > cw + 24) p.x = -24;
+        if (p.y < -24) p.y = ch + 24;
 
         var near = 0;
         if (glowPos.alpha > 0.05) {
@@ -511,20 +576,18 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
-        var alpha = p.baseAlpha + near * 0.58;
 
         if (p.kind === 'leaf') {
-          ctx.fillStyle =
-            near > 0.25
-              ? 'rgba(233, 231, 120, ' + alpha.toFixed(3) + ')'
-              : 'rgba(116, 140, 96, ' + alpha.toFixed(3) + ')';
+          var la = clamp(curPal.leafAlpha * p.alphaVar + near * 0.42, 0.04, 0.72);
+          ctx.fillStyle = near > 0.22 ? rgbStr(curPal.leafB, la) : rgbStr(curPal.leafA, la);
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.r * 1.45, p.r * 0.62, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, p.r * 1.45, p.r * 0.60, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = 'rgba(220, 92, 24, ' + alpha.toFixed(3) + ')';
+          var ea = clamp((curPal.leafAlpha * 0.85 * curPal.emberBoost) * p.alphaVar + near * 0.46, 0.03, 0.72);
+          ctx.fillStyle = rgbStr(curPal.ember, ea);
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.r * 0.9, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, p.r * 0.90, p.r * 0.54, 0, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
@@ -535,29 +598,26 @@
 
     initParticles();
     window.addEventListener('resize', initParticles, { passive: true });
-    footerEl.addEventListener('pointermove', function (e) {
-      var r = footerEl.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-      pointer.active = true;
-    });
-    footerEl.addEventListener('pointerleave', function () {
-      pointer.active = false;
+    if (finePointer) {
+      window.addEventListener('pointermove', function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () {
+        pointer.active = false;
+      });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && pRaf) {
+        cancelAnimationFrame(pRaf);
+        pRaf = 0;
+      } else if (!document.hidden && !pRaf) {
+        pRaf = requestAnimationFrame(drawParticles);
+      }
     });
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(
-        function (entries) {
-          footerVisible = entries[0].isIntersecting;
-          if (footerVisible && !pRaf) pRaf = requestAnimationFrame(drawParticles);
-          else if (!footerVisible && pRaf) {
-            cancelAnimationFrame(pRaf);
-            pRaf = 0;
-          }
-        },
-        { threshold: 0 }
-      ).observe(footerEl);
-    }
+    pRaf = requestAnimationFrame(drawParticles);
   }
 
   /* ---------- 11. Year ---------- */
