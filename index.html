@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=eco-6" />
-<link rel="stylesheet" href="assets/css/process.css?v=eco-6" />
+<link rel="stylesheet" href="assets/css/style.css?v=eco-7" />
+<link rel="stylesheet" href="assets/css/process.css?v=eco-7" />
 </head>
 <body>
 <canvas class="ambient-canvas" data-ambient-canvas aria-hidden="true"></canvas>
@@ -88,17 +88,19 @@
 <section class="hero" id="top" data-nav-theme="dark">
   <div class="hero__media" aria-hidden="true">
     <img src="assets/img/hero-1.jpg" alt="" />
+    <div class="hero__glow"></div>
     <div class="hero__scrim"></div>
   </div>
+  <div class="hero__curtain" data-hero-curtain aria-hidden="true"></div>
 
   <div class="container hero__inner">
     <div class="hero__top">
-      <p class="hero__kicker reveal" data-hero-reveal>Maker Faire Guangzhou 2026 · Outstanding Maker Award</p>
+      <p class="hero__kicker reveal" data-hero-reveal><span class="hero__kicker-dot" aria-hidden="true"></span>Maker Faire Guangzhou 2026 · Outstanding Maker Award</p>
       <h1 class="hero__h1" data-line-reveal data-hero-reveal>
         <span class="line-mask"><span>PYROGUARD</span></span><br />
         <span class="line-mask"><span>FOREST BOT</span></span>
       </h1>
-      <p class="hero__sub-serif reveal reveal-d1" data-hero-reveal>Guard the Green, Protect the Life!</p>
+      <p class="hero__sub-serif reveal reveal-d1" data-hero-reveal><span class="hero__sub-rule" aria-hidden="true"></span><span>Guard the Green, Protect the Life!</span></p>
     </div>
 
     <div class="hero__bottom">
@@ -126,6 +128,7 @@
 
       <button class="hero__film-card reveal reveal-d3" type="button" data-hero-play data-magnetic data-hero-reveal aria-label="Scroll to and play PyroGuard in the Field film">
         <img src="assets/img/poster-promo.jpg" alt="Preview frame of PyroGuard field demonstration film" />
+        <span class="hero__film-sheen" aria-hidden="true"></span>
         <span class="hero__film-badge">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           Play Film
@@ -787,7 +790,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=eco-6"></script>
-<script src="assets/js/process.js?v=eco-6" defer></script>
+<script src="assets/js/main.js?v=eco-7"></script>
+<script src="assets/js/process.js?v=eco-7" defer></script>
 </body>
 </html>

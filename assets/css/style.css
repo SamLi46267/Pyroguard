@@ -673,17 +673,59 @@ button:focus-visible .flipper__track {
   height: 100%;
   object-fit: cover;
   object-position: 54% 44%;
-  transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-my, 0px) + var(--hero-p) * 58px), 0) scale(calc(1.05 + var(--hero-p) * 0.19));
-  filter: saturate(1.07) contrast(1.05);
-  transition: transform 0.18s linear;
+  transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-my, 0px) + var(--hero-p) * 64px), 0) scale(calc(1.05 + var(--hero-p) * 0.21));
+  filter: saturate(1.10) contrast(1.06);
+  transition: transform 1.25s var(--expo-out);
   will-change: transform;
 }
+.hero.is-settled .hero__media img {
+  transition: transform 0.18s linear;
+}
+.js-motion .hero:not(.is-ready) .hero__media img {
+  transform: scale(1.16);
+}
+
+/* Living atmospheric warm ember/lichen light leak behind hero display typography */
+.hero__glow {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse 46% 38% at 24% 34%, rgba(220, 80, 0, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 34% at 68% 28%, rgba(233, 231, 120, 0.20) 0%, transparent 72%);
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-glow-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+
+/* Cinematic Floema opening curtain sweep unveiling hero on first paint */
+.hero__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--obsidian);
+  border-bottom: 2px solid var(--lichen);
+  transform-origin: top center;
+  transform: scaleY(0);
+  pointer-events: none;
+  transition: transform 1.05s var(--expo-out);
+  will-change: transform;
+}
+.js-motion .hero:not(.is-ready) .hero__curtain {
+  transform: scaleY(1);
+}
+
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(16, 9, 4, 0.70) 0%, rgba(16, 9, 4, 0.24) 40%, rgba(16, 9, 4, 0.56) 72%, rgba(16, 9, 4, 0.94) 100%),
-    linear-gradient(90deg, rgba(16, 9, 4, 0.80) 0%, rgba(16, 9, 4, 0.34) 48%, rgba(16, 9, 4, 0.20) 100%);
+    linear-gradient(180deg, rgba(16, 9, 4, 0.68) 0%, rgba(16, 9, 4, 0.22) 40%, rgba(16, 9, 4, 0.56) 72%, rgba(16, 9, 4, 0.94) 100%),
+    linear-gradient(90deg, rgba(16, 9, 4, 0.80) 0%, rgba(16, 9, 4, 0.32) 50%, rgba(16, 9, 4, 0.18) 100%);
 }
 
 .hero__inner {
@@ -694,27 +736,59 @@ button:focus-visible .flipper__track {
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  transform: translate3d(0, calc(var(--hero-p) * -105px), 0) scale(calc(1 - var(--hero-p) * 0.05));
-  opacity: calc(1 - var(--hero-p) * 0.85);
-  will-change: transform, opacity;
 }
 
+/* Independent multi-layer scroll depth on Hero top / bottom / rail */
 .hero__top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 18px;
   padding-top: clamp(18px, 4vh, 52px);
   max-width: 920px;
+  transform: translate3d(0, calc(var(--hero-p) * -128px), 0) scale(calc(1 - var(--hero-p) * 0.06));
+  transform-origin: left top;
+  opacity: calc(1 - var(--hero-p) * 0.92);
+  will-change: transform, opacity;
 }
 .hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 231, 120, 0.30);
+  background: rgba(16, 9, 4, 0.78);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--lichen);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero__kicker {
+    background: rgba(16, 9, 4, 0.48);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+.hero__kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  flex-shrink: 0;
+  animation: kicker-pulse 2.4s ease-out infinite;
+}
+@keyframes kicker-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 80, 0, 0.72); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 80, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 80, 0, 0); }
+}
+
 .hero__h1 {
   font-size: clamp(44px, 7.6vw, 112px);
   font-weight: 700;
@@ -722,15 +796,32 @@ button:focus-visible .flipper__track {
   letter-spacing: -0.045em;
   color: var(--cream);
   text-wrap: balance;
+  text-shadow: 0 18px 48px rgba(16, 9, 4, 0.45);
 }
 .hero__sub-serif {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
   font-size: clamp(26px, 2.8vw, 40px);
   line-height: 1.1;
-  color: rgba(255, 237, 215, 0.92);
+  color: rgba(255, 237, 215, 0.94);
   letter-spacing: -0.01em;
+}
+.hero__sub-rule {
+  display: inline-block;
+  width: clamp(28px, 3.6vw, 52px);
+  height: 1.5px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--ember), var(--lichen));
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 1.05s var(--expo-out) 0.25s;
+}
+.js-motion .hero__sub-serif:not(.is-in) .hero__sub-rule {
+  transform: scaleX(0);
 }
 
 .hero__bottom {
@@ -739,14 +830,18 @@ button:focus-visible .flipper__track {
   align-items: end;
   gap: 24px 36px;
   padding-top: 20px;
+  transform: translate3d(0, calc(var(--hero-p) * -54px), 0);
+  opacity: calc(1 - var(--hero-p) * 0.78);
+  will-change: transform, opacity;
 }
 
 /* Oryzo translucent bottom-left note card (opaque fallback for older webviews) */
 .hero__note {
   padding: 20px 22px;
   background: rgba(16, 9, 4, 0.88);
-  border: 1px solid rgba(255, 237, 215, 0.20);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 237, 215, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 237, 215, 0.10), 0 14px 34px rgba(0, 0, 0, 0.24);
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -839,6 +934,18 @@ button:focus-visible .flipper__track {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.hero__film-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 28%, rgba(255, 237, 215, 0.28) 49%, rgba(233, 231, 120, 0.22) 54%, transparent 72%);
+  transform: translateX(-125%);
+  transition: transform 0.78s var(--expo-out);
+}
+.hero__film-card:hover .hero__film-sheen {
+  transform: translateX(125%);
+}
 .hero__film-badge svg {
   width: 30px;
   height: 30px;
@@ -847,6 +954,7 @@ button:focus-visible .flipper__track {
   background: var(--ember);
   color: #fff;
   box-shadow: 0 6px 18px rgba(220, 80, 0, 0.45);
+  animation: kicker-pulse 2.6s ease-out infinite;
 }
 
 /* Bottom hero hairline telemetry bar */
@@ -889,6 +997,14 @@ button:focus-visible .flipper__track {
   padding: 5px;
   border-radius: 50%;
   border: 1px dashed currentColor;
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+.hero__rail {
+  opacity: calc(1 - var(--hero-p) * 1.15);
 }
 
 /* ---------- Masked Line Reveals & Flour-Yellow Curtains ---------- */
@@ -2163,6 +2279,8 @@ button:focus-visible .flipper__track {
 
 @media (max-width: 640px) {
   .chapter__bg-num { display: none; }
+  .hero__kicker { font-size: 9.5px; letter-spacing: 0.08em; padding: 6px 12px; }
+  .hero__sub-rule { display: none; }
 }
 
 /* ---------- Reduced Motion ---------- */
@@ -2178,6 +2296,10 @@ button:focus-visible .flipper__track {
   .curtain::after { display: none !important; }
   .hero__media img,
   .hero__inner,
+  .hero__top,
+  .hero__bottom,
+  .hero__rail,
+  .hero__sub-rule,
   .diptych__fig--a,
   .diptych__fig--b,
   .film-zoom,
@@ -2194,8 +2316,13 @@ button:focus-visible .flipper__track {
   .chapter__bg-num { transform: none !important; }
   .film__play { transform: translate(-50%, -50%) !important; }
   .js-motion .hero__rail { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .hero__curtain,
+  .hero__glow,
   .dossier__sweep,
   .film__play::before,
   .ambient-canvas { animation: none !important; display: none !important; }
+  .hero__kicker-dot,
+  .hero__film-badge svg,
+  .hero__scroll-cue svg { animation: none !important; }
   .flipper__track { transition: none !important; }
 }

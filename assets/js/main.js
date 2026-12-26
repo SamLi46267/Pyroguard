@@ -189,12 +189,19 @@
     revealTargets.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* Ensure above-the-fold hero lines reveal immediately on load */
+  /* Ensure above-the-fold hero opening curtain & headline reveal smoothly on load */
+  var heroSection = $('#top');
   requestAnimationFrame(function () {
+    if (heroSection) heroSection.classList.add('is-ready');
     $$('[data-hero-reveal]').forEach(function (el) {
       el.classList.add('is-in');
     });
   });
+  if (heroSection) {
+    setTimeout(function () {
+      heroSection.classList.add('is-settled');
+    }, reducedMotion ? 0 : 1200);
+  }
 
   /* ---------- 6. Animated Hardware Telemetry Counters ---------- */
   var counters = $$('[data-count]');
