@@ -74,36 +74,25 @@
     contact: '08 · CONTACT'
   };
 
-  /* ---------- 4. Hardware Dossier Interactive Switcher + SVG Stroke Draw ---------- */
+  /* ---------- 4. Hardware Dossier Interactive 3D Stage (Tilt + Sheen + Sweep) ---------- */
+  var finePointer =
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var dossier = $('[data-dossier]');
   if (dossier) {
     var tabs = $$('[data-dossier-tab]', dossier);
     var panels = $$('[data-dossier-panel]', dossier);
+    var stage = $('[data-dossier-stage]', dossier);
     var activeTag = $('[data-dossier-active-tag]', dossier);
     var activeIdx = 0;
 
-    var drawPanelStrokes = function (panel) {
-      var paths = $$('[data-draw]', panel);
-      paths.forEach(function (el, i) {
-        var len = 180;
-        if (typeof el.getTotalLength === 'function') {
-          try { len = Math.ceil(el.getTotalLength()); } catch (err) { len = 180; }
-        }
-        if (reducedMotion) {
-          el.style.strokeDasharray = 'none';
-          el.style.strokeDashoffset = '0';
-          return;
-        }
-        el.style.transition = 'none';
-        el.style.strokeDasharray = String(len);
-        el.style.strokeDashoffset = String(len);
-        void el.getBoundingClientRect();
-        el.style.transition = 'stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1) ' + (i * 55) + 'ms';
-        el.style.strokeDashoffset = '0';
-      });
+    var triggerSweep = function (panel) {
+      if (reducedMotion || !panel) return;
+      panel.classList.remove('is-sweeping');
+      void panel.offsetWidth;
+      panel.classList.add('is-sweeping');
     };
 
-    var selectModule = function (index) {
+    var selectModule = function (index, skipSweep) {
       activeIdx = index;
       tabs.forEach(function (t, i) {
         var on = i === index;
@@ -114,33 +103,60 @@
         var on = i === index;
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-hidden', String(!on));
-        if (on) drawPanelStrokes(p);
+        if (on && !skipSweep) triggerSweep(p);
       });
       if (activeTag && tabs[index]) {
         activeTag.textContent = tabs[index].getAttribute('data-dossier-label') || ('MODULE 0' + (index + 1));
       }
+      if (stage) {
+        stage.style.setProperty('--rx', '0deg');
+        stage.style.setProperty('--ry', '0deg');
+      }
     };
+
+    if (stage && finePointer && !reducedMotion) {
+      stage.addEventListener('pointermove', function (e) {
+        var vp = panels[activeIdx] && panels[activeIdx].querySelector('[data-dossier-viewport]');
+        if (!vp) return;
+        var r = vp.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        var ry = (px - 0.5) * 14;
+        var rx = (0.5 - py) * 11;
+        stage.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        stage.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        stage.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+        stage.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      });
+      stage.addEventListener('pointerleave', function () {
+        stage.style.setProperty('--rx', '0deg');
+        stage.style.setProperty('--ry', '0deg');
+        stage.style.setProperty('--gx', '50%');
+        stage.style.setProperty('--gy', '45%');
+      });
+    }
 
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () {
-        if (i !== activeIdx) selectModule(i);
+        if (i !== activeIdx) selectModule(i, false);
       });
       tab.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
           e.preventDefault();
           var next = (i + 1) % tabs.length;
-          selectModule(next);
+          selectModule(next, false);
           tabs[next].focus();
         } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
           e.preventDefault();
           var prev = (i - 1 + tabs.length) % tabs.length;
-          selectModule(prev);
+          selectModule(prev, false);
           tabs[prev].focus();
         }
       });
     });
 
-    selectModule(0);
+    selectModule(0, true);
   }
 
   /* ---------- 5. Reveals & Floema Curtains (Viewport-Tuned + Bottom Safeguard) ---------- */
@@ -398,6 +414,22 @@
   window.addEventListener('scroll', reqScroll, { passive: true });
   window.addEventListener('resize', reqScroll, { passive: true });
 
+  /* ---------- 9b. Subtle Hero Pointer Parallax (Desktop Fine Pointers) ---------- */
+  if (heroEl && finePointer && !reducedMotion) {
+    heroEl.addEventListener('pointermove', function (e) {
+      var hr = heroEl.getBoundingClientRect();
+      if (!hr.width || !hr.height) return;
+      var nx = clamp((e.clientX - hr.left) / hr.width - 0.5, -0.5, 0.5);
+      var ny = clamp((e.clientY - hr.top) / hr.height - 0.5, -0.5, 0.5);
+      heroEl.style.setProperty('--hero-mx', (-nx * 24).toFixed(1) + 'px');
+      heroEl.style.setProperty('--hero-my', (-ny * 18).toFixed(1) + 'px');
+    });
+    heroEl.addEventListener('pointerleave', function () {
+      heroEl.style.setProperty('--hero-mx', '0px');
+      heroEl.style.setProperty('--hero-my', '0px');
+    });
+  }
+
   /* ---------- 10. Oryzo-Inspired Ember-to-Leaf Footer Particle Canvas ---------- */
   var footerEl = $('#contact');
   var canvas = $('[data-ember-canvas]');
@@ -407,6 +439,7 @@
     var ch = 0;
     var particles = [];
     var pointer = { x: -9999, y: -9999, active: false };
+    var glowPos = { x: 0, y: 0, alpha: 0 };
     var footerVisible = false;
     var pRaf = 0;
 
@@ -419,20 +452,24 @@
       canvas.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var count = cw < 640 ? 18 : 42;
+      var count = cw < 640 ? 24 : 62;
       particles = [];
       for (var i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vx: 0.14 + Math.random() * 0.28,
-          vy: -0.18 - Math.random() * 0.34,
-          r: 3.5 + Math.random() * 7.5,
+          vx: 0.16 + Math.random() * 0.34,
+          vy: -0.22 - Math.random() * 0.42,
+          r: 3.5 + Math.random() * 8.0,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.012,
-          baseAlpha: 0.14 + Math.random() * 0.22,
-          kind: Math.random() > 0.45 ? 'leaf' : 'ember'
+          spin: (Math.random() - 0.5) * 0.015,
+          baseAlpha: 0.15 + Math.random() * 0.25,
+          kind: Math.random() > 0.42 ? 'leaf' : 'ember'
         });
+      }
+      if (glowPos.x === 0 && glowPos.y === 0) {
+        glowPos.x = cw * 0.5;
+        glowPos.y = ch * 0.5;
       }
     };
 
@@ -441,11 +478,17 @@
       if (!footerVisible) return;
       ctx.clearRect(0, 0, cw, ch);
 
-      // Subtle warm radial cursor light matching Oryzo AI footer spotlight
+      // Smooth pointer-follow spotlight with inertia matching Oryzo AI footer glow
+      var targetAlpha = pointer.active ? 1 : 0;
+      glowPos.alpha += (targetAlpha - glowPos.alpha) * 0.08;
       if (pointer.active) {
-        var glow = ctx.createRadialGradient(pointer.x, pointer.y, 12, pointer.x, pointer.y, 260);
-        glow.addColorStop(0, 'rgba(220, 80, 0, 0.18)');
-        glow.addColorStop(0.55, 'rgba(233, 231, 120, 0.06)');
+        glowPos.x += (pointer.x - glowPos.x) * 0.12;
+        glowPos.y += (pointer.y - glowPos.y) * 0.12;
+      }
+      if (glowPos.alpha > 0.01) {
+        var glow = ctx.createRadialGradient(glowPos.x, glowPos.y, 14, glowPos.x, glowPos.y, 290);
+        glow.addColorStop(0, 'rgba(220, 80, 0, ' + (0.24 * glowPos.alpha).toFixed(3) + ')');
+        glow.addColorStop(0.55, 'rgba(233, 231, 120, ' + (0.08 * glowPos.alpha).toFixed(3) + ')');
         glow.addColorStop(1, 'rgba(16, 9, 4, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, cw, ch);
@@ -460,15 +503,15 @@
         if (p.y < -20) p.y = ch + 20;
 
         var near = 0;
-        if (pointer.active) {
-          var d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-          near = clamp(1 - d / 240, 0, 1);
+        if (glowPos.alpha > 0.05) {
+          var d = Math.hypot(p.x - glowPos.x, p.y - glowPos.y);
+          near = clamp(1 - d / 260, 0, 1) * glowPos.alpha;
         }
 
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
-        var alpha = p.baseAlpha + near * 0.55;
+        var alpha = p.baseAlpha + near * 0.58;
 
         if (p.kind === 'leaf') {
           ctx.fillStyle =

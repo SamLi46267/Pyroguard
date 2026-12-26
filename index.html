@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=eco-2" />
-<link rel="stylesheet" href="assets/css/process.css?v=eco-2" />
+<link rel="stylesheet" href="assets/css/style.css?v=eco-3" />
+<link rel="stylesheet" href="assets/css/process.css?v=eco-3" />
 </head>
 <body>
 
@@ -286,31 +286,24 @@
         </button>
       </div>
 
-      <div class="dossier__stage">
+      <div class="dossier__stage" data-dossier-stage>
         <div class="dossier__stage-head">
           <span data-dossier-active-tag>MODULE 01 · LOCOMOTION</span>
-          <span>SCHEMATIC · FIG. A–D</span>
+          <span>3D PBR · CYCLES · FIG. A–D</span>
         </div>
 
         <div class="dossier__panels">
           <!-- Panel 01: Dual-Layer Symmetric Tank Tracks -->
           <div class="dossier__panel is-active" id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" aria-hidden="false" data-dossier-panel>
-            <svg class="dossier__svg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
-              <line x1="20" y1="204" x2="400" y2="204" stroke="rgba(255,237,215,0.22)" stroke-dasharray="4 5" />
-              <line x1="210" y1="30" x2="210" y2="230" stroke="rgba(255,237,215,0.16)" stroke-dasharray="3 5" />
-              <rect x="64" y="88" width="292" height="96" rx="48" stroke="#e9e778" stroke-width="2" data-draw />
-              <rect x="86" y="106" width="248" height="60" rx="30" stroke="rgba(255,237,215,0.55)" stroke-width="1.5" stroke-dasharray="6 5" data-draw />
-              <circle cx="118" cy="136" r="22" stroke="#ffedd7" stroke-width="1.8" data-draw />
-              <circle cx="210" cy="136" r="18" stroke="#ffedd7" stroke-width="1.8" data-draw />
-              <circle cx="302" cy="136" r="22" stroke="#ffedd7" stroke-width="1.8" data-draw />
-              <circle cx="118" cy="136" r="5" fill="#dc5000" />
-              <circle cx="210" cy="136" r="5" fill="#dc5000" />
-              <circle cx="302" cy="136" r="5" fill="#dc5000" />
-              <path d="M56 184 L364 104" stroke="#dc5000" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7" data-draw />
-              <text x="64" y="64" fill="rgba(255,237,215,0.72)" font-family="JetBrains Mono, monospace" font-size="10.5">SYMMETRIC INVERSION AXIS</text>
-              <text x="316" y="96" fill="#e9e778" font-family="JetBrains Mono, monospace" font-size="11">30° MAX</text>
-              <text x="64" y="226" fill="rgba(255,237,215,0.55)" font-family="JetBrains Mono, monospace" font-size="10">DUAL-LAYER TREAD CONTACT</text>
-            </svg>
+            <div class="dossier__viewport" data-dossier-viewport>
+              <div class="dossier__card3d" data-dossier-card>
+                <img class="dossier__render" src="assets/img/3d/dossier-tracks.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard dual-layer symmetric tank tracks climbing a steep leaf-litter forest slope" />
+                <span class="dossier__sheen" aria-hidden="true"></span>
+                <span class="dossier__sweep" aria-hidden="true"></span>
+                <span class="dossier__badge">BLENDER 3D · PBR</span>
+                <span class="dossier__hud">30° MAX CLIMB</span>
+              </div>
+            </div>
             <div class="dossier__caption">
               <span>Rollover recovery: <b>Instant bidirectional drive</b></span>
               <span>Filing: <b>Utility model patent pending</b></span>
@@ -319,19 +312,15 @@
 
           <!-- Panel 02: YOLOv11 Vision & Path Planning -->
           <div class="dossier__panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" aria-hidden="true" data-dossier-panel>
-            <svg class="dossier__svg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
-              <path d="M52 192 L176 74 L368 192 Z" stroke="rgba(233,231,120,0.45)" stroke-width="1.4" stroke-dasharray="5 5" data-draw />
-              <rect x="112" y="114" width="128" height="72" rx="4" stroke="#dc5000" stroke-width="2" data-draw />
-              <path d="M104 128 V106 H126 M226 106 H248 V128 M248 172 V194 H226 M126 194 H104 V172" stroke="#e9e778" stroke-width="2" data-draw />
-              <path d="M138 158 C160 132, 186 170, 214 142" stroke="#ffedd7" stroke-width="1.6" stroke-dasharray="3 4" data-draw />
-              <circle cx="176" cy="74" r="7" fill="#dc5000" />
-              <circle cx="176" cy="74" r="14" stroke="#ffedd7" stroke-width="1.2" opacity="0.5" data-draw />
-              <path d="M176 208 C228 208, 260 162, 326 150" stroke="#e9e778" stroke-width="2" data-draw />
-              <circle cx="326" cy="150" r="6" fill="#e9e778" />
-              <text x="112" y="96" fill="#e9e778" font-family="JetBrains Mono, monospace" font-size="10.5">YOLOv11 · CONF 0.92</text>
-              <text x="272" y="138" fill="#ffedd7" font-family="JetBrains Mono, monospace" font-size="10">ROUTE VECTOR</text>
-              <text x="52" y="230" fill="rgba(255,237,215,0.55)" font-family="JetBrains Mono, monospace" font-size="10">OPTICAL SCAN · LEAF PILE ISOLATION</text>
-            </svg>
+            <div class="dossier__viewport" data-dossier-viewport>
+              <div class="dossier__card3d" data-dossier-card>
+                <img class="dossier__render" src="assets/img/3d/dossier-vision.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard optical AI sensor projecting a lichen scan cone with ember bounding brackets onto dry autumn leaves" />
+                <span class="dossier__sheen" aria-hidden="true"></span>
+                <span class="dossier__sweep" aria-hidden="true"></span>
+                <span class="dossier__badge">YOLOv11 · OPTICS</span>
+                <span class="dossier__hud">CONF &gt; 0.90</span>
+              </div>
+            </div>
             <div class="dossier__caption">
               <span>Accuracy &amp; recall: <b>&gt;90% validated</b></span>
               <span>IP: <b>Software copyright pending</b></span>
@@ -340,20 +329,15 @@
 
           <!-- Panel 03: Solar & Rain-Adaptive Protection -->
           <div class="dossier__panel" id="panel-solar" role="tabpanel" aria-labelledby="tab-solar" aria-hidden="true" data-dossier-panel>
-            <svg class="dossier__svg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
-              <circle cx="122" cy="82" r="28" stroke="#e9e778" stroke-width="1.8" data-draw />
-              <circle cx="122" cy="82" r="8" fill="#dc5000" />
-              <path d="M122 36 V46 M122 118 V128 M76 82 H86 M158 82 H168 M90 50 L97 57 M147 107 L154 114 M154 50 L147 57 M97 107 L90 114" stroke="#e9e778" stroke-width="1.6" data-draw />
-              <path d="M174 128 L334 128 L356 176 L152 176 Z" stroke="#ffedd7" stroke-width="1.8" data-draw />
-              <line x1="212" y1="128" x2="206" y2="176" stroke="rgba(255,237,215,0.35)" data-draw />
-              <line x1="254" y1="128" x2="254" y2="176" stroke="rgba(255,237,215,0.35)" data-draw />
-              <line x1="296" y1="128" x2="302" y2="176" stroke="rgba(255,237,215,0.35)" data-draw />
-              <line x1="163" y1="152" x2="345" y2="152" stroke="rgba(255,237,215,0.35)" data-draw />
-              <path d="M286 64 C286 52, 326 52, 326 64 C338 64, 340 84, 324 84 H284 C270 84, 272 64, 286 64 Z" stroke="rgba(255,237,215,0.75)" stroke-width="1.6" data-draw />
-              <path d="M292 94 L288 108 M308 94 L304 108 M324 94 L320 108" stroke="#e9e778" stroke-width="1.6" stroke-linecap="round" data-draw />
-              <path d="M122 198 H344" stroke="#dc5000" stroke-width="1.4" stroke-dasharray="4 4" data-draw />
-              <text x="64" y="224" fill="rgba(255,237,215,0.58)" font-family="JetBrains Mono, monospace" font-size="10">SOLAR CHARGE ⇄ AUTO RAIN HIBERNATION</text>
-            </svg>
+            <div class="dossier__viewport" data-dossier-viewport>
+              <div class="dossier__card3d" data-dossier-card>
+                <img class="dossier__render" src="assets/img/3d/dossier-solar.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard top-mounted monocrystalline solar array repelling rain droplets with water beads on the housing" />
+                <span class="dossier__sheen" aria-hidden="true"></span>
+                <span class="dossier__sweep" aria-hidden="true"></span>
+                <span class="dossier__badge">SOLAR · IP HOUSING</span>
+                <span class="dossier__hud">2H+ · AUTO SLEEP</span>
+              </div>
+            </div>
             <div class="dossier__caption">
               <span>Endurance: <b>2h+ solar runtime</b></span>
               <span>Mode: <b>All-weather off-grid</b></span>
@@ -362,23 +346,15 @@
 
           <!-- Panel 04: BeiDou IoT Management Platform -->
           <div class="dossier__panel" id="panel-iot" role="tabpanel" aria-labelledby="tab-iot" aria-hidden="true" data-dossier-panel>
-            <svg class="dossier__svg" viewBox="0 0 420 260" fill="none" aria-hidden="true">
-              <circle cx="210" cy="144" r="76" stroke="rgba(255,237,215,0.20)" stroke-dasharray="4 5" data-draw />
-              <circle cx="210" cy="144" r="46" stroke="rgba(233,231,120,0.45)" stroke-dasharray="3 4" data-draw />
-              <circle cx="210" cy="144" r="10" fill="#dc5000" />
-              <circle cx="136" cy="118" r="6" fill="#e9e778" />
-              <circle cx="286" cy="112" r="6" fill="#e9e778" />
-              <circle cx="256" cy="204" r="6" fill="#e9e778" />
-              <line x1="210" y1="144" x2="136" y2="118" stroke="#ffedd7" stroke-width="1.4" data-draw />
-              <line x1="210" y1="144" x2="286" y2="112" stroke="#ffedd7" stroke-width="1.4" data-draw />
-              <line x1="210" y1="144" x2="256" y2="204" stroke="#ffedd7" stroke-width="1.4" data-draw />
-              <path d="M210 38 L210 68" stroke="#e9e778" stroke-width="1.6" stroke-dasharray="2 3" data-draw />
-              <rect x="190" y="24" width="40" height="14" rx="3" stroke="#ffedd7" stroke-width="1.5" data-draw />
-              <text x="64" y="42" fill="#e9e778" font-family="JetBrains Mono, monospace" font-size="10.5">BEIDOU SAT-LINK</text>
-              <text x="298" y="108" fill="rgba(255,237,215,0.75)" font-family="JetBrains Mono, monospace" font-size="10">UNIT-02</text>
-              <text x="72" y="114" fill="rgba(255,237,215,0.75)" font-family="JetBrains Mono, monospace" font-size="10">UNIT-01</text>
-              <text x="64" y="242" fill="rgba(255,237,215,0.55)" font-family="JetBrains Mono, monospace" font-size="10">REAL-TIME TELEMETRY · FAULT ALARMS</text>
-            </svg>
+            <div class="dossier__viewport" data-dossier-viewport>
+              <div class="dossier__card3d" data-dossier-card>
+                <img class="dossier__render" src="assets/img/3d/dossier-iot.jpg" width="960" height="640" alt="3D Cycles diorama of three PyroGuard robots across forested mountain ridges linked by telemetry arcs to a BeiDou satellite" />
+                <span class="dossier__sheen" aria-hidden="true"></span>
+                <span class="dossier__sweep" aria-hidden="true"></span>
+                <span class="dossier__badge">BEIDOU SAT-LINK</span>
+                <span class="dossier__hud">MULTI-UNIT FLEET</span>
+              </div>
+            </div>
             <div class="dossier__caption">
               <span>Positioning: <b>BeiDou Satellite System</b></span>
               <span>Fleet: <b>Coordinated zone dispatch</b></span>
@@ -390,7 +366,7 @@
   </div>
 </section>
 
-<!-- ===================== 04. HOW PYROGUARD WORKS (AUTOPLAYING 6-STAGE) ===================== -->
+<!-- ===================== 04. HOW PYROGUARD WORKS (AUTOPLAYING 6-STAGE 3D CUTAWAY) ===================== -->
 <section class="chapter chapter--obsidian" id="how-it-works" data-nav-theme="dark" aria-labelledby="process-title">
   <div class="container">
     <div class="chapter-head">
@@ -414,32 +390,19 @@
       </div>
 
       <figure class="process__scene" aria-hidden="true">
-        <div class="process__ground"></div>
-        <div class="process__route"><i></i><i></i><i></i></div>
-        <div class="process__scan"></div>
-        <div class="process__leaves"><i></i><i></i><i></i><i></i></div>
-        <div class="process__target"></div>
-        <div class="process__robot">
-          <div class="process__sensor"></div>
-          <div class="process__shell">
-            <span>PYROGUARD</span>
-            <div class="process__chamber">
-              <span class="process__material"></span>
-              <span class="process__blades"></span>
-              <span class="process__water"><i></i><i></i><i></i></span>
-            </div>
+        <div class="process__camera" data-process-camera>
+          <img class="process__bg" src="assets/img/3d/process-forest-bg.jpg" width="1280" height="540" alt="" />
+          <div class="process__scrim"></div>
+          <div class="process__bot-wrap" data-process-bot>
+            <img class="process__bot-img" src="assets/img/3d/process-robot-cutaway.png" width="960" height="480" alt="" />
           </div>
-          <div class="process__intake"></div>
-          <div class="process__outlet"></div>
-          <div class="process__track"></div>
-          <div class="process__brush"></div>
+          <canvas class="process__fx" data-process-fx aria-hidden="true"></canvas>
         </div>
-        <div class="process__spray"></div>
-        <div class="process__deposit"></div>
+        <span class="process__watermark">3D CUTAWAY · BLENDER CYCLES</span>
         <div class="process__mechanism">
-          <span data-mechanism="collect">Stiff brush collector</span>
-          <span data-mechanism="shred">Shredding blades</span>
-          <span data-mechanism="pulp">Internal water spray</span>
+          <span data-mechanism="collect">Stiff rotary brush intake</span>
+          <span data-mechanism="shred">Dual 8-tooth shredder blades</span>
+          <span data-mechanism="pulp">Pressurized water mist rail</span>
         </div>
       </figure>
 
@@ -485,7 +448,7 @@
 
     <figure class="film-stage" data-film-stage>
       <div class="film-zoom" data-film-zoom>
-        <video id="promo" class="film__video" poster="assets/img/poster-promo.jpg" preload="none" playsinline
+        <video id="promo" class="film__video" poster="assets/img/poster-promo.jpg" preload="none" playsinline webkit-playsinline="true" x5-playsinline="true"
                data-src="assets/video/pyroguard-promo.mp4"></video>
         <button class="film__play" id="play" type="button" aria-label="Play the film">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -760,7 +723,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=eco-2"></script>
-<script src="assets/js/process.js?v=eco-2" defer></script>
+<script src="assets/js/main.js?v=eco-3"></script>
+<script src="assets/js/process.js?v=eco-3" defer></script>
 </body>
 </html>
