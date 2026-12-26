@@ -139,6 +139,8 @@ section, footer, [id] {
   padding-inline: var(--gutter);
 }
 
+[hidden] { display: none !important; }
+
 /* =====================================================================
    Adaptive 3-Theme Header & Mobile Drawer
    ===================================================================== */
@@ -150,16 +152,16 @@ section, footer, [id] {
   z-index: 100;
   height: var(--hdr-h);
   color: var(--on-dark);
-  background: rgba(15, 13, 10, 0.72);
+  background: rgba(15, 13, 10, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(243, 239, 230, 0.1);
-  transition: background 0.32s var(--ease-out), color 0.32s var(--ease-out), border-color 0.32s var(--ease-out);
+  transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
 .hdr.theme-light {
   color: var(--ink);
-  background: rgba(243, 239, 230, 0.9);
+  background: rgba(243, 239, 230, 0.96);
   border-bottom-color: var(--line-light);
 }
 

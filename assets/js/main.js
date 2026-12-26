@@ -118,7 +118,7 @@
 
   /* ---------- 4. Hardware Dossier Tabs ---------- */
   var tabs = $$('[data-dossier-tab]');
-  var panels = $$('[data-dossier-panel]');
+  var panels = $$('.dossier__panel');
   function selectTab(idx) {
     tabs.forEach(function (t, i) {
       var on = i === idx;

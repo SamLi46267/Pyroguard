@@ -4,6 +4,8 @@
    ===================================================================== */
 
 .pg-card {
+  max-width: 960px;
+  margin-inline: auto;
   border: 1px solid rgba(157, 185, 126, 0.32);
   border-radius: var(--radius-lg);
   background: var(--charcoal-elev);
@@ -17,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 20px;
-  padding: 14px 22px;
+  padding: 12px 20px;
   background: var(--obsidian);
   border-bottom: 1px solid var(--line-dark);
 }
@@ -67,8 +69,8 @@
 .pg-body {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 18px 32px;
-  padding: 20px 24px 16px;
+  gap: 16px 28px;
+  padding: 16px 20px 14px;
   border-top: 1px solid var(--line-dark);
   align-items: start;
 }
@@ -83,18 +85,21 @@
 
 .pg-stage-title {
   margin: 0 0 6px;
-  font-size: 21px;
+  font-size: clamp(17px, 1.75vw, 21px);
   font-weight: 700;
   color: #ffffff;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
+  gap: 6px 12px;
 }
 .pg-stage-title span {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--amber-bright);
   letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .pg-desc {
   margin: 0;
