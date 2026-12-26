@@ -55,15 +55,15 @@
       stage: 'pulp',
       label: 'Pulp',
       duration: 1650,
-      spec: 'Overhead mist rail · dense matte leaf mash',
-      desc: 'Three brass nozzles emit a fine water mist to bind shredded leaves into thick, matte, non-liquid fibrous mash.'
+      spec: 'Overhead mist rail · moist olive leaf puree',
+      desc: 'Three brass nozzles mix a rich water mist into the shredded leaves, creating a moist, fluid olive-green leaf puree.'
     },
     {
       stage: 'discharge',
       label: 'Discharge',
       duration: 2250,
-      spec: 'Rear chute · solid extruded compost pellets',
-      desc: 'The rear chute ejects solid extruded olive-green compost pellets directly onto the forest floor between the rear brushes.'
+      spec: 'Underbody hatch · moist leaf puree pour',
+      desc: 'Moist leaf puree flows directly from an opening beneath PyroGuard onto the forest floor, returning organic moisture to the soil.'
     }
   ];
 

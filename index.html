@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=eco-5" />
-<link rel="stylesheet" href="assets/css/process.css?v=eco-5" />
+<link rel="stylesheet" href="assets/css/style.css?v=eco-6" />
+<link rel="stylesheet" href="assets/css/process.css?v=eco-6" />
 </head>
 <body>
 <canvas class="ambient-canvas" data-ambient-canvas aria-hidden="true"></canvas>
@@ -421,7 +421,7 @@
         <div class="process__ground"></div>
         <div class="process__route"><i></i><i></i><i></i></div>
         <div class="process__scan"></div>
-        <div class="process__leaves"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="process__leaves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="process__target"><span class="process__target-tag">DRY LEAF · 94%</span></div>
         <div class="process__robot">
           <div class="process__sensor"></div>
@@ -447,7 +447,8 @@
             </div>
           </div>
           <div class="process__intake"></div>
-          <div class="process__outlet"></div>
+          <div class="process__under-slot"></div>
+          <div class="process__pour"><span class="process__stream process__stream--main"></span><span class="process__stream process__stream--side"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="process__track"></div>
           <div class="process__brush process__brush--front">
             <span class="process__roller"></span>
@@ -458,20 +459,19 @@
             <span class="process__roller"></span>
           </div>
         </div>
-        <div class="process__spray"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="process__deposit"></div>
         <div class="process__mechanism">
           <span data-mechanism="collect">Dual-side stiff brush intake</span>
           <span data-mechanism="shred">Dual 8-tooth shredder blades</span>
           <span data-mechanism="pulp">Overhead 3-nozzle water mist</span>
-          <span data-mechanism="discharge">Solid extruded compost pellets</span>
+          <span data-mechanism="discharge">Underbody wet puree discharge</span>
         </div>
       </figure>
 
       <div class="process__footer">
         <div class="process__copy">
           <h3 class="process__stage-title" data-process-stage-title><span>01 / 06</span>Identify</h3>
-          <p id="process-summary">PyroGuard scans for dry leaves and follows a planned route to the pile. A rotating stiff brush at the front sweeps leaves into the intake. Inside, blades shred the leaves, then a water spray moistens the shreds into pulp. The robot returns the pulp to the forest floor.</p>
+          <p id="process-summary">PyroGuard scans for dry leaves and follows a short planned route to the pile. Full-height dual rotary brushes sweep leaves into the intake. Inside, blades shred the leaves and a water mist blends them into moist olive-green leaf puree, which flows directly from beneath the robot onto the forest floor.</p>
         </div>
         <div class="process__actions">
           <button type="button" class="process__play" data-process-play data-magnetic aria-describedby="process-summary" hidden>Play animation</button>
@@ -787,7 +787,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=eco-5"></script>
-<script src="assets/js/process.js?v=eco-5" defer></script>
+<script src="assets/js/main.js?v=eco-6"></script>
+<script src="assets/js/process.js?v=eco-6" defer></script>
 </body>
 </html>
