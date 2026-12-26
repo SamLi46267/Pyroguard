@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=eco-4" />
-<link rel="stylesheet" href="assets/css/process.css?v=eco-4" />
+<link rel="stylesheet" href="assets/css/style.css?v=eco-5" />
+<link rel="stylesheet" href="assets/css/process.css?v=eco-5" />
 </head>
 <body>
 <canvas class="ambient-canvas" data-ambient-canvas aria-hidden="true"></canvas>
@@ -41,7 +41,7 @@
       <a class="hdr__link" href="#team" data-flip>Team</a>
     </nav>
 
-    <a class="hdr__cta" href="#contact" data-flip>Get an Estimate</a>
+    <a class="hdr__cta" href="#contact" data-flip data-magnetic>Get an Estimate</a>
 
     <button class="hdr__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
       <span></span>
@@ -113,18 +113,18 @@
           Identifies, collects, shreds, pulps and ejects accumulated dry leaves in a single autonomous pass — removing ignition fuel where manual crews can hardly reach.
         </p>
         <div class="hero__actions">
-          <a class="split-cta" href="#how-it-works">
+          <a class="split-cta" href="#how-it-works" data-magnetic>
             <span class="split-cta__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </span>
             <svg class="split-cta__bridge" viewBox="0 0 10 18" fill="currentColor" aria-hidden="true"><path d="M0 0C3 4 7 4 10 0V18C7 14 3 14 0 18Z"/></svg>
             <span class="split-cta__label" data-flip>Explore the machine</span>
           </a>
-          <a class="btn-outline-light" href="#contact" data-flip>Get an Estimate</a>
+          <a class="btn-outline-light" href="#contact" data-flip data-magnetic>Get an Estimate</a>
         </div>
       </div>
 
-      <button class="hero__film-card reveal reveal-d3" type="button" data-hero-play data-hero-reveal aria-label="Scroll to and play PyroGuard in the Field film">
+      <button class="hero__film-card reveal reveal-d3" type="button" data-hero-play data-magnetic data-hero-reveal aria-label="Scroll to and play PyroGuard in the Field film">
         <img src="assets/img/poster-promo.jpg" alt="Preview frame of PyroGuard field demonstration film" />
         <span class="hero__film-badge">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -150,10 +150,11 @@
 
 <!-- ===================== 02. MISSION & WILDFIRE CRISIS (IVORY) ===================== -->
 <section class="chapter chapter--ivory" id="about" data-nav-theme="light" aria-labelledby="about-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">02</span>
   <div class="canopy-shadow" aria-hidden="true"></div>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow">We are PyroGuard</span>
         <span class="chapter-head__idx">02 / 08 · MISSION</span>
       </div>
@@ -180,7 +181,7 @@
         </p>
       </div>
 
-      <div class="diptych">
+      <div class="diptych" data-vel-skew>
         <figure class="diptych__fig diptych__fig--a" data-parallax="a">
           <div class="curtain" data-curtain>
             <img src="assets/img/orig/innovator.jpg" alt="PyroGuard robot clearing dry leaf litter on the forest floor" />
@@ -203,22 +204,22 @@
     </div>
 
     <div class="telemetry-strip reveal">
-      <div class="telemetry-cell">
+      <div class="telemetry-cell" data-spotlight>
         <div class="telemetry-cell__num"><span data-count="2000">2,000</span><sup>m²</sup></div>
         <div class="telemetry-cell__label">Daily Cleanup Coverage</div>
         <span class="telemetry-cell__code">Autonomous sector sweep</span>
       </div>
-      <div class="telemetry-cell">
+      <div class="telemetry-cell" data-spotlight>
         <div class="telemetry-cell__num"><span data-count="90">90</span><sup>%</sup></div>
         <div class="telemetry-cell__label">Recognition Accuracy</div>
         <span class="telemetry-cell__code">YOLOv11 detection &amp; recall</span>
       </div>
-      <div class="telemetry-cell">
+      <div class="telemetry-cell" data-spotlight>
         <div class="telemetry-cell__num"><span data-count="30">30</span><sup>&deg;</sup></div>
         <div class="telemetry-cell__label">Maximum Climbing Gradient</div>
         <span class="telemetry-cell__code">Rollover-proof tracks</span>
       </div>
-      <div class="telemetry-cell">
+      <div class="telemetry-cell" data-spotlight>
         <div class="telemetry-cell__num"><span data-count="2">2</span><sup>h+</sup></div>
         <div class="telemetry-cell__label">Solar-Powered Runtime</div>
         <span class="telemetry-cell__code">Off-grid + rain hibernation</span>
@@ -227,11 +228,35 @@
   </div>
 </section>
 
+
+<!-- ===================== KINETIC MARQUEE (ORYZO AI SIGNATURE) ===================== -->
+<div class="marquee" data-marquee aria-hidden="true">
+  <div class="marquee__track" data-marquee-track>
+    <div class="marquee__group" data-marquee-group>
+      <span>YOLOv11 Vision</span><i></i>
+      <em>30&deg; Climbing Tracks</em><i></i>
+      <span>Solar-Assisted</span><i></i>
+      <em>BeiDou Fleet</em><i></i>
+      <span>On-Site Compost</span><i></i>
+      <em>Guard the Green</em><i></i>
+    </div>
+    <div class="marquee__group">
+      <span>YOLOv11 Vision</span><i></i>
+      <em>30&deg; Climbing Tracks</em><i></i>
+      <span>Solar-Assisted</span><i></i>
+      <em>BeiDou Fleet</em><i></i>
+      <span>On-Site Compost</span><i></i>
+      <em>Guard the Green</em><i></i>
+    </div>
+  </div>
+</div>
+
 <!-- ===================== 03. HARDWARE DOSSIER / ADVANTAGES (OBSIDIAN) ===================== -->
-<section class="chapter chapter--obsidian has-grain" id="advantages" data-nav-theme="dark" aria-labelledby="advantages-title">
+<section class="chapter chapter--obsidian" id="advantages" data-nav-theme="dark" aria-labelledby="advantages-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">03</span>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow eyebrow--lichen">Hardware Architecture</span>
         <span class="chapter-head__idx">03 / 08 · ADVANTAGES</span>
       </div>
@@ -246,7 +271,7 @@
 
     <div class="dossier reveal" data-dossier>
       <div class="dossier__list" role="tablist" aria-label="PyroGuard hardware subsystems">
-        <button class="dossier__tab is-active" type="button" role="tab" id="tab-tracks" aria-selected="true" aria-controls="panel-tracks" data-dossier-tab data-dossier-label="MODULE 01 · LOCOMOTION">
+        <button class="dossier__tab is-active" data-spotlight type="button" role="tab" id="tab-tracks" aria-selected="true" aria-controls="panel-tracks" data-dossier-tab data-dossier-label="MODULE 01 · LOCOMOTION">
           <span class="dossier__icon"><img src="assets/img/orig/ico-1.png" alt="" /></span>
           <span class="dossier__num">01 · CHASSIS</span>
           <span class="dossier__title">Dual-Layer Symmetric Tank-Track Locomotion Structure</span>
@@ -256,7 +281,7 @@
           </ul>
         </button>
 
-        <button class="dossier__tab" type="button" role="tab" id="tab-vision" aria-selected="false" aria-controls="panel-vision" data-dossier-tab data-dossier-label="MODULE 02 · PERCEPTION">
+        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-vision" aria-selected="false" aria-controls="panel-vision" data-dossier-tab data-dossier-label="MODULE 02 · PERCEPTION">
           <span class="dossier__icon"><img src="assets/img/orig/ico-2.png" alt="" /></span>
           <span class="dossier__num">02 · VISION AI</span>
           <span class="dossier__title">AI-Powered Automatic Identification and Path Planning</span>
@@ -266,7 +291,7 @@
           </ul>
         </button>
 
-        <button class="dossier__tab" type="button" role="tab" id="tab-solar" aria-selected="false" aria-controls="panel-solar" data-dossier-tab data-dossier-label="MODULE 03 · POWER">
+        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-solar" aria-selected="false" aria-controls="panel-solar" data-dossier-tab data-dossier-label="MODULE 03 · POWER">
           <span class="dossier__icon"><img src="assets/img/orig/ico-3.png" alt="" /></span>
           <span class="dossier__num">03 · ENERGY</span>
           <span class="dossier__title">Solar-Powered Operation and Rain-Adaptive Protection</span>
@@ -276,7 +301,7 @@
           </ul>
         </button>
 
-        <button class="dossier__tab" type="button" role="tab" id="tab-iot" aria-selected="false" aria-controls="panel-iot" data-dossier-tab data-dossier-label="MODULE 04 · TELEMETRY">
+        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-iot" aria-selected="false" aria-controls="panel-iot" data-dossier-tab data-dossier-label="MODULE 04 · TELEMETRY">
           <span class="dossier__icon"><img src="assets/img/orig/ico-4.png" alt="" /></span>
           <span class="dossier__num">04 · PLATFORM</span>
           <span class="dossier__title">IoT Management Platform</span>
@@ -367,11 +392,12 @@
   </div>
 </section>
 
-<!-- ===================== 04. HOW PYROGUARD WORKS (AUTOPLAYING 6-STAGE 3D CUTAWAY) ===================== -->
+<!-- ===================== 04. HOW PYROGUARD WORKS (UPGRADED 2D LINES & SHAPES) ===================== -->
 <section class="chapter chapter--obsidian" id="how-it-works" data-nav-theme="dark" aria-labelledby="process-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">04</span>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow eyebrow--lichen">Autonomous Pipeline</span>
         <span class="chapter-head__idx">04 / 08 · PROCESS</span>
       </div>
@@ -391,19 +417,54 @@
       </div>
 
       <figure class="process__scene" aria-hidden="true">
-        <div class="process__camera" data-process-camera>
-          <img class="process__bg" src="assets/img/3d/process-forest-bg.jpg" width="1280" height="540" alt="" />
-          <div class="process__scrim"></div>
-          <div class="process__bot-wrap" data-process-bot>
-            <img class="process__bot-img" src="assets/img/3d/process-robot-cutaway.png" width="960" height="480" alt="" />
+        <div class="process__grid-lines"></div>
+        <div class="process__ground"></div>
+        <div class="process__route"><i></i><i></i><i></i></div>
+        <div class="process__scan"></div>
+        <div class="process__leaves"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="process__target"><span class="process__target-tag">DRY LEAF · 94%</span></div>
+        <div class="process__robot">
+          <div class="process__sensor"></div>
+          <div class="process__shell">
+            <span class="process__brand">PYROGUARD</span>
+            <span class="process__vents" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="process__chamber">
+              <span class="process__material"></span>
+              <span class="process__shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="process__blades">
+                <svg class="process__gear process__gear--a" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M78.4,44.1 L95.7,44.6 L95.7,55.4 L78.4,55.9 L74.2,65.9 L86.1,78.5 L78.5,86.1 L65.9,74.2 L55.9,78.4 L55.4,95.7 L44.6,95.7 L44.1,78.4 L34.1,74.2 L21.5,86.1 L13.9,78.5 L25.8,65.9 L21.6,55.9 L4.3,55.4 L4.3,44.6 L21.6,44.1 L25.8,34.1 L13.9,21.5 L21.5,13.9 L34.1,25.8 L44.1,21.6 L44.6,4.3 L55.4,4.3 L55.9,21.6 L65.9,25.8 L78.5,13.9 L86.1,21.5 L74.2,34.1 Z" fill="#eef2f5" stroke="#36464d" stroke-width="4" stroke-linejoin="round"/>
+                  <circle cx="50" cy="50" r="15" fill="#2c3a40" stroke="#dc5000" stroke-width="3"/>
+                  <circle cx="50" cy="50" r="6" fill="#e2e8ec"/>
+                </svg>
+                <svg class="process__gear process__gear--b" viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M78.4,44.1 L95.7,44.6 L95.7,55.4 L78.4,55.9 L74.2,65.9 L86.1,78.5 L78.5,86.1 L65.9,74.2 L55.9,78.4 L55.4,95.7 L44.6,95.7 L44.1,78.4 L34.1,74.2 L21.5,86.1 L13.9,78.5 L25.8,65.9 L21.6,55.9 L4.3,55.4 L4.3,44.6 L21.6,44.1 L25.8,34.1 L13.9,21.5 L21.5,13.9 L34.1,25.8 L44.1,21.6 L44.6,4.3 L55.4,4.3 L55.9,21.6 L65.9,25.8 L78.5,13.9 L86.1,21.5 L74.2,34.1 Z" fill="#d6dfe5" stroke="#36464d" stroke-width="4" stroke-linejoin="round"/>
+                  <circle cx="50" cy="50" r="15" fill="#2c3a40" stroke="#e9e778" stroke-width="3"/>
+                  <circle cx="50" cy="50" r="6" fill="#e2e8ec"/>
+                </svg>
+              </span>
+              <span class="process__water"><i></i><i></i><i></i></span>
+            </div>
           </div>
-          <canvas class="process__fx" data-process-fx aria-hidden="true"></canvas>
+          <div class="process__intake"></div>
+          <div class="process__outlet"></div>
+          <div class="process__track"></div>
+          <div class="process__brush process__brush--front">
+            <span class="process__roller"></span>
+            <span class="process__roller"></span>
+          </div>
+          <div class="process__brush process__brush--rear">
+            <span class="process__roller"></span>
+            <span class="process__roller"></span>
+          </div>
         </div>
-        <span class="process__watermark">3D CUTAWAY · BLENDER CYCLES</span>
+        <div class="process__spray"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="process__deposit"></div>
         <div class="process__mechanism">
-          <span data-mechanism="collect">Stiff rotary brush intake</span>
+          <span data-mechanism="collect">Dual-side stiff brush intake</span>
           <span data-mechanism="shred">Dual 8-tooth shredder blades</span>
-          <span data-mechanism="pulp">Pressurized water mist rail</span>
+          <span data-mechanism="pulp">Overhead 3-nozzle water mist</span>
+          <span data-mechanism="discharge">Solid extruded compost pellets</span>
         </div>
       </figure>
 
@@ -413,7 +474,7 @@
           <p id="process-summary">PyroGuard scans for dry leaves and follows a planned route to the pile. A rotating stiff brush at the front sweeps leaves into the intake. Inside, blades shred the leaves, then a water spray moistens the shreds into pulp. The robot returns the pulp to the forest floor.</p>
         </div>
         <div class="process__actions">
-          <button type="button" class="process__play" data-process-play aria-describedby="process-summary" hidden>Play animation</button>
+          <button type="button" class="process__play" data-process-play data-magnetic aria-describedby="process-summary" hidden>Play animation</button>
           <button type="button" class="process__replay" data-process-replay hidden>Replay</button>
         </div>
       </div>
@@ -432,9 +493,10 @@
 
 <!-- ===================== 05. FIELD FILM (IVORY + FLOEMA SCROLL ZOOM) ===================== -->
 <section class="chapter chapter--ivory" id="film" data-nav-theme="light" aria-labelledby="film-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">05</span>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow">Watch it work</span>
         <span class="chapter-head__idx">05 / 08 · FIELD FILM</span>
       </div>
@@ -451,7 +513,7 @@
       <div class="film-zoom" data-film-zoom>
         <video id="promo" class="film__video" poster="assets/img/poster-promo.jpg" preload="none" playsinline webkit-playsinline="true" x5-playsinline="true"
                data-src="assets/video/pyroguard-promo.mp4"></video>
-        <button class="film__play" id="play" type="button" aria-label="Play the film">
+        <button class="film__play" id="play" type="button" data-magnetic aria-label="Play the film">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
@@ -465,9 +527,10 @@
 
 <!-- ===================== 06. MEDIA COVERAGE (STONE + FOCAL PRESS ROWS) ===================== -->
 <section class="chapter chapter--stone" id="press" data-nav-theme="light" aria-labelledby="press-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">06</span>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow">In the press</span>
         <span class="chapter-head__idx">06 / 08 · RECOGNITION</span>
       </div>
@@ -479,7 +542,7 @@
       </p>
     </div>
 
-    <div class="press-gallery">
+    <div class="press-gallery" data-vel-skew>
       <figure class="press-shot press-shot--lead reveal">
         <div class="press-shot__media curtain" data-curtain>
           <img src="assets/img/media/mf-liyanfeng-2026.jpg"
@@ -507,7 +570,7 @@
     </div>
 
     <div class="press-list reveal">
-      <a class="press-row" href="https://cnews.chinadaily.com.cn/a/202610/20/WS6ad6d69ae4b09a165c790419.html" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://cnews.chinadaily.com.cn/a/202610/20/WS6ad6d69ae4b09a165c790419.html" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-20</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-chinadaily.png" alt="China Daily logo" /></span>
@@ -517,7 +580,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://static.nfnews.com/content/202610/20/c12919416.html?from=weChatMessage&amp;colID=36873&amp;appversion=14100&amp;firstColID=36873&amp;enterColumnId=36873&amp;date=&amp;layer=2" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://static.nfnews.com/content/202610/20/c12919416.html?from=weChatMessage&amp;colID=36873&amp;appversion=14100&amp;firstColID=36873&amp;enterColumnId=36873&amp;date=&amp;layer=2" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-20</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-nanfang.png" alt="Nanfang+ logo" /></span>
@@ -527,7 +590,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://c.m.163.com/news/a/L9JJUF6M054557O1.html?spss=newsapp&amp;spsnuid=sGOPE%2FTPBjgi2BXlNBk%2B6yyixQdW%2BtLeW3zMqPn1Pbw%3D&amp;spsdevid=FEE5E3F4-81F0-4CC8-AED5-A63C119CF5B0&amp;spsvid=&amp;spsshare=wx&amp;spsts=1792377308866&amp;spstoken=r%2FS1iAklinW5ROKtQoaP%2F%2BazumpDRoCsUmF%2FVlY6LvDtQ7pXZLvIVWk76GM4N1IZ&amp;spssid=9313250803a1b83681b255384a97441f&amp;spsw=2&amp;isFromH5Share=article" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://c.m.163.com/news/a/L9JJUF6M054557O1.html?spss=newsapp&amp;spsnuid=sGOPE%2FTPBjgi2BXlNBk%2B6yyixQdW%2BtLeW3zMqPn1Pbw%3D&amp;spsdevid=FEE5E3F4-81F0-4CC8-AED5-A63C119CF5B0&amp;spsvid=&amp;spsshare=wx&amp;spsts=1792377308866&amp;spstoken=r%2FS1iAklinW5ROKtQoaP%2F%2BazumpDRoCsUmF%2FVlY6LvDtQ7pXZLvIVWk76GM4N1IZ&amp;spssid=9313250803a1b83681b255384a97441f&amp;spsw=2&amp;isFromH5Share=article" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-163.png" alt="NetEase News logo" /></span>
@@ -537,7 +600,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://www.toutiao.com/article/7698197580861293090/?upstream_biz=toutiao_pc&amp;wxshare_count=3&amp;utm_source=&amp;source=m_redirect&amp;wid=1793507336086" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://www.toutiao.com/article/7698197580861293090/?upstream_biz=toutiao_pc&amp;wxshare_count=3&amp;utm_source=&amp;source=m_redirect&amp;wid=1793507336086" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-toutiao.png" alt="Toutiao logo" /></span>
@@ -547,7 +610,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://m.topnews.cn/news/1451D5ED47BD4F78?categoryId=-" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://m.topnews.cn/news/1451D5ED47BD4F78?categoryId=-" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-topnews.png" alt="Top News logo" /></span>
@@ -557,7 +620,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://m.hn.china.com/gundong/2026-10/19/content_1020268844.html" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://m.hn.china.com/gundong/2026-10/19/content_1020268844.html" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-china.png" alt="China.com logo" /></span>
@@ -567,7 +630,7 @@
         <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
-      <a class="press-row" href="https://www.52hrtt.com/cn/n/w/info/F1791624450182#_t=1793363812015" target="_blank" rel="noopener">
+      <a class="press-row" data-spotlight href="https://www.52hrtt.com/cn/n/w/info/F1791624450182#_t=1793363812015" target="_blank" rel="noopener">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet">
           <span class="press-row__logo"><img src="assets/img/media/logo-hrtt.png" alt="Chinese Headline logo" /></span>
@@ -582,9 +645,10 @@
 
 <!-- ===================== 07. TEAM MEMBERS (FLOEMA FOREST GREEN #042d2b) ===================== -->
 <section class="chapter chapter--forest" id="team" data-nav-theme="forest" aria-labelledby="team-title">
+  <span class="chapter__bg-num" data-bg-num aria-hidden="true">07</span>
   <div class="container">
     <div class="chapter-head">
-      <div class="chapter-head__meta">
+      <div class="chapter-head__meta" data-chapter-reveal>
         <span class="eyebrow eyebrow--lichen">We Are PyroGuard</span>
         <span class="chapter-head__idx">07 / 08 · TEAM</span>
       </div>
@@ -606,8 +670,8 @@
       </figcaption>
     </figure>
 
-    <div class="team-grid">
-      <article class="member reveal">
+    <div class="team-grid" data-vel-skew>
+      <article data-spotlight class="member reveal">
         <div class="member__ph"><img src="assets/img/team/ni-zhengyuan.png" alt="Zhengyuan NI" /></div>
         <div class="member__body">
           <p class="member__role">CEO</p>
@@ -616,7 +680,7 @@
         </div>
       </article>
 
-      <article class="member reveal reveal-d1">
+      <article data-spotlight class="member reveal reveal-d1">
         <div class="member__ph"><img src="assets/img/team/li-yanfeng.png" alt="Yanfeng LI" /></div>
         <div class="member__body">
           <p class="member__role">CTO</p>
@@ -625,7 +689,7 @@
         </div>
       </article>
 
-      <article class="member reveal reveal-d1">
+      <article data-spotlight class="member reveal reveal-d1">
         <div class="member__ph"><img src="assets/img/team/xu-zihua.png" alt="Zihua XU" /></div>
         <div class="member__body">
           <p class="member__role">CDO</p>
@@ -634,7 +698,7 @@
         </div>
       </article>
 
-      <article class="member reveal reveal-d2">
+      <article data-spotlight class="member reveal reveal-d2">
         <div class="member__ph"><img src="assets/img/team/yang-kairui.png" alt="Kairui YANG" /></div>
         <div class="member__body">
           <p class="member__role">CFO</p>
@@ -643,7 +707,7 @@
         </div>
       </article>
 
-      <article class="member reveal reveal-d2">
+      <article data-spotlight class="member reveal reveal-d2">
         <div class="member__ph"><img src="assets/img/team/lin-yibei.png" alt="Yibei LIN" /></div>
         <div class="member__body">
           <p class="member__role">CMO</p>
@@ -663,7 +727,7 @@
       <div class="reveal">
         <h2 class="footer__headline">Guard the green.<br /><em>Protect the life.</em></h2>
         <div class="footer__cta-actions">
-          <a class="btn-dark" href="mailto:lilcash_2023@outlook.com" data-flip>Get an Estimate</a>
+          <a class="btn-dark" href="mailto:lilcash_2023@outlook.com" data-flip data-magnetic>Get an Estimate</a>
           <a class="btn-outline-light" href="tel:+8613302335588">(+86) 133 0233 5588</a>
         </div>
       </div>
@@ -723,7 +787,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=eco-4"></script>
-<script src="assets/js/process.js?v=eco-4" defer></script>
+<script src="assets/js/main.js?v=eco-5"></script>
+<script src="assets/js/process.js?v=eco-5" defer></script>
 </body>
 </html>

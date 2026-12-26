@@ -160,11 +160,11 @@
   }
 
   /* ---------- 5. Reveals & Floema Curtains (Later In-View Timing + Bottom Safeguard) ---------- */
-  var revealTargets = $$('.reveal, [data-line-reveal], [data-curtain]');
+  var revealTargets = $$('.reveal, [data-line-reveal], [data-curtain], [data-chapter-reveal]');
   var revealNearViewport = function (vh) {
     var docH = document.documentElement.scrollHeight;
     var atBottom = window.scrollY + vh >= docH - 16;
-    var cutoff = atBottom ? vh + 240 : vh * 0.82;
+    var cutoff = atBottom ? vh + 240 : vh * 0.86;
     revealTargets.forEach(function (el) {
       if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < cutoff) {
         el.classList.add('is-in');
@@ -182,7 +182,7 @@
           }
         });
       },
-      { threshold: 0.04, rootMargin: '0px 0px -18% 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -14% 0px' }
     );
     revealTargets.forEach(function (el) { ro.observe(el); });
   } else {
@@ -225,7 +225,7 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -16% 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -14% 0px' }
     );
     counters.forEach(function (c) { co.observe(c); });
   } else {
@@ -321,18 +321,26 @@
     });
   }
 
-  /* ---------- 9. Lerp-Damped Scroll Choreography Engine ---------- */
+  /* ---------- 9. Lerp-Damped Scroll Choreography Engine (v4 Velocity + Parallax + Numerals) ---------- */
   var heroEl = $('#top');
   var paraA = $('[data-parallax="a"]');
   var paraB = $('[data-parallax="b"]');
+  var bgNums = $$('[data-bg-num]');
+  var velSkewEls = $$('[data-vel-skew]');
   var currentAmbientTheme = 'dark';
   var smoothY = window.scrollY;
+  var lastScrollY = window.scrollY;
+  var scrollVel = 0;
   var rafId = 0;
 
   var updateScroll = function () {
     rafId = 0;
     var targetY = window.scrollY;
     var delta = targetY - smoothY;
+    var instVel = targetY - lastScrollY;
+    lastScrollY = targetY;
+    scrollVel = reducedMotion ? 0 : scrollVel * 0.80 + instVel * 0.24;
+    if (Math.abs(scrollVel) < 0.08) scrollVel = 0;
     smoothY = Math.abs(delta) < 0.6 || reducedMotion ? targetY : smoothY + delta * 0.18;
 
     var vh = window.innerHeight || 800;
@@ -383,23 +391,42 @@
         heroEl.style.setProperty('--hero-p', hp.toFixed(4));
       }
 
-      // About diptych opposing parallax (desktop only)
+      // About diptych opposing parallax (stronger desktop depth)
       if (paraA && paraB) {
         if (vw > 960) {
           var ar = paraA.getBoundingClientRect();
           var shift = clamp((vh * 0.5 - (ar.top + ar.height * 0.5)) / vh, -1, 1);
-          paraA.style.setProperty('--para-a', (shift * -14).toFixed(1) + 'px');
-          paraB.style.setProperty('--para-b', (shift * 14).toFixed(1) + 'px');
+          paraA.style.setProperty('--para-a', (shift * -44).toFixed(1) + 'px');
+          paraB.style.setProperty('--para-b', (shift * 44).toFixed(1) + 'px');
         } else {
           paraA.style.setProperty('--para-a', '0px');
           paraB.style.setProperty('--para-b', '0px');
         }
       }
 
-      // Floema scroll-zooming Field Film frame (later in-view start per Option A)
+      // Oversized drifting editorial chapter numerals
+      if (bgNums.length && vw > 640) {
+        for (var ni = 0; ni < bgNums.length; ni++) {
+          var bn = bgNums[ni];
+          var sec = bn.parentElement;
+          if (!sec) continue;
+          var br = sec.getBoundingClientRect();
+          if (br.bottom < -120 || br.top > vh + 120) continue;
+          var nShift = clamp((vh * 0.5 - (br.top + Math.min(br.height, vh) * 0.4)) / vh, -1, 1);
+          bn.style.setProperty('--num-y', (nShift * 72).toFixed(1) + 'px');
+        }
+      }
+
+      // Inertial velocity skew on showcase grids (desktop)
+      var skewDeg = vw > 960 ? clamp(scrollVel * 0.045, -2.4, 2.4) : 0;
+      for (var si = 0; si < velSkewEls.length; si++) {
+        velSkewEls[si].style.setProperty('--vel-skew', skewDeg.toFixed(2) + 'deg');
+      }
+
+      // Floema deep widescreen Field Film scroll zoom (0.74 -> 1.0)
       if (filmStage && filmZoom) {
         var fr = filmStage.getBoundingClientRect();
-        var fp = clamp((vh * 0.72 - fr.top) / (vh * 0.52), 0, 1);
+        var fp = clamp((vh * 0.84 - fr.top) / (vh * 0.62), 0, 1);
         var fe = 1 - Math.pow(1 - fp, 3);
         filmStage.style.setProperty('--film-p', fe.toFixed(4));
       }
@@ -407,7 +434,7 @@
       filmStage.style.setProperty('--film-p', '1');
     }
 
-    if (Math.abs(targetY - smoothY) >= 0.6) {
+    if (Math.abs(targetY - smoothY) >= 0.6 || Math.abs(scrollVel) >= 0.08) {
       rafId = requestAnimationFrame(updateScroll);
     }
   };
@@ -618,6 +645,73 @@
     });
 
     pRaf = requestAnimationFrame(drawParticles);
+  }
+
+  /* ---------- 10b. Scroll-Velocity Kinetic Marquee (Oryzo AI Signature) ---------- */
+  var marquee = $('[data-marquee]');
+  var mqTrack = $('[data-marquee-track]');
+  var mqGroup = $('[data-marquee-group]');
+  if (marquee && mqTrack && mqGroup && !reducedMotion) {
+    var mqX = 0;
+    var mqVisible = true;
+    var mqRaf = 0;
+    var mqSkew = 0;
+
+    var stepMarquee = function () {
+      mqRaf = 0;
+      if (!mqVisible || document.hidden) return;
+      var gw = mqGroup.offsetWidth || 800;
+      var speed = 0.65 + clamp(scrollVel * 0.42, -9.0, 9.0);
+      mqX -= speed;
+      if (mqX <= -gw) mqX += gw;
+      if (mqX > 0) mqX -= gw;
+      mqSkew = mqSkew * 0.85 + clamp(-scrollVel * 0.16, -6.0, 6.0) * 0.15;
+      marquee.style.setProperty('--mq-x', mqX.toFixed(1) + 'px');
+      marquee.style.setProperty('--mq-skew', mqSkew.toFixed(2) + 'deg');
+      mqRaf = requestAnimationFrame(stepMarquee);
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        mqVisible = entries[0].isIntersecting;
+        if (mqVisible && !mqRaf && !document.hidden) mqRaf = requestAnimationFrame(stepMarquee);
+      }, { rootMargin: '120px 0px' }).observe(marquee);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && mqRaf) {
+        cancelAnimationFrame(mqRaf);
+        mqRaf = 0;
+      } else if (!document.hidden && mqVisible && !mqRaf) {
+        mqRaf = requestAnimationFrame(stepMarquee);
+      }
+    });
+    mqRaf = requestAnimationFrame(stepMarquee);
+  }
+
+  /* ---------- 10c. Magnetic Spring CTAs (Desktop Fine Pointers) ---------- */
+  if (finePointer && !reducedMotion) {
+    $$('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var mx = clamp((e.clientX - (r.left + r.width * 0.5)) * 0.22, -10, 10);
+        var my = clamp((e.clientY - (r.top + r.height * 0.5)) * 0.22, -10, 10);
+        el.style.setProperty('--mag-x', mx.toFixed(1) + 'px');
+        el.style.setProperty('--mag-y', my.toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      });
+    });
+
+    /* ---------- 10d. Cursor-Tracking Spotlight Cards & Rows ---------- */
+    $$('[data-spotlight]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--sx', (e.clientX - r.left).toFixed(1) + 'px');
+        el.style.setProperty('--sy', (e.clientY - r.top).toFixed(1) + 'px');
+      }, { passive: true });
+    });
   }
 
   /* ---------- 11. Year ---------- */
