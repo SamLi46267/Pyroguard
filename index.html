@@ -3,47 +3,49 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PyroGuard Forest Bot | Innovating Wildfire Prevention at the Source</title>
-<meta name="keywords" content="PyroGuard, forest fire prevention robot, wildfire prevention, leaf litter clearing robot, AI vision detection, solar-powered robot, Maker Faire Guangzhou 2026" />
-<meta name="description" content="PyroGuard Forest Bot is an autonomous forest cleaning robot that identifies, collects, chews, pulps and ejects accumulated dry leaves on site — reducing wildfire risk at the source. https://pyroguard.tech" />
+<title>PyroGuard Forest Bot | Autonomous Surface Leaf-Litter Processing Prototype</title>
+<meta name="description" content="PyroGuard Forest Bot is a student-engineered tracked forest robotics prototype that detects, collects, shreds, moistens, and discharges accumulated dry leaves on site to help reduce surface fuel buildup." />
 <link rel="canonical" href="https://pyroguard.tech/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pyroguard.tech/" />
 <meta property="og:title" content="PyroGuard Forest Bot | Guard the Green, Protect the Life" />
-<meta property="og:description" content="An autonomous forest cleaning robot that identifies, collects, shreds, pulps and ejects accumulated dry leaves on site — reducing wildfire risk at the source." />
+<meta property="og:description" content="Autonomous tracked forest-floor robotics prototype addressing dry leaf accumulation. Outstanding Maker Award, Maker Faire Guangzhou 2026." />
 <meta property="og:image" content="https://pyroguard.tech/assets/img/hero-1.jpg" />
-<meta name="theme-color" content="#100904" />
+<meta name="theme-color" content="#0f0d0a" />
 <link rel="icon" href="assets/img/logo-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=eco-7" />
-<link rel="stylesheet" href="assets/css/process.css?v=eco-7" />
+<link rel="stylesheet" href="assets/css/style.css?v=wc-1" />
+<link rel="stylesheet" href="assets/css/process.css?v=wc-1" />
+<noscript><style>.pg-static{display:block!important}.pg-controls{display:none!important}</style></noscript>
 </head>
 <body>
-<canvas class="ambient-canvas" data-ambient-canvas aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- ===================== ADAPTIVE 3-THEME EDITORIAL HEADER ===================== -->
+<!-- ===================== ADAPTIVE 3-THEME HEADER ===================== -->
 <header class="hdr" id="hdr">
   <div class="hdr__in">
-    <a class="brand" href="#top" aria-label="PyroGuard home">
-      <img class="brand__light" src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="142" height="41" />
-      <img class="brand__dark" src="assets/img/orig/logo-orig.png" alt="PyroGuard" width="128" height="41" />
+    <a class="brand" href="#top" aria-label="PyroGuard Forest Bot home">
+      <img class="brand__light" src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="136" height="36" />
+      <img class="brand__dark" src="assets/img/orig/logo-orig.png" alt="PyroGuard" width="124" height="36" />
     </a>
 
     <nav class="hdr__nav" aria-label="Primary navigation">
-      <a class="hdr__link is-active" href="#top" data-flip>Home</a>
-      <a class="hdr__link" href="#about" data-flip>Mission</a>
-      <a class="hdr__link" href="#advantages" data-flip>Hardware</a>
-      <a class="hdr__link" href="#how-it-works" data-flip>Process</a>
-      <a class="hdr__link" href="#film" data-flip>Film</a>
-      <a class="hdr__link" href="#press" data-flip>Press</a>
-      <a class="hdr__link" href="#team" data-flip>Team</a>
+      <a class="hdr__link" href="#about">Mission</a>
+      <a class="hdr__link" href="#advantages">Hardware</a>
+      <a class="hdr__link" href="#how-it-works">Process</a>
+      <a class="hdr__link" href="#journey">Journey</a>
+      <a class="hdr__link" href="#research">Research</a>
+      <a class="hdr__link" href="#film">Film</a>
+      <a class="hdr__link" href="#awards">Awards</a>
+      <a class="hdr__link" href="#press">Media</a>
+      <a class="hdr__link" href="#team">Team</a>
     </nav>
 
-    <a class="hdr__cta" href="#contact" data-flip data-magnetic>Get an Estimate</a>
+    <a class="hdr__cta" href="#contact">Contact</a>
 
-    <button class="hdr__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <button class="hdr__burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
       <span></span>
       <span></span>
     </button>
@@ -54,340 +56,223 @@
 <!-- Mobile Navigation Drawer -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
   <div class="drawer__head">
-    <img src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="132" height="38" />
-    <button class="drawer__close" id="drawer-close" type="button" aria-label="Close menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <img src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="128" height="34" />
+    <button class="drawer__close" id="drawer-close" type="button" aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
   </div>
   <nav class="drawer__links" aria-label="Mobile navigation">
-    <a href="#top">Home <span>01</span></a>
-    <a href="#about">Mission <span>02</span></a>
-    <a href="#advantages">Hardware <span>03</span></a>
-    <a href="#how-it-works">Process <span>04</span></a>
-    <a href="#film">Field Film <span>05</span></a>
-    <a href="#press">Media Coverage <span>06</span></a>
-    <a href="#team">Team Members <span>07</span></a>
-    <a href="#contact">Contact <span>08</span></a>
+    <a href="#top">Overview <span>01</span></a>
+    <a href="#about">Mission &amp; Context <span>02</span></a>
+    <a href="#advantages">Hardware Dossier <span>03</span></a>
+    <a href="#how-it-works">2D Cutaway Process <span>04</span></a>
+    <a href="#journey">Engineering Journey <span>05</span></a>
+    <a href="#research">Wildfire Research <span>06</span></a>
+    <a href="#film">Field Film &amp; Validation <span>07</span></a>
+    <a href="#awards">Awards &amp; IP <span>08</span></a>
+    <a href="#press">Media Coverage <span>09</span></a>
+    <a href="#team">Team <span>10</span></a>
+    <a href="#contact">Contact <span>11</span></a>
   </nav>
   <div class="drawer__meta">
     <a href="tel:+8613302335588">(+86) 133 0233 5588</a>
     <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
-    <p>Mon to Sat: 9am to 6pm · Guangzhou, China</p>
+    <span>Guangzhou, Guangdong, China</span>
   </div>
 </div>
 
-<!-- Fixed Right-Edge Chapter Indicator (Oryzo AI Signature) -->
-<aside class="chapter-rail" data-chapter-rail aria-hidden="true">
-  <span class="chapter-rail__dot"></span>
-  <span class="chapter-rail__label" data-chapter-label>01 · HERO</span>
-  <span class="chapter-rail__track"></span>
-</aside>
-
-<main>
-<!-- ===================== 01. HERO (WARM OBSIDIAN + APERTURE) ===================== -->
+<main id="main">
+<!-- ===================== 01. HERO ===================== -->
 <section class="hero" id="top" data-nav-theme="dark">
   <div class="hero__media" aria-hidden="true">
-    <img src="assets/img/hero-1.jpg" alt="" />
-    <div class="hero__glow"></div>
+    <img src="assets/img/hero-1.jpg" width="1600" height="900" fetchpriority="high" decoding="sync" alt="" />
     <div class="hero__scrim"></div>
   </div>
-  <div class="hero__curtain" data-hero-curtain aria-hidden="true"></div>
 
   <div class="container hero__inner">
-    <div class="hero__top">
-      <p class="hero__kicker reveal" data-hero-reveal><span class="hero__kicker-dot" aria-hidden="true"></span>Maker Faire Guangzhou 2026 · Outstanding Maker Award</p>
-      <h1 class="hero__h1" data-line-reveal data-hero-reveal>
-        <span class="line-mask"><span>PYROGUARD</span></span><br />
-        <span class="line-mask"><span>FOREST BOT</span></span>
-      </h1>
-      <p class="hero__sub-serif reveal reveal-d1" data-hero-reveal><span class="hero__sub-rule" aria-hidden="true"></span><span>Guard the Green, Protect the Life!</span></p>
+    <div>
+      <p class="hero__eyebrow">Maker Faire Guangzhou 2026 · Outstanding Maker Award</p>
+      <h1 class="hero__h1">PYROGUARD<br />FOREST BOT</h1>
+      <p class="hero__tagline">Guard the Green, Protect the Life</p>
     </div>
 
     <div class="hero__bottom">
-      <div class="hero__note reveal reveal-d1" data-hero-reveal>
-        <span class="hero__note-title">Autonomous Wildfire Prevention</span>
-        <span class="dashline" aria-hidden="true"></span>
-        <p>We offer comprehensive solutions for forest fire prevention — transforming flammable dry leaf buildup into moisture-rich compost directly on site.</p>
-      </div>
-
-      <div class="hero__center reveal reveal-d2" data-hero-reveal>
+      <div>
         <p class="hero__lead">
-          Identifies, collects, shreds, pulps and ejects accumulated dry leaves in a single autonomous pass — removing ignition fuel where manual crews can hardly reach.
+          An autonomous tracked forest-floor robotics prototype built to identify, collect, shred, moisten, and discharge accumulated dry leaf litter directly on site — mitigating local surface ignition fuel where manual crews struggle to reach.
         </p>
         <div class="hero__actions">
-          <a class="split-cta" href="#how-it-works" data-magnetic>
-            <span class="split-cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </span>
-            <svg class="split-cta__bridge" viewBox="0 0 10 18" fill="currentColor" aria-hidden="true"><path d="M0 0C3 4 7 4 10 0V18C7 14 3 14 0 18Z"/></svg>
-            <span class="split-cta__label" data-flip>Explore the machine</span>
-          </a>
-          <a class="btn-outline-light" href="#contact" data-flip data-magnetic>Get an Estimate</a>
+          <a class="btn btn--primary" href="#how-it-works">Explore 2D Cutaway</a>
+          <a class="btn btn--outline-dark" href="#research">Wildfire Research Paper</a>
+          <a class="btn btn--ghost-link" href="#awards">Awards &amp; IP →</a>
         </div>
       </div>
 
-      <button class="hero__film-card reveal reveal-d3" type="button" data-hero-play data-magnetic data-hero-reveal aria-label="Scroll to and play PyroGuard in the Field film">
-        <img src="assets/img/poster-promo.jpg" alt="Preview frame of PyroGuard field demonstration film" />
-        <span class="hero__film-sheen" aria-hidden="true"></span>
+      <button class="hero__film-card" type="button" data-hero-play aria-label="Scroll to and play PyroGuard outdoor field film">
+        <img src="assets/img/product-1.jpg" alt="PyroGuard Forest Bot prototype operating on dry forest leaves" />
         <span class="hero__film-badge">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          Play Film
+          <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          Field Film · 4:59
         </span>
       </button>
     </div>
 
-    <div class="hero__rail">
-      <div class="hero__metrics">
-        <span><b>2,000 m²</b> daily cleanup</span>
-        <span><b>90%+</b> YOLOv11 accuracy</span>
-        <span><b>30°</b> climbing gradient</span>
-        <span><b>2h+</b> solar runtime</span>
+    <div class="hero__rail" role="list" aria-label="System targets and prototype overview">
+      <div class="hero__rail-item" role="listitem">
+        <strong>~US$135</strong>
+        <span>Documented prototype est.*</span>
       </div>
-      <a class="hero__scroll-cue" href="#about">
-        Scroll to explore
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
+      <div class="hero__rail-item" role="listitem">
+        <strong>Dual-Track</strong>
+        <span>Symmetric rollover chassis</span>
+      </div>
+      <div class="hero__rail-item" role="listitem">
+        <strong>YOLOv11</strong>
+        <span>Reported &gt;90% eval target</span>
+      </div>
+      <div class="hero__rail-item" role="listitem">
+        <strong>30° / 2h+</strong>
+        <span>Slope &amp; solar design targets</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== 02. MISSION & WILDFIRE CRISIS (IVORY) ===================== -->
-<section class="chapter chapter--ivory" id="about" data-nav-theme="light" aria-labelledby="about-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">02</span>
-  <div class="canopy-shadow" aria-hidden="true"></div>
+<!-- ===================== 02. MISSION & VERIFIED WILDFIRE CONTEXT ===================== -->
+<section class="band band--ivory" id="about" data-nav-theme="light" aria-labelledby="about-title">
   <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow">We are PyroGuard</span>
-        <span class="chapter-head__idx">02 / 08 · MISSION</span>
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">02 · Problem &amp; Mission</span>
+        <h2 class="sec-title" id="about-title">Reducing dry surface <em>fuel before ignition</em></h2>
       </div>
-      <h2 class="display-h2" id="about-title" data-line-reveal>
-        <span class="line-mask"><span>Innovating Wildfire</span></span><br />
-        <span class="line-mask"><span><em>Prevention at the Source</em></span></span>
-      </h2>
-      <p class="sec-lead reveal">
-        From dry, flammable leaf accumulation to extruded organic pulp — tackling natural ignition fuel before a spark becomes a forest fire.
+      <p class="sec-lead">
+        Accumulated dry leaves and woody litter form an accessible fuel bed along forest floors and wildland-urban edges. PyroGuard targets that layer mechanically on site instead of hauling debris out of steep terrain.
       </p>
     </div>
 
     <div class="mission-grid">
-      <div class="reveal">
-        <div class="mission-stat">
-          <span class="mission-stat__val">6.7M ha</span>
-          <span class="mission-stat__cap">Tropical rainforest lost to wildfires in 2024 · +80% year-on-year</span>
+      <div class="mission-copy reveal">
+        <div class="wf-stats" role="list" aria-label="Verified wildfire statistics">
+          <div class="wf-stat" role="listitem">
+            <strong class="is-amber">6.7M ha</strong>
+            <span>Record global tropical primary forest loss in 2024 — fires drove nearly 50% of that loss for the first time on record.</span>
+          </div>
+          <div class="wf-stat" role="listitem">
+            <strong>&gt;37,000 ac</strong>
+            <span>Combined burn area of the January 2025 Palisades and Eaton Fires in Los Angeles County (31 fatalities, &gt;11,600 homes destroyed).</span>
+          </div>
         </div>
-        <p class="mission-copy__lead">
-          In 2024, wildfires destroyed 6.7 million hectares of tropical rainforest globally&mdash;an 80% surge year-on-year. In particular, California experienced its worst wildfire disaster in U.S. history, raging for over three weeks, burning 60,000 acres of land and claiming 31 lives. These devastating events drive our search for solutions.
+        <p class="source-caption" style="margin-bottom: 20px;">
+          Sources: World Resources Institute (WRI) / University of Maryland Global Forest Watch (May 2025); California State Auditor Report 2025-114 &amp; CAL FIRE (January 2025 fires, contained Jan 31, 2025). Prior drafts mistakenly cited 2024 / 60,000 acres; corrected here.
         </p>
-        <p class="mission-copy__body">
-          Leveraging the AI and robotics skills that we have learnt, we have developed an autonomous forest cleaning robot capable of autonomously identifying, collecting, chewing, pulping the accumulated leaves and ejecting the processed debris on-site, transforming dry, flammable leaves into extruded pureed leaves. This not only effectively reduces the fire risk caused by leaf buildup but also speeds up the conversion of leaf litter into compost.
+
+        <p>
+          Extreme winds, drought, heat, and human ignition sources all drive major wildfires. Rather than claiming leaf removal alone prevents wildfires, PyroGuard focuses on a targeted preventive task: collecting loose, dry surface leaf piles inside difficult-to-access woodland zones, shredding them internally, blending in water mist, and returning moistened leaf puree onto the forest floor.
         </p>
+        <div class="scope-note">
+          <strong>Ecological note:</strong> Moistening shredded dry litter reduces loose dry surface fuel immediately on the cleared strip. Turning that discharged puree into compost through accelerated natural decomposition is a <strong>design objective that requires multi-season field validation</strong> — not a proven finished-compost result.
+        </div>
       </div>
 
-      <div class="diptych" data-vel-skew>
-        <figure class="diptych__fig diptych__fig--a" data-parallax="a">
-          <div class="curtain" data-curtain>
-            <img src="assets/img/orig/innovator.jpg" alt="PyroGuard robot clearing dry leaf litter on the forest floor" />
-          </div>
-          <figcaption>
-            <span>Fig. 01 · Field Chassis</span>
-            <span>Dual-layer symmetric tracks</span>
-          </figcaption>
+      <div class="diptych reveal reveal-d1">
+        <figure>
+          <span class="media-tag">Authentic Field Photo</span>
+          <img src="assets/img/orig/innovator.jpg" alt="PyroGuard dual-track chassis on dry autumn forest floor leaves" loading="lazy" />
+          <figcaption>Symmetric tracked prototype with full-height white rotary brushes on dry litter.</figcaption>
         </figure>
-        <figure class="diptych__fig diptych__fig--b" data-parallax="b">
-          <div class="curtain curtain--d1" data-curtain>
-            <img src="assets/img/orig/innovator-1.jpg" alt="The PyroGuard team developing and testing the robot around laptops and prototype hardware" />
-          </div>
-          <figcaption>
-            <span>Fig. 02 · Engineering Studio</span>
-            <span>FRC-founded robotics team</span>
-          </figcaption>
+        <figure>
+          <span class="media-tag">Authentic Studio Photo</span>
+          <img src="assets/img/orig/innovator-1.jpg" alt="PyroGuard student team testing software and hardware in their studio" loading="lazy" />
+          <figcaption>FIRST Robotics Competition (FRC) student builders testing vision and hardware integration.</figcaption>
         </figure>
-      </div>
-    </div>
-
-    <div class="telemetry-strip reveal">
-      <div class="telemetry-cell" data-spotlight>
-        <div class="telemetry-cell__num"><span data-count="2000">2,000</span><sup>m²</sup></div>
-        <div class="telemetry-cell__label">Daily Cleanup Coverage</div>
-        <span class="telemetry-cell__code">Autonomous sector sweep</span>
-      </div>
-      <div class="telemetry-cell" data-spotlight>
-        <div class="telemetry-cell__num"><span data-count="90">90</span><sup>%</sup></div>
-        <div class="telemetry-cell__label">Recognition Accuracy</div>
-        <span class="telemetry-cell__code">YOLOv11 detection &amp; recall</span>
-      </div>
-      <div class="telemetry-cell" data-spotlight>
-        <div class="telemetry-cell__num"><span data-count="30">30</span><sup>&deg;</sup></div>
-        <div class="telemetry-cell__label">Maximum Climbing Gradient</div>
-        <span class="telemetry-cell__code">Rollover-proof tracks</span>
-      </div>
-      <div class="telemetry-cell" data-spotlight>
-        <div class="telemetry-cell__num"><span data-count="2">2</span><sup>h+</sup></div>
-        <div class="telemetry-cell__label">Solar-Powered Runtime</div>
-        <span class="telemetry-cell__code">Off-grid + rain hibernation</span>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ===================== KINETIC MARQUEE (ORYZO AI SIGNATURE) ===================== -->
-<div class="marquee" data-marquee aria-hidden="true">
-  <div class="marquee__track" data-marquee-track>
-    <div class="marquee__group" data-marquee-group>
-      <span>YOLOv11 Vision</span><i></i>
-      <em>30&deg; Climbing Tracks</em><i></i>
-      <span>Solar-Assisted</span><i></i>
-      <em>BeiDou Fleet</em><i></i>
-      <span>On-Site Compost</span><i></i>
-      <em>Guard the Green</em><i></i>
-    </div>
-    <div class="marquee__group">
-      <span>YOLOv11 Vision</span><i></i>
-      <em>30&deg; Climbing Tracks</em><i></i>
-      <span>Solar-Assisted</span><i></i>
-      <em>BeiDou Fleet</em><i></i>
-      <span>On-Site Compost</span><i></i>
-      <em>Guard the Green</em><i></i>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== 03. HARDWARE DOSSIER / ADVANTAGES (OBSIDIAN) ===================== -->
-<section class="chapter chapter--obsidian" id="advantages" data-nav-theme="dark" aria-labelledby="advantages-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">03</span>
+<!-- ===================== 03. HARDWARE ARCHITECTURE DOSSIER ===================== -->
+<section class="band band--charcoal" id="advantages" data-nav-theme="dark" aria-labelledby="hw-title">
   <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow eyebrow--lichen">Hardware Architecture</span>
-        <span class="chapter-head__idx">03 / 08 · ADVANTAGES</span>
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">03 · Hardware Architecture</span>
+        <h2 class="sec-title" id="hw-title">Four integrated <em>engineering modules</em></h2>
       </div>
-      <h2 class="display-h2 display-h2--light" id="advantages-title" data-line-reveal>
-        <span class="line-mask"><span>Innovative</span></span><br />
-        <span class="line-mask"><span><em>Advantages</em></span></span>
-      </h2>
-      <p class="sec-lead sec-lead--light reveal">
-        Four integrated engineering modules built for steep, remote, off-grid forest floors — select any subsystem to inspect its technical schematic.
+      <p class="sec-lead">
+        Select each subsystem to inspect its Blender Cycles 3D render and review what is built in the current prototype versus what remains a design target or pending intellectual-property filing.
       </p>
     </div>
 
-    <div class="dossier reveal" data-dossier>
+    <div class="dossier reveal">
       <div class="dossier__list" role="tablist" aria-label="PyroGuard hardware subsystems">
-        <button class="dossier__tab is-active" data-spotlight type="button" role="tab" id="tab-tracks" aria-selected="true" aria-controls="panel-tracks" data-dossier-tab data-dossier-label="MODULE 01 · LOCOMOTION">
-          <span class="dossier__icon"><img src="assets/img/orig/ico-1.png" alt="" /></span>
-          <span class="dossier__num">01 · CHASSIS</span>
-          <span class="dossier__title">Dual-Layer Symmetric Tank-Track Locomotion Structure</span>
-          <ul class="dossier__bullets">
-            <li>Remains fully operational even after rollovers on uneven terrain</li>
-            <li>Climbs gradients up to 30&deg; · utility model patent pending</li>
-          </ul>
+        <button class="dossier__tab is-active" type="button" role="tab" id="ptab-tracks" aria-selected="true" aria-controls="ppanel-tracks" data-dossier-tab>
+          <span class="dossier__num">01 · Locomotion</span>
+          <span class="dossier__title">Dual-Layer Symmetric Tank Tracks</span>
+          <span class="dossier__desc">Symmetric geometry allows bidirectional driving after steep-slope rollovers; climbs up to 30° (design target).</span>
         </button>
 
-        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-vision" aria-selected="false" aria-controls="panel-vision" data-dossier-tab data-dossier-label="MODULE 02 · PERCEPTION">
-          <span class="dossier__icon"><img src="assets/img/orig/ico-2.png" alt="" /></span>
-          <span class="dossier__num">02 · VISION AI</span>
-          <span class="dossier__title">AI-Powered Automatic Identification and Path Planning</span>
-          <ul class="dossier__bullets">
-            <li>YOLO Version 11 recognition and recall rate exceeding 90%</li>
-            <li>Detection system software copyright pending</li>
-          </ul>
+        <button class="dossier__tab" type="button" role="tab" id="ptab-vision" aria-selected="false" aria-controls="ppanel-vision" data-dossier-tab>
+          <span class="dossier__num">02 · Perception</span>
+          <span class="dossier__title">YOLOv11 Vision &amp; Path Planning</span>
+          <span class="dossier__desc">You Only Look Once (YOLO) v11 object detection isolates dry leaf piles and feeds a local route planner.</span>
         </button>
 
-        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-solar" aria-selected="false" aria-controls="panel-solar" data-dossier-tab data-dossier-label="MODULE 03 · POWER">
-          <span class="dossier__icon"><img src="assets/img/orig/ico-3.png" alt="" /></span>
-          <span class="dossier__num">03 · ENERGY</span>
-          <span class="dossier__title">Solar-Powered Operation and Rain-Adaptive Protection</span>
-          <ul class="dossier__bullets">
-            <li>Eco-friendly, energy-saving 2h+ solar-assisted runtime</li>
-            <li>Automatic rain hibernation for off-grid variable weather</li>
-          </ul>
+        <button class="dossier__tab" type="button" role="tab" id="ptab-solar" aria-selected="false" aria-controls="ppanel-solar" data-dossier-tab>
+          <span class="dossier__num">03 · Power</span>
+          <span class="dossier__title">Solar Charging &amp; Rain Hibernation</span>
+          <span class="dossier__desc">Off-grid solar-assisted energy concept targeting 2h+ runtime with rain-adaptive sleep mode.</span>
         </button>
 
-        <button class="dossier__tab" data-spotlight type="button" role="tab" id="tab-iot" aria-selected="false" aria-controls="panel-iot" data-dossier-tab data-dossier-label="MODULE 04 · TELEMETRY">
-          <span class="dossier__icon"><img src="assets/img/orig/ico-4.png" alt="" /></span>
-          <span class="dossier__num">04 · PLATFORM</span>
-          <span class="dossier__title">IoT Management Platform</span>
-          <ul class="dossier__bullets">
-            <li>BeiDou Navigation Satellite System positioning &amp; fault alarms</li>
-            <li>Real-time monitoring and coordinated multi-unit management</li>
-          </ul>
+        <button class="dossier__tab" type="button" role="tab" id="ptab-iot" aria-selected="false" aria-controls="ppanel-iot" data-dossier-tab>
+          <span class="dossier__num">04 · Telemetry Architecture</span>
+          <span class="dossier__title">BeiDou &amp; IoT Fleet Concept</span>
+          <span class="dossier__desc">Planned Internet of Things (IoT) platform integrating BeiDou satellite positioning and fault alerts for future fleets.</span>
         </button>
       </div>
 
-      <div class="dossier__stage" data-dossier-stage>
-        <div class="dossier__stage-head">
-          <span data-dossier-active-tag>MODULE 01 · LOCOMOTION</span>
-          <span>3D PBR · CYCLES · FIG. A–D</span>
+      <div class="dossier__stage">
+        <div class="dossier__panel is-active" id="ppanel-tracks" role="tabpanel" aria-labelledby="ptab-tracks">
+          <div class="dossier__media">
+            <span class="media-tag media-tag--dark">3D CAD / Cycles Render</span>
+            <img src="assets/img/3d/dossier-tracks.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard aluminum chassis and dual-layer symmetric tracks climbing forest slope" loading="lazy" />
+          </div>
+          <div class="dossier__cap">
+            <span>Status: <b>Prototype demonstrated · 30° endurance pending</b></span>
+            <span>IP: <b>Utility-model patent pending</b></span>
+          </div>
         </div>
 
-        <div class="dossier__panels">
-          <!-- Panel 01: Dual-Layer Symmetric Tank Tracks -->
-          <div class="dossier__panel is-active" id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" aria-hidden="false" data-dossier-panel>
-            <div class="dossier__viewport" data-dossier-viewport>
-              <div class="dossier__card3d" data-dossier-card>
-                <img class="dossier__render" src="assets/img/3d/dossier-tracks.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard dual-layer symmetric tank tracks climbing a steep leaf-litter forest slope" />
-                <span class="dossier__sheen" aria-hidden="true"></span>
-                <span class="dossier__sweep" aria-hidden="true"></span>
-                <span class="dossier__badge">BLENDER 3D · PBR</span>
-                <span class="dossier__hud">30° MAX CLIMB</span>
-              </div>
-            </div>
-            <div class="dossier__caption">
-              <span>Rollover recovery: <b>Instant bidirectional drive</b></span>
-              <span>Filing: <b>Utility model patent pending</b></span>
-            </div>
+        <div class="dossier__panel" id="ppanel-vision" role="tabpanel" aria-labelledby="ptab-vision" hidden>
+          <div class="dossier__media">
+            <span class="media-tag media-tag--dark">3D CAD / Cycles Render</span>
+            <img src="assets/img/3d/dossier-vision.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard camera scanning dry forest leaf pile" loading="lazy" />
           </div>
-
-          <!-- Panel 02: YOLOv11 Vision & Path Planning -->
-          <div class="dossier__panel" id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" aria-hidden="true" data-dossier-panel>
-            <div class="dossier__viewport" data-dossier-viewport>
-              <div class="dossier__card3d" data-dossier-card>
-                <img class="dossier__render" src="assets/img/3d/dossier-vision.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard optical AI sensor projecting a lichen scan cone with ember bounding brackets onto dry autumn leaves" />
-                <span class="dossier__sheen" aria-hidden="true"></span>
-                <span class="dossier__sweep" aria-hidden="true"></span>
-                <span class="dossier__badge">YOLOv11 · OPTICS</span>
-                <span class="dossier__hud">CONF &gt; 0.90</span>
-              </div>
-            </div>
-            <div class="dossier__caption">
-              <span>Accuracy &amp; recall: <b>&gt;90% validated</b></span>
-              <span>IP: <b>Software copyright pending</b></span>
-            </div>
+          <div class="dossier__cap">
+            <span>Evaluation: <b>&gt;90% reported target (logs pending)</b></span>
+            <span>IP: <b>Software copyright pending</b></span>
           </div>
+        </div>
 
-          <!-- Panel 03: Solar & Rain-Adaptive Protection -->
-          <div class="dossier__panel" id="panel-solar" role="tabpanel" aria-labelledby="tab-solar" aria-hidden="true" data-dossier-panel>
-            <div class="dossier__viewport" data-dossier-viewport>
-              <div class="dossier__card3d" data-dossier-card>
-                <img class="dossier__render" src="assets/img/3d/dossier-solar.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard top-mounted monocrystalline solar array repelling rain droplets with water beads on the housing" />
-                <span class="dossier__sheen" aria-hidden="true"></span>
-                <span class="dossier__sweep" aria-hidden="true"></span>
-                <span class="dossier__badge">SOLAR · IP HOUSING</span>
-                <span class="dossier__hud">2H+ · AUTO SLEEP</span>
-              </div>
-            </div>
-            <div class="dossier__caption">
-              <span>Endurance: <b>2h+ solar runtime</b></span>
-              <span>Mode: <b>All-weather off-grid</b></span>
-            </div>
+        <div class="dossier__panel" id="ppanel-solar" role="tabpanel" aria-labelledby="ptab-solar" hidden>
+          <div class="dossier__media">
+            <span class="media-tag media-tag--dark">3D CAD / Cycles Render</span>
+            <img src="assets/img/3d/dossier-solar.jpg" width="960" height="640" alt="3D Cycles render of PyroGuard solar top panel repelling rain droplets" loading="lazy" />
           </div>
+          <div class="dossier__cap">
+            <span>Status: <b>Design target (multi-weather trial pending)</b></span>
+            <span>Endurance: <b>2h+ solar-assisted target</b></span>
+          </div>
+        </div>
 
-          <!-- Panel 04: BeiDou IoT Management Platform -->
-          <div class="dossier__panel" id="panel-iot" role="tabpanel" aria-labelledby="tab-iot" aria-hidden="true" data-dossier-panel>
-            <div class="dossier__viewport" data-dossier-viewport>
-              <div class="dossier__card3d" data-dossier-card>
-                <img class="dossier__render" src="assets/img/3d/dossier-iot.jpg" width="960" height="640" alt="3D Cycles diorama of three PyroGuard robots across forested mountain ridges linked by telemetry arcs to a BeiDou satellite" />
-                <span class="dossier__sheen" aria-hidden="true"></span>
-                <span class="dossier__sweep" aria-hidden="true"></span>
-                <span class="dossier__badge">BEIDOU SAT-LINK</span>
-                <span class="dossier__hud">MULTI-UNIT FLEET</span>
-              </div>
-            </div>
-            <div class="dossier__caption">
-              <span>Positioning: <b>BeiDou Satellite System</b></span>
-              <span>Fleet: <b>Coordinated zone dispatch</b></span>
-            </div>
+        <div class="dossier__panel" id="ppanel-iot" role="tabpanel" aria-labelledby="ptab-iot" hidden>
+          <div class="dossier__media">
+            <span class="media-tag media-tag--dark">3D CAD / Cycles Render</span>
+            <img src="assets/img/3d/dossier-iot.jpg" width="960" height="640" alt="3D Cycles diorama of multiple PyroGuard robots linked to a BeiDou satellite over forested ridges" loading="lazy" />
+          </div>
+          <div class="dossier__cap">
+            <span>Status: <b>Proposed multi-unit architecture</b></span>
+            <span>Single-unit prototype built; fleet not yet deployed</span>
           </div>
         </div>
       </div>
@@ -395,327 +280,798 @@
   </div>
 </section>
 
-<!-- ===================== 04. HOW PYROGUARD WORKS (UPGRADED 2D LINES & SHAPES) ===================== -->
-<section class="chapter chapter--obsidian" id="how-it-works" data-nav-theme="dark" aria-labelledby="process-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">04</span>
+<!-- ===================== 04. FLAGSHIP 6-STAGE 2D ENGINEERING CUTAWAY ===================== -->
+<section class="band band--obsidian" id="how-it-works" data-nav-theme="dark" aria-labelledby="proc-title">
   <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow eyebrow--lichen">Autonomous Pipeline</span>
-        <span class="chapter-head__idx">04 / 08 · PROCESS</span>
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">04 · Interactive 2D Engineering Cutaway</span>
+        <h2 class="sec-title" id="proc-title">Six stages in one <em>continuous pass</em></h2>
       </div>
-      <h2 class="display-h2 display-h2--light" id="process-title" data-line-reveal>
-        <span class="line-mask"><span>From dry leaf litter</span></span><br />
-        <span class="line-mask"><span>to pulp in <em>one pass</em></span></span>
-      </h2>
-      <p class="sec-lead sec-lead--light reveal">
-        Autoplays and loops continuously while in view — click any stage below to inspect the mechanical chain directly.
+      <p class="sec-lead">
+        Drawn to actual prototype proportions — bright 6061 aluminum alloy chassis, full-height symmetric front and rear white brushes in violet brackets, small front camera, and rear-bottom underbody moist puree discharge with no external rear tube.
       </p>
     </div>
 
-    <div class="process" id="process-demo" data-stage="identify">
-      <div class="process__topbar">
-        <span class="process__counter"><i></i><span data-process-counter>STAGE 01 / 06 · IDENTIFY</span></span>
-        <span class="process__spec" data-process-spec>YOLOv11 optical scan · leaf pile detection</span>
+    <div class="pg-card" id="pg-demo" data-stage="identify" role="region" aria-label="PyroGuard six-stage illustrative processing cutaway">
+      <div class="pg-topbar">
+        <span class="pg-topbar__status" id="pg-status">STAGE 01 / 06 · IDENTIFY</span>
+        <span class="pg-topbar__tag">Illustrative Engineering Cutaway · Simulated Cycle</span>
       </div>
 
-      <figure class="process__scene" aria-hidden="true">
-        <div class="process__grid-lines"></div>
-        <div class="process__ground"></div>
-        <div class="process__route"><i></i><i></i><i></i></div>
-        <div class="process__scan"></div>
-        <div class="process__leaves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="process__target"><span class="process__target-tag">DRY LEAF · 94%</span></div>
-        <div class="process__robot">
-          <div class="process__sensor"></div>
-          <div class="process__shell">
-            <span class="process__brand">PYROGUARD</span>
-            <span class="process__vents" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <div class="process__chamber">
-              <span class="process__material"></span>
-              <span class="process__shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="process__blades">
-                <svg class="process__gear process__gear--a" viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M78.4,44.1 L95.7,44.6 L95.7,55.4 L78.4,55.9 L74.2,65.9 L86.1,78.5 L78.5,86.1 L65.9,74.2 L55.9,78.4 L55.4,95.7 L44.6,95.7 L44.1,78.4 L34.1,74.2 L21.5,86.1 L13.9,78.5 L25.8,65.9 L21.6,55.9 L4.3,55.4 L4.3,44.6 L21.6,44.1 L25.8,34.1 L13.9,21.5 L21.5,13.9 L34.1,25.8 L44.1,21.6 L44.6,4.3 L55.4,4.3 L55.9,21.6 L65.9,25.8 L78.5,13.9 L86.1,21.5 L74.2,34.1 Z" fill="#eef2f5" stroke="#36464d" stroke-width="4" stroke-linejoin="round"/>
-                  <circle cx="50" cy="50" r="15" fill="#2c3a40" stroke="#dc5000" stroke-width="3"/>
-                  <circle cx="50" cy="50" r="6" fill="#e2e8ec"/>
-                </svg>
-                <svg class="process__gear process__gear--b" viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M78.4,44.1 L95.7,44.6 L95.7,55.4 L78.4,55.9 L74.2,65.9 L86.1,78.5 L78.5,86.1 L65.9,74.2 L55.9,78.4 L55.4,95.7 L44.6,95.7 L44.1,78.4 L34.1,74.2 L21.5,86.1 L13.9,78.5 L25.8,65.9 L21.6,55.9 L4.3,55.4 L4.3,44.6 L21.6,44.1 L25.8,34.1 L13.9,21.5 L21.5,13.9 L34.1,25.8 L44.1,21.6 L44.6,4.3 L55.4,4.3 L55.9,21.6 L65.9,25.8 L78.5,13.9 L86.1,21.5 L74.2,34.1 Z" fill="#d6dfe5" stroke="#36464d" stroke-width="4" stroke-linejoin="round"/>
-                  <circle cx="50" cy="50" r="15" fill="#2c3a40" stroke="#e9e778" stroke-width="3"/>
-                  <circle cx="50" cy="50" r="6" fill="#e2e8ec"/>
-                </svg>
-              </span>
-              <span class="process__water"><i></i><i></i><i></i></span>
-            </div>
-          </div>
-          <div class="process__intake"></div>
-          <div class="process__under-slot"></div>
-          <div class="process__pour"><span class="process__stream process__stream--main"></span><span class="process__stream process__stream--side"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="process__track"></div>
-          <div class="process__brush process__brush--front">
-            <span class="process__roller"></span>
-            <span class="process__roller"></span>
-          </div>
-          <div class="process__brush process__brush--rear">
-            <span class="process__roller"></span>
-            <span class="process__roller"></span>
-          </div>
-        </div>
-        <div class="process__deposit"></div>
-        <div class="process__mechanism">
-          <span data-mechanism="collect">Dual-side stiff brush intake</span>
-          <span data-mechanism="shred">Dual 8-tooth shredder blades</span>
-          <span data-mechanism="pulp">Overhead 3-nozzle water mist</span>
-          <span data-mechanism="discharge">Underbody wet puree discharge</span>
-        </div>
-      </figure>
+      <div class="pg-stage">
+        <svg class="pg-svg" viewBox="0 0 960 440" role="img" aria-label="Continuous forest-floor cutaway showing PyroGuard scanning a dry leaf pile, planning a short route on an overhead mini-map, sweeping leaves inside via full-height front white brushes, shredding with dual 8-tooth blades, misting with 3 nozzles into moist olive puree, and discharging from beneath the rear underside onto dark brown forest soil.">
+          <defs>
+            <linearGradient id="pgSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b1a16" />
+              <stop offset="62%" stop-color="#132b24" />
+              <stop offset="100%" stop-color="#1c352a" />
+            </linearGradient>
+            <linearGradient id="pgSoil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38291c" />
+              <stop offset="26%" stop-color="#271c12" />
+              <stop offset="100%" stop-color="#140e09" />
+            </linearGradient>
+            <linearGradient id="pgAlu" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#eef2f5" />
+              <stop offset="48%" stop-color="#d0d8de" />
+              <stop offset="100%" stop-color="#aeb9c2" />
+            </linearGradient>
+            <linearGradient id="pgChamber" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dfe6ec" />
+              <stop offset="100%" stop-color="#bbc6cf" />
+            </linearGradient>
+            <linearGradient id="pgScan" x1="1" y1="0" x2="0" y2="0.6">
+              <stop offset="0%" stop-color="#e0c25c" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#e0c25c" stop-opacity="0.03" />
+            </linearGradient>
+            <linearGradient id="pgMist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fd6f5" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#7fd6f5" stop-opacity="0.08" />
+            </linearGradient>
+            <clipPath id="pgTrackClip">
+              <rect x="515" y="294" width="234" height="44" rx="22" />
+            </clipPath>
+          </defs>
 
-      <div class="process__footer">
-        <div class="process__copy">
-          <h3 class="process__stage-title" data-process-stage-title><span>01 / 06</span>Identify</h3>
-          <p id="process-summary">PyroGuard scans for dry leaves and follows a short planned route to the pile. Full-height dual rotary brushes sweep leaves into the intake. Inside, blades shred the leaves and a water mist blends them into moist olive-green leaf puree, which flows directly from beneath the robot onto the forest floor.</p>
+          <!-- Woodland Sky & Distant Layered Tree Silhouettes (NO grid lines!) -->
+          <rect x="0" y="0" width="960" height="340" fill="url(#pgSky)" />
+          <!-- Far muted trunks & green canopies -->
+          <g opacity="0.55">
+            <rect x="76" y="88" width="22" height="252" fill="#0d211b" />
+            <ellipse cx="87" cy="96" rx="74" ry="62" fill="#173a2c" />
+            <rect x="260" y="102" width="18" height="238" fill="#0d211b" />
+            <ellipse cx="269" cy="108" rx="68" ry="54" fill="#1d4534" />
+            <rect x="448" y="92" width="24" height="248" fill="#0d211b" />
+            <ellipse cx="460" cy="98" rx="82" ry="60" fill="#153528" />
+            <rect x="688" y="84" width="22" height="256" fill="#0d211b" />
+            <ellipse cx="699" cy="92" rx="78" ry="64" fill="#1b4231" />
+            <rect x="858" y="104" width="20" height="236" fill="#0d211b" />
+            <ellipse cx="868" cy="112" rx="70" ry="56" fill="#143225" />
+          </g>
+          <!-- Soft midground green canopy band -->
+          <path d="M0 302 Q160 282 320 296 T640 290 T960 300 L960 342 L0 342 Z" fill="#162b21" />
+
+          <!-- Dark Loamy Brown Forest Floor (NOT yellow!) -->
+          <rect x="0" y="340" width="960" height="100" fill="url(#pgSoil)" />
+          <line x1="0" y1="340" x2="960" y2="340" stroke="#5a432d" stroke-width="2" />
+          <!-- Soil pebbles & roots -->
+          <g fill="#4d3a28" opacity="0.55">
+            <ellipse cx="94" cy="366" rx="14" ry="4" />
+            <ellipse cx="308" cy="382" rx="10" ry="3" />
+            <ellipse cx="540" cy="370" rx="18" ry="4.5" />
+            <ellipse cx="786" cy="390" rx="12" ry="3.5" />
+            <ellipse cx="888" cy="362" rx="15" ry="3.8" />
+          </g>
+
+          <!-- Before/After Cleared & Moistened Ground Comparison Strips -->
+          <rect id="pg-ground-cleared" x="485" y="337" width="0" height="6" rx="2" fill="#2e2318" opacity="0" />
+          <rect id="pg-ground-after" x="692" y="334" width="0" height="9" rx="4" fill="#4f6336" stroke="#2c3a1d" stroke-width="1" opacity="0" />
+          <g id="pg-before-after" opacity="0">
+            <text x="200" y="392" class="pg-mono" font-size="10" fill="#c9ab80" text-anchor="middle">CLEARED DRY STRIP</text>
+            <text x="515" y="392" class="pg-mono" font-size="10" fill="#9db97e" text-anchor="middle">MOIST PUREE LAYER (BEFORE/AFTER)</text>
+          </g>
+
+          <!-- Rich Dry Autumn Leaf Pile on the Left -->
+          <g id="pg-pile-dry">
+            <ellipse cx="215" cy="340" rx="92" ry="11" fill="#18110b" opacity="0.65" />
+            <path d="M126 340 Q152 296 205 288 Q254 282 288 308 Q304 324 304 340 Z" fill="#8b5524" />
+            <!-- Layered individual autumn leaves -->
+            <g stroke="#4e2b0d" stroke-width="0.9">
+              <ellipse cx="164" cy="328" rx="17" ry="8" transform="rotate(-18 164 328)" fill="#c98032" />
+              <ellipse cx="195" cy="312" rx="18" ry="8.5" transform="rotate(14 195 312)" fill="#b86b25" />
+              <ellipse cx="232" cy="306" rx="19" ry="8.5" transform="rotate(-12 232 306)" fill="#d6923c" />
+              <ellipse cx="264" cy="322" rx="17" ry="8" transform="rotate(24 264 322)" fill="#a85a20" />
+              <ellipse cx="214" cy="329" rx="20" ry="8.5" transform="rotate(6 214 329)" fill="#dc9942" />
+              <ellipse cx="182" cy="336" rx="16" ry="7" transform="rotate(-6 182 336)" fill="#a36026" />
+              <ellipse cx="246" cy="335" rx="18" ry="7" transform="rotate(-15 246 335)" fill="#c67b2f" />
+              <ellipse cx="278" cy="334" rx="14" ry="6.5" transform="rotate(12 278 334)" fill="#8e4e1c" />
+              <ellipse cx="144" cy="334" rx="14" ry="6" transform="rotate(-22 144 334)" fill="#b36d28" />
+              <ellipse cx="214" cy="296" rx="15" ry="7" transform="rotate(8 214 296)" fill="#e0a44d" />
+            </g>
+          </g>
+
+          <!-- Stage 01 Optical Detection Box -->
+          <g id="pg-detect-box" opacity="0">
+            <rect x="118" y="274" width="194" height="72" rx="4" fill="none" stroke="#e06a29" stroke-width="2" />
+            <rect x="118" y="253" width="174" height="20" rx="3" fill="#e06a29" />
+            <text x="205" y="267" text-anchor="middle" class="pg-mono" font-size="9.5" font-weight="600" fill="#ffffff">DRY LEAF PILE · SIMULATED</text>
+          </g>
+
+          <!-- Stage 01 Scan Cone (from small front camera lip) -->
+          <polygon id="pg-scan-cone" points="534,218 126,282 290,340" fill="url(#pgScan)" opacity="0" />
+
+          <!-- Stage 02 Route Line: STRICTLY from FRONT of robot to actual leaf pile -->
+          <g id="pg-route-group">
+            <line id="pg-route-line" x1="508" y1="322" x2="275" y2="322" stroke="#9db97e" stroke-width="2.5" stroke-dasharray="9 6" opacity="0" />
+            <text id="pg-route-dist" x="392" y="311" text-anchor="middle" class="pg-mono" font-size="10.5" fill="#9db97e" opacity="0">SHORT APPROACH ROUTE</text>
+          </g>
+
+          <!-- Stage 02 Conceptual Overhead Mini-Map Inset -->
+          <g id="pg-minimap" transform="translate(30,24)" opacity="0">
+            <rect x="0" y="0" width="166" height="96" rx="8" fill="#0d1714" fill-opacity="0.92" stroke="#9db97e" stroke-opacity="0.45" stroke-width="1" />
+            <text x="12" y="18" class="pg-mono" font-size="8.5" fill="#9db97e" letter-spacing="0.08em">CONCEPTUAL ROUTE MAP</text>
+            <!-- Stylized tree obstacles -->
+            <circle cx="80" cy="40" r="9" fill="#214635" stroke="#3c6e54" stroke-width="1" />
+            <circle cx="96" cy="76" r="8" fill="#214635" stroke="#3c6e54" stroke-width="1" />
+            <!-- Target leaf zone -->
+            <ellipse cx="38" cy="62" rx="14" ry="9" fill="#c98032" opacity="0.85" />
+            <!-- Planned curved path avoiding obstacles -->
+            <path d="M 118 64 Q 78 46 40 62" fill="none" stroke="#9db97e" stroke-width="2" stroke-dasharray="5 4" />
+            <circle id="pg-mini-dot" cx="118" cy="64" r="5" fill="#e06a29" stroke="#ffffff" stroke-width="1.2" />
+            <text x="12" y="88" class="pg-mono" font-size="8" fill="#9fb0a4">Simulated local path</text>
+          </g>
+
+          <!-- Intake Sweeping Leaf Stream (Stage 03) -->
+          <g id="pg-intake-stream" opacity="0">
+            <ellipse cx="290" cy="316" rx="10" ry="5" fill="#d6923c" transform="rotate(-15 290 316)" />
+            <ellipse cx="316" cy="296" rx="9" ry="4.5" fill="#c98032" transform="rotate(10 316 296)" />
+            <ellipse cx="338" cy="278" rx="9" ry="4.5" fill="#e0a44d" transform="rotate(-8 338 278)" />
+          </g>
+
+          <!-- =============================================================
+               PYROGUARD ROBOT — Bright 6061 Aluminum Alloy, Full-Height
+               Symmetric Front & Rear White Brushes + Violet Brackets,
+               Rear-Bottom Underbody Discharge (NO rear tube!)
+               ============================================================= -->
+          <g id="pg-robot">
+            <!-- Ground contact shadow -->
+            <ellipse cx="634" cy="340" rx="142" ry="9" fill="#0d0905" opacity="0.65" />
+
+            <!-- Rear-Bottom Underbody Moist Puree Stream (flows straight onto dark soil, NO tube!) -->
+            <g id="pg-under-pour" opacity="0">
+              <path d="M674 316 Q682 328 690 340 L710 340 Q704 328 698 316 Z" fill="#5e753f" />
+              <path d="M680 318 Q686 330 694 340 L702 340 Q697 330 692 318 Z" fill="#829b59" opacity="0.7" />
+              <ellipse cx="699" cy="340" rx="22" ry="6" fill="#4e6334" />
+            </g>
+
+            <!-- Bright Interior Processing Chamber (visible once outer aluminum cover glides up) -->
+            <rect x="556" y="218" width="158" height="98" rx="8" fill="url(#pgChamber)" stroke="#3e4b54" stroke-width="2" />
+            <!-- Underbody Discharge Opening Slot near REAR underside -->
+            <rect x="668" y="312" width="36" height="8" rx="2" fill="#2a353c" />
+            <text x="635" y="232" text-anchor="middle" class="pg-mono" font-size="7.5" fill="#46555f" letter-spacing="0.06em">6061 ALUMINUM CHAMBER</text>
+
+            <!-- Overhead 3-Nozzle Brass Water-Mist Rail -->
+            <line x1="598" y1="238" x2="692" y2="238" stroke="#6c7a85" stroke-width="3" />
+            <rect x="608" y="238" width="7" height="7" rx="1" fill="#c79e3e" />
+            <rect x="641" y="238" width="7" height="7" rx="1" fill="#c79e3e" />
+            <rect x="674" y="238" width="7" height="7" rx="1" fill="#c79e3e" />
+
+            <!-- Water Mist Cones (Stage 05) -->
+            <g id="pg-mist-cones" opacity="0">
+              <polygon points="611.5,245 592,306 631,306" fill="url(#pgMist)" />
+              <polygon points="644.5,245 625,306 664,306" fill="url(#pgMist)" />
+              <polygon points="677.5,245 658,306 697,306" fill="url(#pgMist)" />
+            </g>
+
+            <!-- Dual Counter-Rotating 8-Tooth Alloy Shredder Blades -->
+            <g id="pg-blade-a">
+              <path d="M595 243 L600 253 L611 249 L607 260 L618 265 L608 271 L613 282 L602 279 L596 290 L590 279 L579 283 L583 272 L572 267 L582 261 L577 250 L588 253 Z" fill="#f3f7fa" stroke="#36464f" stroke-width="1.6" stroke-linejoin="round" />
+              <circle cx="595" cy="268" r="8" fill="#2c3a42" stroke="#c95414" stroke-width="2" />
+            </g>
+            <g id="pg-blade-b">
+              <path d="M643 243 L648 253 L659 249 L655 260 L666 265 L656 271 L661 282 L650 279 L644 290 L638 279 L627 283 L631 272 L620 267 L630 261 L625 250 L636 253 Z" fill="#dce4ea" stroke="#36464f" stroke-width="1.6" stroke-linejoin="round" />
+              <circle cx="643" cy="268" r="8" fill="#2c3a42" stroke="#9db97e" stroke-width="2" />
+            </g>
+
+            <!-- Dry Shredded Fragments (Stage 04) -->
+            <g id="pg-dry-shreds" opacity="0">
+              <rect x="572" y="294" width="12" height="5" rx="2" fill="#d48c38" transform="rotate(-14 578 296)" />
+              <rect x="596" y="300" width="14" height="5" rx="2" fill="#be7127" transform="rotate(18 603 302)" />
+              <rect x="618" y="292" width="11" height="5" rx="2" fill="#e0a24a" transform="rotate(-9 623 294)" />
+              <rect x="638" y="299" width="13" height="5" rx="2" fill="#c77b2d" transform="rotate(11 644 301)" />
+              <rect x="662" y="295" width="11" height="4.5" rx="2" fill="#d99640" transform="rotate(-22 667 297)" />
+            </g>
+
+            <!-- Cohesive Moist Olive-Green Leaf Puree Pool (Stage 05–06) -->
+            <g id="pg-wet-pulp" opacity="0">
+              <path d="M582 314 Q598 292 634 294 Q672 288 706 300 L706 314 Z" fill="#5e7640" stroke="#364821" stroke-width="1.2" />
+              <ellipse cx="640" cy="303" rx="24" ry="4" fill="#829c5a" opacity="0.55" />
+            </g>
+
+            <!-- Smoothly Retracting Exterior Brushed 6061 Aluminum Side Panel -->
+            <g id="pg-outer-cover">
+              <rect x="546" y="206" width="176" height="108" rx="10" fill="url(#pgAlu)" stroke="#5b6973" stroke-width="1.8" />
+              <text x="564" y="232" class="pg-mono" font-size="11" font-weight="700" fill="#233138" letter-spacing="0.1em">PYROGUARD</text>
+              <!-- Louver vents -->
+              <g fill="#4c5b66">
+                <rect x="676" y="220" width="4" height="22" rx="1.5" />
+                <rect x="685" y="220" width="4" height="22" rx="1.5" />
+                <rect x="694" y="220" width="4" height="22" rx="1.5" />
+                <rect x="703" y="220" width="4" height="22" rx="1.5" />
+              </g>
+              <line x1="564" y1="262" x2="706" y2="262" stroke="#8595a1" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="564" y="280" class="pg-mono" font-size="8.5" fill="#52626d">6061-T6 ALLOY HOUSING</text>
+            </g>
+
+            <!-- Dual-Layer Symmetric Dark Tank Track Chassis -->
+            <rect x="515" y="294" width="234" height="44" rx="22" fill="#1b1f21" stroke="#0c0e0f" stroke-width="2" />
+            <rect x="526" y="302" width="212" height="28" rx="14" fill="#32393d" />
+            <!-- Drive sprockets -->
+            <circle cx="539" cy="316" r="11" fill="#c7d1d8" stroke="#222a2e" stroke-width="2" />
+            <circle cx="632" cy="316" r="7.5" fill="#8b97a0" stroke="#222a2e" stroke-width="1.5" />
+            <circle cx="725" cy="316" r="11" fill="#c7d1d8" stroke="#222a2e" stroke-width="2" />
+            <!-- Animated tread lugs -->
+            <g clip-path="url(#pgTrackClip)" fill="#474f54">
+              <g id="pg-tread-top">
+                <rect x="498" y="293" width="12" height="5" rx="1" />
+                <rect x="522" y="293" width="12" height="5" rx="1" />
+                <rect x="546" y="293" width="12" height="5" rx="1" />
+                <rect x="570" y="293" width="12" height="5" rx="1" />
+                <rect x="594" y="293" width="12" height="5" rx="1" />
+                <rect x="618" y="293" width="12" height="5" rx="1" />
+                <rect x="642" y="293" width="12" height="5" rx="1" />
+                <rect x="666" y="293" width="12" height="5" rx="1" />
+                <rect x="690" y="293" width="12" height="5" rx="1" />
+                <rect x="714" y="293" width="12" height="5" rx="1" />
+                <rect x="738" y="293" width="12" height="5" rx="1" />
+              </g>
+              <g id="pg-tread-bot">
+                <rect x="498" y="334" width="12" height="5" rx="1" />
+                <rect x="522" y="334" width="12" height="5" rx="1" />
+                <rect x="546" y="334" width="12" height="5" rx="1" />
+                <rect x="570" y="334" width="12" height="5" rx="1" />
+                <rect x="594" y="334" width="12" height="5" rx="1" />
+                <rect x="618" y="334" width="12" height="5" rx="1" />
+                <rect x="642" y="334" width="12" height="5" rx="1" />
+                <rect x="666" y="334" width="12" height="5" rx="1" />
+                <rect x="690" y="334" width="12" height="5" rx="1" />
+                <rect x="714" y="334" width="12" height="5" rx="1" />
+                <rect x="738" y="334" width="12" height="5" rx="1" />
+              </g>
+            </g>
+
+            <!-- Small, Discreet Front Optical Camera Sensor -->
+            <rect x="528" y="207" width="18" height="12" rx="3" fill="#182126" stroke="#64747e" stroke-width="1.2" />
+            <circle cx="531" cy="213" r="3" fill="#9db97e" />
+
+            <!-- Full-Height Symmetric FRONT Dual White Rotary Brushes + Violet Brackets -->
+            <g data-pg-brush data-cx="520" data-cy="242">
+              <circle cx="520" cy="242" r="28" fill="#edf1f4" stroke="#9aa6b0" stroke-width="1.5" stroke-dasharray="5 3" />
+              <circle cx="520" cy="242" r="10.5" fill="#704fb3" stroke="#3c2668" stroke-width="1.6" />
+              <line x1="520" y1="216" x2="520" y2="268" stroke="#c3cdd4" stroke-width="2" />
+              <line x1="494" y1="242" x2="546" y2="242" stroke="#c3cdd4" stroke-width="2" />
+            </g>
+            <g data-pg-brush data-cx="520" data-cy="304">
+              <circle cx="520" cy="304" r="28" fill="#edf1f4" stroke="#9aa6b0" stroke-width="1.5" stroke-dasharray="5 3" />
+              <circle cx="520" cy="304" r="10.5" fill="#704fb3" stroke="#3c2668" stroke-width="1.6" />
+              <line x1="520" y1="278" x2="520" y2="330" stroke="#c3cdd4" stroke-width="2" />
+              <line x1="494" y1="304" x2="546" y2="304" stroke="#c3cdd4" stroke-width="2" />
+            </g>
+
+            <!-- Full-Height Symmetric REAR Dual White Rotary Brushes + Violet Brackets -->
+            <g data-pg-brush data-cx="748" data-cy="242">
+              <circle cx="748" cy="242" r="28" fill="#edf1f4" stroke="#9aa6b0" stroke-width="1.5" stroke-dasharray="5 3" />
+              <circle cx="748" cy="242" r="10.5" fill="#704fb3" stroke="#3c2668" stroke-width="1.6" />
+              <line x1="748" y1="216" x2="748" y2="268" stroke="#c3cdd4" stroke-width="2" />
+              <line x1="722" y1="242" x2="774" y2="242" stroke="#c3cdd4" stroke-width="2" />
+            </g>
+            <g data-pg-brush data-cx="748" data-cy="304">
+              <circle cx="748" cy="304" r="28" fill="#edf1f4" stroke="#9aa6b0" stroke-width="1.5" stroke-dasharray="5 3" />
+              <circle cx="748" cy="304" r="10.5" fill="#704fb3" stroke="#3c2668" stroke-width="1.6" />
+              <line x1="748" y1="278" x2="748" y2="330" stroke="#c3cdd4" stroke-width="2" />
+              <line x1="722" y1="304" x2="774" y2="304" stroke="#c3cdd4" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- Top-right annotation -->
+          <text x="932" y="34" text-anchor="end" class="pg-mono" font-size="10" fill="#a2b5a8" letter-spacing="0.1em">UNDERBODY DISCHARGE · NO REAR TUBE</text>
+        </svg>
+      </div>
+
+      <div class="pg-body">
+        <div>
+          <h3 class="pg-stage-title" id="pg-stage-title"><span>01 / 06</span>Detect dry surface leaf accumulation</h3>
+          <p class="pg-desc" id="pg-desc">
+            The small front optical camera sweeps the woodland floor to isolate patches of accumulated dry leaves ahead of the robot.
+          </p>
         </div>
-        <div class="process__actions">
-          <button type="button" class="process__play" data-process-play data-magnetic aria-describedby="process-summary" hidden>Play animation</button>
-          <button type="button" class="process__replay" data-process-replay hidden>Replay</button>
+        <div class="pg-callout">
+          <span class="pg-callout__lbl" id="pg-callout-lbl">Subsystem · Vision (Simulated)</span>
+          <span class="pg-callout__val" id="pg-callout-val">YOLOv11 detection target (&gt;90% reported project evaluation; outdoor lighting protocols awaiting full publication).</span>
         </div>
       </div>
 
-      <div class="process__steps" role="group" aria-label="Jump to process stage">
-        <button type="button" class="process__step" data-process-step="0" aria-current="step"><span class="process__step-num">01</span>Identify</button>
-        <button type="button" class="process__step" data-process-step="1"><span class="process__step-num">02</span>Plan</button>
-        <button type="button" class="process__step" data-process-step="2"><span class="process__step-num">03</span>Collect</button>
-        <button type="button" class="process__step" data-process-step="3"><span class="process__step-num">04</span>Shred</button>
-        <button type="button" class="process__step" data-process-step="4"><span class="process__step-num">05</span>Pulp</button>
-        <button type="button" class="process__step" data-process-step="5"><span class="process__step-num">06</span>Discharge</button>
+      <div class="pg-controls">
+        <button class="pg-btn pg-btn--play" id="pg-play" type="button">Pause animation</button>
+        <button class="pg-btn pg-btn--replay" id="pg-replay" type="button">Replay</button>
+        <div class="pg-scrub-wrap">
+          <label class="sr-only" for="pg-scrubber">Scrub cutaway process timeline</label>
+          <input class="pg-scrubber" id="pg-scrubber" type="range" min="0" max="14" step="0.05" value="1.35" />
+          <span class="pg-time" id="pg-time">0:01 / 0:14</span>
+        </div>
       </div>
+
+      <div class="pg-steps" role="group" aria-label="Jump to processing stage">
+        <button class="pg-step" type="button" data-pg-step="0" aria-current="step"><span class="pg-step__num">01</span><span class="pg-step__lbl">Identify</span></button>
+        <button class="pg-step" type="button" data-pg-step="1"><span class="pg-step__num">02</span><span class="pg-step__lbl">Plan</span></button>
+        <button class="pg-step" type="button" data-pg-step="2"><span class="pg-step__num">03</span><span class="pg-step__lbl">Collect</span></button>
+        <button class="pg-step" type="button" data-pg-step="3"><span class="pg-step__num">04</span><span class="pg-step__lbl">Shred</span></button>
+        <button class="pg-step" type="button" data-pg-step="4"><span class="pg-step__num">05</span><span class="pg-step__lbl">Pulp</span></button>
+        <button class="pg-step" type="button" data-pg-step="5"><span class="pg-step__num">06</span><span class="pg-step__lbl">Discharge</span></button>
+      </div>
+
+      <!-- Static 6-Step Reduced-Motion / No-JS Fallback -->
+      <div class="pg-static">
+        <div class="pg-static__grid">
+          <div class="pg-static__item"><span>01</span><strong>Identify</strong><p>Front optical camera isolates dry leaf buildup ahead of the robot.</p></div>
+          <div class="pg-static__item"><span>02</span><strong>Plan</strong><p>Conceptual mini-map plots a short approach line from the front edge to the pile.</p></div>
+          <div class="pg-static__item"><span>03</span><strong>Collect</strong><p>Full-height dual white brushes sweep dry leaves into the intake as tracks roll forward.</p></div>
+          <div class="pg-static__item"><span>04</span><strong>Shred</strong><p>Dual counter-rotating 8-tooth blades fragment dry leaves inside the bright aluminum chamber.</p></div>
+          <div class="pg-static__item"><span>05</span><strong>Pulp</strong><p>Three overhead mist nozzles moisten shreds into olive-green leaf puree.</p></div>
+          <div class="pg-static__item"><span>06</span><strong>Discharge</strong><p>Moist puree pours from beneath the rear underside onto dark brown soil (no rear tube).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pg-foot-note">
+      <span>Conceptual cutaway illustrating prototype mechanisms — accelerated decomposition remains an objective requiring field validation.</span>
+      <a href="#film">Watch authentic outdoor field footage (4:59) →</a>
     </div>
   </div>
 </section>
 
-<!-- ===================== 05. FIELD FILM (IVORY + FLOEMA SCROLL ZOOM) ===================== -->
-<section class="chapter chapter--ivory" id="film" data-nav-theme="light" aria-labelledby="film-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">05</span>
+<!-- ===================== 05. ENGINEERING JOURNEY & SCALING REALITY ===================== -->
+<section class="band band--ivory" id="journey" data-nav-theme="light" aria-labelledby="pj-title">
   <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow">Watch it work</span>
-        <span class="chapter-head__idx">05 / 08 · FIELD FILM</span>
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">05 · Engineering Journey</span>
+        <h2 class="sec-title" id="pj-title">From early concept to <em>forest-scale reality</em></h2>
       </div>
-      <h2 class="display-h2" id="film-title" data-line-reveal>
-        <span class="line-mask"><span>PyroGuard</span></span><br />
-        <span class="line-mask"><span><em>in the Field</em></span></span>
-      </h2>
-      <p class="sec-lead reveal">
-        See the full autonomous cleaning cycle outdoors on real forest leaf litter — from initial scan through pulp discharge.
+      <p class="sec-lead">
+        Building PyroGuard surfaced practical tradeoffs across terrain mobility, perception testing, and the economics of covering entire forests with hardware.
       </p>
     </div>
 
-    <figure class="film-stage" data-film-stage>
-      <div class="film-zoom" data-film-zoom>
-        <video id="promo" class="film__video" poster="assets/img/poster-promo.jpg" preload="none" playsinline webkit-playsinline="true" x5-playsinline="true"
-               data-src="assets/video/pyroguard-promo.mp4"></video>
-        <button class="film__play" id="play" type="button" data-magnetic aria-label="Play the film">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-      </div>
-      <figcaption class="film-caption">
-        From leaf litter to fire-retardant pulp &mdash; identifying, collecting, shredding, pulping and discharging, all in one pass.
-        <span>(Chinese narration.)</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ===================== 06. MEDIA COVERAGE (STONE + FOCAL PRESS ROWS) ===================== -->
-<section class="chapter chapter--stone" id="press" data-nav-theme="light" aria-labelledby="press-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">06</span>
-  <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow">In the press</span>
-        <span class="chapter-head__idx">06 / 08 · RECOGNITION</span>
-      </div>
-      <h2 class="display-h2" id="press-title" data-line-reveal>
-        <span class="line-mask"><span>Media <em>Coverage</em></span></span>
-      </h2>
-      <p class="sec-lead reveal">
-        In October 2026, PyroGuard exhibited at the 2026 Maker Faire Guangzhou International Innovation Carnival and won the Outstanding Maker Award in the Technology Service &amp; Support track, drawing coverage from China Daily, Nanfang+, NetEase News, Toutiao and other leading outlets.
-      </p>
-    </div>
-
-    <div class="press-gallery" data-vel-skew>
-      <figure class="press-shot press-shot--lead reveal">
-        <div class="press-shot__media curtain" data-curtain>
-          <img src="assets/img/media/mf-liyanfeng-2026.jpg"
-               alt="Yanfeng Li explaining the PyroGuard forest fire prevention robot at Maker Faire Guangzhou 2026" />
+    <div class="journey-list">
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Step 01</span>
+        <div>
+          <h3>Aerial vs. Ground Architecture Decision</h3>
+          <p>
+            Early brainstorming considered an aerial approach for scanning woodland terrain. Because dense canopies obstruct flight paths and airborne platforms cannot easily carry mechanical shredding and misting payloads, the team selected a compact ground-based forest robot instead.
+          </p>
         </div>
-        <figcaption>
-          <strong>Yanfeng Li &middot; on site at Maker Faire Guangzhou 2026</strong>
-          Standing in front of the PyroGuard display board, he walks visitors through the detect &ndash; collect &ndash; shred &ndash; slurry &ndash; spray chain and the business model behind it.
-        </figcaption>
-      </figure>
-      <div class="press-side">
-        <figure class="press-shot reveal reveal-d1">
-          <div class="press-shot__media curtain curtain--d1" data-curtain>
-            <img src="assets/img/media/mf-venue-hall.jpg" alt="Inside the venue of the 2026 Maker Faire Guangzhou International Innovation Carnival" />
-          </div>
-          <figcaption>Inside the carnival venue (Huangpu District Library)</figcaption>
+        <figure>
+          <img src="assets/img/product-1.jpg" alt="PyroGuard ground-based tracked robot on forest floor" loading="lazy" />
+          <figcaption>Authentic Photo · Ground-Based Chassis</figcaption>
         </figure>
-        <figure class="press-shot reveal reveal-d2">
-          <div class="press-shot__media curtain curtain--d2" data-curtain>
-            <img src="assets/img/media/mf-venue-out.jpg" alt="Entrance of the 2026 Maker Faire Guangzhou carnival at Huangpu District Library" />
-          </div>
-          <figcaption>Main entrance: Huangpu District Library, Maker Faire Guangzhou 2026</figcaption>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Step 02</span>
+        <div>
+          <h3>Terrain Mobility &amp; Symmetric Intake Design</h3>
+          <p>
+            Uneven roots, loose soil, and inclines drove the dual-layer symmetric tank-track design paired with full-height front and rear rotary brushes so the robot can continue operating if rolled over on a slope.
+          </p>
+        </div>
+        <figure>
+          <img src="assets/img/orig/innovator.jpg" alt="Close-up of PyroGuard dual-layer tank tracks and white brushes" loading="lazy" />
+          <figcaption>Authentic Photo · Symmetric Track Assembly</figcaption>
         </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Step 03</span>
+        <div>
+          <h3>Virtual Environment for Detection &amp; Path Planning</h3>
+          <p>
+            Before running outdoor hardware trials, the team constructed a virtual testing environment to explore dry-leaf object detection and path-planning behavior under controlled obstacles.
+          </p>
+        </div>
+        <figure>
+          <img src="assets/img/orig/innovator-1.jpg" alt="Team members developing detection and planning software on laptops" loading="lazy" />
+          <figcaption>Authentic Photo · Software &amp; Simulation Lab</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Step 04</span>
+        <div>
+          <h3>Uneven Forest-Floor Testing &amp; Refinements</h3>
+          <p>
+            Field sessions on natural leaf litter tested intake geometry, chassis stiffness, and moistened underbody puree discharge, informing subsequent hardware iterations and exhibition preparation.
+          </p>
+        </div>
+        <figure>
+          <img src="assets/img/media/mf-site-3.jpg" alt="Team member discussing PyroGuard design beside prototype at Maker Faire Guangzhou 2026" loading="lazy" />
+          <figcaption>Authentic Photo · Prototype Refinement &amp; Expo</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Step 05</span>
+        <div>
+          <h3>The Commercialization &amp; Scaling Challenge</h3>
+          <p>
+            While the robot could handle small local strips effectively, the team quickly hit a macro-level constraint: even keeping unit hardware lean, covering vast forested mountain ranges with enough autonomous units would require immense fleet expenditure.
+          </p>
+          <span class="cost-callout">
+            <strong>*Cost context:</strong> The team estimated roughly <strong>US$135 per robot</strong> in documented prototype build cost — <strong>NOT a commercial product sales price</strong>. Scaling that prototype to thousands of hectares still motivated a broader mathematical question about strategic resource allocation.
+          </span>
+        </div>
+        <figure>
+          <img src="assets/img/scene-poster.jpg" alt="PyroGuard team presenting business model and customer segments during internal review" loading="lazy" />
+          <figcaption>Authentic Photo · Architecture &amp; Cost Review</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06. INDEPENDENT RESEARCH & SIMULATED VISUALIZER ===================== -->
+<section class="band band--forest" id="research" data-nav-theme="forest" aria-labelledby="res-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">06 · Related Independent Research</span>
+        <h2 class="sec-title" id="res-title">When hardware hits scale, <em>optimization matters</em></h2>
+      </div>
+      <p class="sec-lead">
+        Recognizing the cost barrier of blanketing whole forests with robots led project CTO Yanfeng Li to investigate mathematical optimization for allocating limited wildfire-response resources across competing regions.
+      </p>
+    </div>
+
+    <div class="research-grid">
+      <article class="paper-card reveal">
+        <span class="paper-card__meta">Published Research Paper · Open Access (2026)</span>
+        <h3>Game-theoretic and MILP-based resource allocation for wildfire response</h3>
+        <p class="paper-card__cite">
+          Li, Y. (2026). <em>Advances in Operation Research and Production Management (AORPM)</em>, 5(1), 59–75. EWA Publishing.
+        </p>
+        <p>
+          At an accessible level, this simulated city-level model explores how emergency planners can distribute a finite pool of response resources across multiple zones using <strong>Mixed-Integer Linear Programming (MILP)</strong> combined with <strong>game-theoretic reasoning</strong> — balancing fire severity, potential economic damage, and the risk of inaccurate or noisy incident reporting.
+        </p>
+        <div class="paper-disclaimer">
+          <strong>Explicit research boundary:</strong> This publication is an <strong>independent simulation study</strong> of city-level wildfire-response allocation. It is <strong>not</strong> a completed PyroGuard robot fleet-deployment algorithm and does <strong>not</strong> claim that PyroGuard units have been deployed using the model.
+        </div>
+        <a class="btn btn--ivory" href="https://aorpm.ewapub.com/article/view/33164" target="_blank" rel="noopener noreferrer">
+          Read published paper at AORPM →
+        </a>
+      </article>
+
+      <aside class="alloc-widget reveal reveal-d1" aria-label="Interactive simulated resource allocation illustration">
+        <div class="alloc-widget__head">
+          <h3>Educational Budget Allocation Explorer</h3>
+          <span class="media-tag media-tag--amber">Simulated Data</span>
+        </div>
+        <p class="alloc-widget__intro">
+          Adjust total response units and how heavily the planner discounts uncertain reports to see conceptually why severity/value-weighted allocation differs from an equal split. <strong>Not operational emergency advice.</strong>
+        </p>
+
+        <div class="alloc-control">
+          <div class="alloc-control__row">
+            <label for="alloc-budget">Total Response Units</label>
+            <span id="alloc-budget-val">12 units</span>
+          </div>
+          <input id="alloc-budget" type="range" min="6" max="24" step="1" value="12" />
+        </div>
+
+        <div class="alloc-control">
+          <div class="alloc-control__row">
+            <label for="alloc-noise">Reporting Reliability Weight</label>
+            <span id="alloc-noise-val">Moderate</span>
+          </div>
+          <input id="alloc-noise" type="range" min="0" max="100" step="5" value="50" />
+        </div>
+
+        <div class="alloc-bars" id="alloc-bars" aria-live="polite"></div>
+
+        <div class="alloc-legend">
+          <span><i style="background: var(--amber-bright);"></i>Illustrative weighted allocation</span>
+          <span><i style="background: rgba(157, 185, 126, 0.5);"></i>Naive equal split baseline</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07. FIELD FILM & VALIDATION MATRIX ===================== -->
+<section class="band band--ivory" id="film" data-nav-theme="light" aria-labelledby="film-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">07 · Field Film &amp; Validation</span>
+        <h2 class="sec-title" id="film-title">Authentic footage vs. <em>design targets</em></h2>
+      </div>
+      <p class="sec-lead">
+        Inspect the outdoor prototype demonstration film alongside an honest engineering matrix separating what is demonstrated today from targets that still require formal testing.
+      </p>
+    </div>
+
+    <div class="theater reveal" id="film-theater">
+      <div class="theater__screen">
+        <video id="promo" src="assets/video/pyroguard-promo.mp4" poster="assets/img/product-1.jpg" playsinline preload="none" aria-label="PyroGuard Forest Bot outdoor field demonstration film"></video>
+        <button class="theater__overlay" id="play" type="button" aria-label="Play the PyroGuard field film">
+          <span class="theater__play-btn" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="theater__play-lbl">Play field film · 4:59</span>
+        </button>
+      </div>
+      <div class="theater__bar">
+        <span><strong>Authentic Outdoor Prototype Footage</strong> — tracked forest-floor operation and team walkthrough (Chinese narration).</span>
+        <span class="theater__meta">MP4 · 4:59 · No Autoplay Audio</span>
       </div>
     </div>
+
+    <div class="val-wrap reveal" id="validation">
+      <table class="val-table">
+        <thead>
+          <tr>
+            <th>Capability / Claim</th>
+            <th>Evidence Status</th>
+            <th>What Is Demonstrated vs. Pending Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dual-layer tracked mobility &amp; brush intake</td>
+            <td><span class="val-pill val-pill--demo">Demonstrated in Film</span></td>
+            <td>Shown rolling across uneven leaf-covered forest ground with front brush engagement. Continuous 30° slope climbing and repeated rollover endurance tests remain unbenchmarked.</td>
+          </tr>
+          <tr>
+            <td>On-site shredding, moistening &amp; discharge</td>
+            <td><span class="val-pill val-pill--demo">Prototype Demo</span></td>
+            <td>Shredding, misting, and underbody moist puree output demonstrated at prototype scale. Long-term decomposition rate and fire-spread reduction remain proposed objectives requiring multi-season field studies.</td>
+          </tr>
+          <tr>
+            <td>YOLOv11 leaf detection (&gt;90% accuracy/recall)</td>
+            <td><span class="val-pill val-pill--eval">Reported Evaluation</span></td>
+            <td>Cited from project poster and team materials. Full dataset splits, lighting conditions, and confusion-matrix logs are awaiting public documentation.</td>
+          </tr>
+          <tr>
+            <td>2,000 m² daily cleanup coverage</td>
+            <td><span class="val-pill val-pill--target">Design Target</span></td>
+            <td>Engineering estimate / target rate; not yet verified via independent full-day forest-floor operational logs.</td>
+          </tr>
+          <tr>
+            <td>2h+ solar runtime &amp; rain hibernation</td>
+            <td><span class="val-pill val-pill--target">Design Target</span></td>
+            <td>Subsystem design concept intended for variable off-grid weather; requires sustained outdoor solar-irradiance and ingress-protection trials.</td>
+          </tr>
+          <tr>
+            <td>BeiDou &amp; multi-unit IoT fleet coordination</td>
+            <td><span class="val-pill val-pill--future">Proposed Future Capability</span></td>
+            <td>Single-robot prototype constructed; coordinated multi-robot fleet deployment across mountain ridges is a proposed future architecture.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08. AWARDS, RECOGNITION & IP ===================== -->
+<section class="band band--charcoal" id="awards" data-nav-theme="dark" aria-labelledby="aw-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">08 · Awards &amp; Intellectual Property</span>
+        <h2 class="sec-title" id="aw-title">Exhibition recognition &amp; <em>pending filings</em></h2>
+      </div>
+      <p class="sec-lead">
+        Kept strictly distinct from news event coverage and independent research publications. Select any exhibition photograph to view it at full size.
+      </p>
+    </div>
+
+    <div class="awards-layout">
+      <article class="award-card reveal">
+        <span class="award-card__kicker">October 2026 · Huangpu District Library · Guangzhou</span>
+        <h3>2026 Maker Faire Guangzhou International Innovation Carnival</h3>
+        <span class="award-card__badge">Outstanding Maker Award · Technology Service &amp; Support Track</span>
+        <p>
+          PyroGuard exhibited its physical robot prototype and project display board during the two-day innovation carnival, presenting the detect–collect–shred–pulp–discharge workflow and discussing practical wildfire-prevention tradeoffs with judges and visitors.
+        </p>
+        <dl class="award-facts">
+          <div><dt>Award</dt><dd>Outstanding Maker Award</dd></div>
+          <div><dt>Track</dt><dd>Technology Service &amp; Support</dd></div>
+          <div><dt>Date</dt><dd>October 2026</dd></div>
+          <div><dt>Certificate Scan</dt><dd>Awaiting redacted upload</dd></div>
+        </dl>
+      </article>
+
+      <aside class="ip-box reveal reveal-d1" aria-label="PyroGuard intellectual property filings">
+        <h3>Intellectual Property Status</h3>
+        <p>Statuses reflect the Maker Faire Guangzhou 2026 project display board; updated only when primary grant notices confirm a change.</p>
+        <div class="ip-row">
+          <div class="ip-row__top">
+            <strong>Utility-Model Patent</strong>
+            <span class="media-tag media-tag--amber">Pending</span>
+          </div>
+          <p>Application for the dual-layer symmetric tank-track cleaning robot structure.</p>
+        </div>
+        <div class="ip-row">
+          <div class="ip-row__top">
+            <strong>Software Copyright</strong>
+            <span class="media-tag media-tag--amber">Pending</span>
+          </div>
+          <p>Application for the leaf-accumulation detection and control software system.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="exhibit-grid reveal">
+      <button class="exhibit-btn" type="button" data-lb-idx="0"
+              data-lb-src="assets/img/media/mf-liyanfeng-2026.jpg"
+              data-lb-alt="Yanfeng Li presenting the PyroGuard robot beside the exhibition display board at Maker Faire Guangzhou 2026"
+              data-lb-cap="Yanfeng Li explaining PyroGuard's processing chain and prototype tradeoffs at Maker Faire Guangzhou 2026.">
+        <img src="assets/img/media/mf-liyanfeng-2026.jpg" alt="Yanfeng Li at Maker Faire Guangzhou 2026 booth" loading="lazy" />
+        <span>On-site booth presentation · Inspect →</span>
+      </button>
+
+      <button class="exhibit-btn" type="button" data-lb-idx="1"
+              data-lb-src="assets/img/media/mf-site-3.jpg"
+              data-lb-alt="Visitor examining the PyroGuard display poster with a team member at Maker Faire Guangzhou 2026"
+              data-lb-cap="Demonstrating mechanical design notes beside the physical booth at Huangpu District Library.">
+        <img src="assets/img/media/mf-site-3.jpg" alt="Visitor discussion at PyroGuard Maker Faire booth" loading="lazy" />
+        <span>Visitor Q&amp;A at booth · Inspect →</span>
+      </button>
+
+      <button class="exhibit-btn" type="button" data-lb-idx="2"
+              data-lb-src="assets/img/media/mf-venue-hall.jpg"
+              data-lb-alt="Interior hall of Maker Faire Guangzhou 2026 at Huangpu District Library"
+              data-lb-cap="Exhibition hall inside Huangpu District Library, Guangzhou, October 2026.">
+        <img src="assets/img/media/mf-venue-hall.jpg" alt="Maker Faire Guangzhou 2026 exhibition hall" loading="lazy" />
+        <span>Exhibition venue hall · Inspect →</span>
+      </button>
+
+      <button class="exhibit-btn" type="button" data-lb-idx="3"
+              data-lb-src="assets/img/robot-poster.jpg"
+              data-lb-alt="PyroGuard Forest Bot exhibition poster documenting pending patent and copyright filings"
+              data-lb-cap="Project display poster prepared for Maker Faire Guangzhou 2026, showing subsystem claims and pending IP status.">
+        <img src="assets/img/robot-poster.jpg" alt="PyroGuard display poster" style="object-position: 50% 8%;" loading="lazy" />
+        <span>Exhibition display poster · Inspect →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09. MEDIA COVERAGE (SEPARATE FROM AWARDS) ===================== -->
+<section class="band band--stone" id="press" data-nav-theme="light" aria-labelledby="press-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">09 · Event Media Coverage</span>
+        <h2 class="sec-title" id="press-title">Reports from Maker Faire <em>Guangzhou 2026</em></h2>
+      </div>
+      <p class="sec-lead">
+        Press reports published around the October 2026 innovation carnival at Huangpu District Library.
+      </p>
+    </div>
+
+    <p class="press-note reveal">
+      <strong>Editorial clarity:</strong> The links below cover the 2026 Maker Faire Guangzhou International Innovation Carnival as a whole and do not constitute independent technical validation or product endorsement of PyroGuard.
+    </p>
 
     <div class="press-list reveal">
-      <a class="press-row" data-spotlight href="https://cnews.chinadaily.com.cn/a/202610/20/WS6ad6d69ae4b09a165c790419.html" target="_blank" rel="noopener">
+      <a class="press-row" href="https://cnews.chinadaily.com.cn/a/202610/20/WS6ad6d69ae4b09a165c790419.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-20</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-chinadaily.png" alt="China Daily logo" /></span>
-          <span class="press-row__name">China Daily</span>
-        </span>
-        <h3 class="press-row__headline">Two days of tech and books: the 2026 Maker Faire Guangzhou International Innovation Carnival closes</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-chinadaily.png" alt="" /></span>China Daily</span>
+        <h3>Two days of tech and books: the 2026 Maker Faire Guangzhou International Innovation Carnival closes</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://static.nfnews.com/content/202610/20/c12919416.html?from=weChatMessage&amp;colID=36873&amp;appversion=14100&amp;firstColID=36873&amp;enterColumnId=36873&amp;date=&amp;layer=2" target="_blank" rel="noopener">
+      <a class="press-row" href="https://static.nfnews.com/content/202610/20/c12919416.html?from=weChatMessage&amp;colID=36873&amp;appversion=14100&amp;firstColID=36873&amp;enterColumnId=36873&amp;date=&amp;layer=2" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-20</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-nanfang.png" alt="Nanfang+ logo" /></span>
-          <span class="press-row__name">Nanfang+</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-nanfang.png" alt="" /></span>Nanfang+</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://c.m.163.com/news/a/L9JJUF6M054557O1.html?spss=newsapp&amp;spsnuid=sGOPE%2FTPBjgi2BXlNBk%2B6yyixQdW%2BtLeW3zMqPn1Pbw%3D&amp;spsdevid=FEE5E3F4-81F0-4CC8-AED5-A63C119CF5B0&amp;spsvid=&amp;spsshare=wx&amp;spsts=1792377308866&amp;spstoken=r%2FS1iAklinW5ROKtQoaP%2F%2BazumpDRoCsUmF%2FVlY6LvDtQ7pXZLvIVWk76GM4N1IZ&amp;spssid=9313250803a1b83681b255384a97441f&amp;spsw=2&amp;isFromH5Share=article" target="_blank" rel="noopener">
+      <a class="press-row" href="https://c.m.163.com/news/a/L9JJUF6M054557O1.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-163.png" alt="NetEase News logo" /></span>
-          <span class="press-row__name">NetEase News</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival concludes successfully</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-163.png" alt="" /></span>NetEase News</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival concludes successfully</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://www.toutiao.com/article/7698197580861293090/?upstream_biz=toutiao_pc&amp;wxshare_count=3&amp;utm_source=&amp;source=m_redirect&amp;wid=1793507336086" target="_blank" rel="noopener">
+      <a class="press-row" href="https://www.toutiao.com/article/7698197580861293090/" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-toutiao.png" alt="Toutiao logo" /></span>
-          <span class="press-row__name">Toutiao</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-toutiao.png" alt="" /></span>Toutiao</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://m.topnews.cn/news/1451D5ED47BD4F78?categoryId=-" target="_blank" rel="noopener">
+      <a class="press-row" href="https://m.topnews.cn/news/1451D5ED47BD4F78?categoryId=-" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-topnews.png" alt="Top News logo" /></span>
-          <span class="press-row__name">Top News</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-topnews.png" alt="" /></span>Top News</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://m.hn.china.com/gundong/2026-10/19/content_1020268844.html" target="_blank" rel="noopener">
+      <a class="press-row" href="https://m.hn.china.com/gundong/2026-10/19/content_1020268844.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-china.png" alt="China.com logo" /></span>
-          <span class="press-row__name">China.com</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival comes to a close</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-china.png" alt="" /></span>China.com</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival comes to a close</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
-
-      <a class="press-row" data-spotlight href="https://www.52hrtt.com/cn/n/w/info/F1791624450182#_t=1793363812015" target="_blank" rel="noopener">
+      <a class="press-row" href="https://www.52hrtt.com/cn/n/w/info/F1791624450182" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
-        <span class="press-row__outlet">
-          <span class="press-row__logo"><img src="assets/img/media/logo-hrtt.png" alt="Chinese Headline logo" /></span>
-          <span class="press-row__name">Chinese Headline</span>
-        </span>
-        <h3 class="press-row__headline">The 2026 Maker Faire Guangzhou International Innovation Carnival opens in grand style</h3>
-        <span class="press-row__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-hrtt.png" alt="" /></span>Chinese Headline</span>
+        <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival opens in grand style</h3>
+        <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ===================== 07. TEAM MEMBERS (FLOEMA FOREST GREEN #042d2b) ===================== -->
-<section class="chapter chapter--forest" id="team" data-nav-theme="forest" aria-labelledby="team-title">
-  <span class="chapter__bg-num" data-bg-num aria-hidden="true">07</span>
+<!-- ===================== 10. TEAM ===================== -->
+<section class="band band--forest" id="team" data-nav-theme="forest" aria-labelledby="team-title">
   <div class="container">
-    <div class="chapter-head">
-      <div class="chapter-head__meta" data-chapter-reveal>
-        <span class="eyebrow eyebrow--lichen">We Are PyroGuard</span>
-        <span class="chapter-head__idx">07 / 08 · TEAM</span>
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">10 · Engineering Team</span>
+        <h2 class="sec-title" id="team-title">Five students connected <em>through FRC</em></h2>
       </div>
-      <h2 class="display-h2 display-h2--light" id="team-title" data-line-reveal>
-        <span class="line-mask"><span>Team <em>Members</em></span></span>
-      </h2>
-      <p class="sec-lead sec-lead--light reveal">
-        Our team consists of five students who are passionate about robotics and innovation. Four of us are from the same school, and we connected with the fifth member through the FRC platform, ultimately forming our final team.
+      <p class="sec-lead">
+        Four teammates from the same school joined a fifth builder met through the FIRST Robotics Competition (FRC) community to prototype mechanical hardware, detection software, and cost analysis together.
       </p>
     </div>
 
-    <figure class="team-banner reveal">
-      <div class="curtain" data-curtain>
-        <img src="assets/img/hero-2.jpg" alt="The five PyroGuard Forest Bot team members standing together in sunlit woods" />
-      </div>
+    <figure class="team-group reveal">
+      <img src="assets/img/hero-2.jpg" alt="The five PyroGuard Forest Bot student engineers standing together in sunlit woods" loading="lazy" />
       <figcaption>
-        <span>PyroGuard Core Engineering Team · Guangzhou</span>
-        <span>Connected through FRC &amp; robotics</span>
+        <span>PyroGuard Core Team · Guangzhou, China</span>
+        <span>Authentic Team Photograph</span>
       </figcaption>
     </figure>
 
-    <div class="team-grid" data-vel-skew>
-      <article data-spotlight class="member reveal">
-        <div class="member__ph"><img src="assets/img/team/ni-zhengyuan.png" alt="Zhengyuan NI" /></div>
+    <div class="team-grid reveal">
+      <article class="member">
+        <div class="member__ph"><img src="assets/img/team/ni-zhengyuan.png" alt="Portrait of Zhengyuan NI" loading="lazy" /></div>
         <div class="member__body">
-          <p class="member__role">CEO</p>
+          <p class="member__role">Project Lead · CEO</p>
           <h3 class="member__name">Zhengyuan NI</h3>
-          <p class="member__txt">Be ultimately accountable for the technical success and commercial success of a product throughout its entire life cycle.</p>
+          <p class="member__txt">Coordinated overall product lifecycle, mechanical prototyping alignment, and exhibition planning.</p>
         </div>
       </article>
-
-      <article data-spotlight class="member reveal reveal-d1">
-        <div class="member__ph"><img src="assets/img/team/li-yanfeng.png" alt="Yanfeng LI" /></div>
+      <article class="member">
+        <div class="member__ph"><img src="assets/img/team/li-yanfeng.png" alt="Portrait of Yanfeng LI" loading="lazy" /></div>
         <div class="member__body">
-          <p class="member__role">CTO</p>
+          <p class="member__role">Architecture &amp; Vision · CTO</p>
           <h3 class="member__name">Yanfeng LI</h3>
-          <p class="member__txt">Led development of robot architecture design and video detection systems; focused on real-time algorithm optimisation and hardware integration.</p>
+          <p class="member__txt">Led robot system architecture, real-time detection pipeline optimization, and independent wildfire resource-allocation research (AORPM, 2026).</p>
         </div>
       </article>
-
-      <article data-spotlight class="member reveal reveal-d1">
-        <div class="member__ph"><img src="assets/img/team/xu-zihua.png" alt="Zihua XU" /></div>
+      <article class="member">
+        <div class="member__ph"><img src="assets/img/team/xu-zihua.png" alt="Portrait of Zihua XU" loading="lazy" /></div>
         <div class="member__body">
-          <p class="member__role">CDO</p>
+          <p class="member__role">Sensing &amp; Data · CDO</p>
           <h3 class="member__name">Zihua XU</h3>
-          <p class="member__txt">Led technical development of the wildfire-prevention robot, including sensing components and data workflow.</p>
+          <p class="member__txt">Contributed to sensing integration, dataset preparation, and field-data testing workflow.</p>
         </div>
       </article>
-
-      <article data-spotlight class="member reveal reveal-d2">
-        <div class="member__ph"><img src="assets/img/team/yang-kairui.png" alt="Kairui YANG" /></div>
+      <article class="member">
+        <div class="member__ph"><img src="assets/img/team/yang-kairui.png" alt="Portrait of Kairui YANG" loading="lazy" /></div>
         <div class="member__body">
-          <p class="member__role">CFO</p>
+          <p class="member__role">Cost &amp; Finance · CFO</p>
           <h3 class="member__name">Kairui YANG</h3>
-          <p class="member__txt">Responsible for financial strategy, capital operation and risk management, from reporting supervision to investor relations.</p>
+          <p class="member__txt">Modeled prototype build costs (~US$135 est.), scaling constraints, and risk assumptions.</p>
         </div>
       </article>
-
-      <article data-spotlight class="member reveal reveal-d2">
-        <div class="member__ph"><img src="assets/img/team/lin-yibei.png" alt="Yibei LIN" /></div>
+      <article class="member">
+        <div class="member__ph"><img src="assets/img/team/lin-yibei.png" alt="Portrait of Yibei LIN" loading="lazy" /></div>
         <div class="member__body">
-          <p class="member__role">CMO</p>
+          <p class="member__role">Positioning &amp; Outreach · CMO</p>
           <h3 class="member__name">Yibei LIN</h3>
-          <p class="member__txt">Developed market positioning and marketing strategy for the leaf-cleaning fire-prevention robot.</p>
+          <p class="member__txt">Supported public-facing presentation materials, forestry outreach, and exhibition storytelling.</p>
         </div>
       </article>
     </div>
@@ -723,74 +1079,69 @@
 </section>
 </main>
 
-<!-- ===================== 08. FOOTER & CONTACT (OBSIDIAN) ===================== -->
-<footer class="footer" id="contact" data-nav-theme="dark">
+<!-- ===================== 11. CONTACT & FOOTER ===================== -->
+<footer class="band band--obsidian" id="contact" data-nav-theme="dark" style="padding-bottom: 44px;">
   <div class="container">
-    <div class="footer__cta-band">
-      <div class="reveal">
-        <h2 class="footer__headline">Guard the green.<br /><em>Protect the life.</em></h2>
-        <div class="footer__cta-actions">
-          <a class="btn-dark" href="mailto:lilcash_2023@outlook.com" data-flip data-magnetic>Get an Estimate</a>
-          <a class="btn-outline-light" href="tel:+8613302335588">(+86) 133 0233 5588</a>
+    <div class="footer-grid">
+      <div>
+        <span class="sec-eyebrow">11 · Contact</span>
+        <h2 class="sec-title" style="color: var(--ivory); margin-bottom: 16px;">Guard the green. <em>Protect the life.</em></h2>
+        <p class="sec-lead" style="margin-bottom: 24px;">
+          Reach out for technical discussion, academic feedback, forestry pilot exploration, or collaboration on the open-access wildfire allocation research.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn btn--primary" href="mailto:lilcash_2023@outlook.com">Email the Team</a>
+          <a class="btn btn--outline-dark" href="#how-it-works">Replay 2D Cutaway</a>
+        </div>
+        <button class="copy-url" type="button" data-copy-url="https://pyroguard.tech">Copy pyroguard.tech URL</button>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-row">
+          <span>Email</span>
+          <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
+        </div>
+        <div class="contact-row">
+          <span>Phone</span>
+          <a href="tel:+8613302335588">(+86) 133 0233 5588</a>
+        </div>
+        <div class="contact-row">
+          <span>Location</span>
+          <strong>Guangzhou, Guangdong Province, China</strong>
         </div>
       </div>
-
-      <div class="share-box reveal reveal-d1">
-        <span class="share-box__tag">Share PyroGuard</span>
-        <p>Send the autonomous wildfire-prevention overview to forestry teams, parks, or collaborators.</p>
-        <button class="copy-url" type="button" data-copy-url="https://pyroguard.tech">Copy URL</button>
-      </div>
     </div>
 
-    <div class="footer__grid">
-      <div class="footer__col footer__about">
-        <a class="footer__logo" href="#top" aria-label="PyroGuard home"><img src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="136" height="39" /></a>
-        <p>
-          Leveraging the AI and robotics skills that we have learnt, we have developed an autonomous forest cleaning robot capable of autonomously identifying, collecting, shredding, pulping the accumulated leaves and ejecting the processed debris on-site, transforming dry, flammable leaves into extruded pureed leaves. This not only effectively reduces the fire risk caused by leaf buildup but also turns waste into resource.
-        </p>
-      </div>
-
-      <div class="footer__col">
-        <h4>Our Services</h4>
-        <ul class="footer__links">
-          <li><a href="#advantages">Dual-Layer Symmetric Tank-Track Structure</a></li>
-          <li><a href="#advantages">AI-Powered Automatic Identification</a></li>
-          <li><a href="#advantages">Solar-Powered Operation</a></li>
-          <li><a href="#advantages">IoT Management Platform</a></li>
-          <li><a href="#advantages">Comprehensive Prevention Solutions</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Team Member</h4>
-        <ul class="footer__links">
-          <li><a href="#team">CEO&nbsp;&nbsp;Zhengyuan NI</a></li>
-          <li><a href="#team">CTO&nbsp;&nbsp;Yanfeng LI</a></li>
-          <li><a href="#team">CDO&nbsp;&nbsp;Zihua XU</a></li>
-          <li><a href="#team">CFO&nbsp;&nbsp;Kairui YANG</a></li>
-          <li><a href="#team">CMO&nbsp;&nbsp;Yibei LIN</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <p class="footer__phone"><a href="tel:+8613302335588">(+86) 133 0233 5588</a></p>
-        <ul class="footer__plain">
-          <li>No. 90 Longkou Road, Tianhe District, Guangzhou, Guangdong Province, China</li>
-          <li><a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a></li>
-          <li>Mon to Sat: 9am to 6pm</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer__bar">
-      <span>&copy; <span id="year">2026</span> PyroGuard &middot; <a href="https://pyroguard.tech">pyroguard.tech</a></span>
-      <span>Guard the Green, Protect the Life.</span>
+    <div class="footer-bar">
+      <span>© <span id="year">2026</span> PyroGuard Forest Bot · Outstanding Maker Award, Maker Faire Guangzhou 2026</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">Mission</a>
+        <a href="#advantages">Hardware</a>
+        <a href="#how-it-works">Cutaway</a>
+        <a href="#journey">Journey</a>
+        <a href="#research">Research</a>
+        <a href="#film">Film</a>
+        <a href="#awards">Awards &amp; IP</a>
+        <a href="#press">Media</a>
+        <a href="#team">Team</a>
+        <a href="https://pyroguard.tech" target="_blank" rel="noopener">pyroguard.tech</a>
+      </nav>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=eco-7"></script>
-<script src="assets/js/process.js?v=eco-7" defer></script>
+<!-- Exhibition Photo Lightbox (Prev / Next / Escape) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Exhibition photo viewer" hidden>
+  <button class="lightbox__close" id="lb-close" type="button" aria-label="Close photo viewer">×</button>
+  <div class="lightbox__stage">
+    <button class="lightbox__nav" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <img class="lightbox__img" id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+    <button class="lightbox__nav" id="lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <p class="lightbox__cap" id="lb-cap"></p>
+</div>
+
+<script src="assets/js/main.js?v=wc-1" defer></script>
+<script src="assets/js/process.js?v=wc-1" defer></script>
 </body>
 </html>
