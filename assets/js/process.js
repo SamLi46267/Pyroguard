@@ -1,7 +1,9 @@
 /* =====================================================================
    PyroGuard Forest Bot — Deterministic 6-Stage 2D Engineering Cutaway
-   Timeline: 0.0s – 14.0s · Continuous material flow · NO rear tube
-   Pure renderAt(t): backward scrubbing & Replay reset 100% of state.
+   Timeline: 0.0s – 14.0s · Contact-Locked Leaf Sweeping · NO rear tube
+   Pure renderAt(t): leaves are NEVER absorbed before the front rotary
+   brushes physically reach the leaf pile; backward scrubbing & Replay
+   reset 100% of state cleanly.
    ===================================================================== */
 (function () {
   'use strict';
@@ -15,6 +17,14 @@
 
   var TOTAL = 14.0;
   var HOLD_END = 1.6;
+
+  /* Geometry constants matching index.html SVG coordinates:
+     - Leaf pile spans x = 126 (left edge) .. 304 (right edge)
+     - Robot front white brushes centered at cx = 520, radius = 28
+       => front brush contact tip at rest (robX = 0) is x = 492 */
+  var BRUSH_REST_TIP_X = 492;
+  var PILE_RIGHT_X = 304;
+  var PILE_LEFT_X = 126;
 
   var STAGES = [
     {
@@ -45,32 +55,32 @@
       id: 'collect',
       label: 'Collect',
       start: 4.2,
-      end: 6.8,
-      snap: 5.7,
+      end: 7.4,
+      snap: 6.15,
       status: 'STAGE 03 / 06 · COLLECT',
-      title: 'Full-height dual rotary brushes sweep leaves inward',
-      desc: 'Tracked treads roll smoothly into the pile as twin full-height white rotary brushes in violet brackets draw dry leaves through the front intake while the side panel opens to reveal the interior.',
+      title: 'Drive into contact & sweep leaves inward',
+      desc: 'Tracked treads carry the robot all the way to the pile first — leaves stay intact on the ground until the spinning full-height front white brushes reach them and lift them into the intake.',
       lbl: 'Subsystem · Tracked Intake',
-      val: 'Dual-layer symmetric tracks + full-height front/rear brush assemblies drawn to prototype proportions.'
+      val: 'Dual-layer symmetric tracks + full-height front/rear brush assemblies; intake activates strictly upon brush contact.'
     },
     {
       id: 'shred',
       label: 'Shred',
-      start: 6.8,
-      end: 9.2,
-      snap: 8.2,
+      start: 7.4,
+      end: 9.6,
+      snap: 8.5,
       status: 'STAGE 04 / 06 · SHRED',
       title: 'Interior cutaway: dual 8-tooth shredding chamber',
-      desc: 'Dry amber leaves fed through the intake pass between counter-rotating dual 8-tooth alloy blades inside the bright 6061 aluminum chamber, breaking into smaller dry fragments.',
+      desc: 'Dry amber leaves swept through the intake pass between counter-rotating dual 8-tooth alloy blades inside the bright 6061 aluminum chamber, breaking into smaller dry fragments.',
       lbl: 'Subsystem · Shredding Chamber',
-      val: 'Cutaway reveals continuous transfer of the same collected leaf material—no disappearing objects.'
+      val: 'Cutaway reveals continuous transfer of collected leaf material into the counter-rotating blade chamber.'
     },
     {
       id: 'pulp',
       label: 'Pulp',
-      start: 9.2,
-      end: 11.4,
-      snap: 10.5,
+      start: 9.6,
+      end: 11.6,
+      snap: 10.6,
       status: 'STAGE 05 / 06 · PULP',
       title: 'Overhead 3-nozzle mist moistens shredded leaves',
       desc: 'Three fine water-mist nozzles blend moisture into the dry shredded fragments, shifting the material visually from dry amber shreds into cohesive moist olive-green leaf puree.',
@@ -80,7 +90,7 @@
     {
       id: 'discharge',
       label: 'Discharge',
-      start: 11.4,
+      start: 11.6,
       end: 14.0,
       snap: 13.1,
       status: 'STAGE 06 / 06 · DISCHARGE',
@@ -112,7 +122,14 @@
   var miniMap = $('pg-minimap');
   var miniDot = $('pg-mini-dot');
   var outerCover = $('pg-outer-cover');
-  var pileDry = $('pg-pile-dry');
+  var pileClipRect = $('pg-pile-clip-rect');
+  var pileLeaves = [].slice.call(card.querySelectorAll('[data-pile-leaf]')).map(function (el) {
+    return {
+      el: el,
+      x: parseFloat(el.getAttribute('data-lx')) || 215,
+      y: parseFloat(el.getAttribute('data-ly')) || 325
+    };
+  });
   var intakeStream = $('pg-intake-stream');
   var bladeA = $('pg-blade-a');
   var bladeB = $('pg-blade-b');
@@ -129,6 +146,7 @@
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function easeOut(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+  function easeIn(x) { var c = clamp(x, 0, 1); return c * c; }
   function easeIO(x) {
     x = clamp(x, 0, 1);
     return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
@@ -184,26 +202,29 @@
     if (timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(TOTAL);
 
     /* Robot horizontal translation (faces LEFT toward leaf pile on left):
-       0.0 – 4.2s: parked at x = 0 (front brush edge at x ≈ 512, leaf pile center ≈ 215)
-       4.2 – 6.8s (Collect): rolls LEFT from x = 0 to x = -225 into the pile
-       6.8 – 11.4s (Shred/Pulp): creeps slightly left (-225 -> -255)
-       11.4 – 14.0s (Discharge): rolls further left (-255 -> -335) leaving moist band behind rear-bottom hatch! */
-    var collectP = easeIO((t - 4.2) / 2.6);
-    var midP = easeIO((t - 6.8) / 4.6);
-    var disP = easeIO((t - 11.4) / 2.2);
-    var robX = -(collectP * 225 + midP * 30 + disP * 85);
+       - 0.00 – 4.20s (Identify & Plan): parked at robX = 0 (brushTipX = 492)
+       - 4.20 – 5.25s (Approach): rolls LEFT from 0 -> -188 (brushTipX: 492 -> 304, exact pile right edge!)
+       - 5.25 – 7.40s (Sweep through pile): rolls LEFT from -188 -> -366 (brushTipX: 304 -> 126, entire pile!)
+       - 7.40 – 11.60s (Shred & Pulp): gentle creep -366 -> -376
+       - 11.60 – 14.00s (Discharge): rolls further left -376 -> -416, laying moist olive-green band behind rear hatch */
+    var approachP = easeIO((t - 4.2) / 1.05);
+    var sweepP = easeIO((t - 5.25) / 2.15);
+    var midP = easeIO((t - 7.4) / 4.2);
+    var disP = easeIO((t - 11.6) / 2.2);
+    var robX = -(approachP * 188 + sweepP * 178 + midP * 10 + disP * 40);
+    var brushTipX = BRUSH_REST_TIP_X + robX;
 
     if (robot) robot.setAttribute('transform', 'translate(' + robX.toFixed(1) + ',0)');
 
     /* Tread lug motion strictly proportional to robot displacement */
-    var treadShift = (-robX * 1.4) % 24;
+    var treadShift = (-robX * 1.45) % 24;
     if (treadTop) treadTop.setAttribute('transform', 'translate(' + treadShift.toFixed(1) + ',0)');
     if (treadBot) treadBot.setAttribute('transform', 'translate(' + (-treadShift).toFixed(1) + ',0)');
 
-    /* Brush rotation (active during Collect & slowly turning while rolling) */
+    /* Brush rotation (spins up as robot begins driving into the pile) */
     var brushAngle = 0;
-    if (t >= 4.0) {
-      brushAngle = ((t - 4.0) * 320) % 360;
+    if (t >= 4.2) {
+      brushAngle = ((t - 4.2) * 340) % 360;
     }
     brushes.forEach(function (g, i) {
       var dir = i % 2 === 0 ? -1 : 1;
@@ -212,32 +233,34 @@
       g.setAttribute('transform', 'rotate(' + (brushAngle * dir).toFixed(1) + ' ' + cx + ' ' + cy + ')');
     });
 
-    /* Stage 01: Identify scan cone & box (0.0 – 2.2s, fades softly by 4.6s) */
+    /* Stage 01: Identify scan cone & box (0.0 – 2.2s, fades softly before contact) */
     var scanOp = t < 2.4 ? easeOut(t / 0.55) : (t < 4.5 ? Math.max(0, 1 - (t - 2.4) / 1.8) * 0.7 : 0);
     if (scanCone) {
       scanCone.setAttribute('opacity', scanOp.toFixed(3));
       scanCone.setAttribute('transform', 'translate(' + robX.toFixed(1) + ',0)');
     }
     if (detectBox) {
-      var boxOp = (t >= 0.45 && t < 4.6) ? easeOut((t - 0.45) / 0.4) * (t < 4.0 ? 1 : 1 - (t - 4.0) / 0.6) : 0;
+      var boxOp = (t >= 0.45 && t < 5.25) ? easeOut((t - 0.45) / 0.4) * (t < 4.55 ? 1 : Math.max(0, 1 - (t - 4.55) / 0.7)) : 0;
       detectBox.setAttribute('opacity', boxOp.toFixed(3));
     }
 
-    /* Stage 02: Route line connecting FRONT of robot directly to actual leaf pile + conceptual mini-map */
-    var routeOp = (t >= 2.2 && t < 5.3) ? easeOut((t - 2.2) / 0.4) * (t < 4.4 ? 1 : 1 - (t - 4.4) / 0.9) : 0;
-    var frontEdgeX = 508 + robX;
+    /* Stage 02: Route line connects FRONT brush tip directly to leaf pile right edge, shortening cleanly on approach */
+    var routeGap = Math.max(0, brushTipX - 298);
+    var routeOp = (t >= 2.2 && routeGap > 10)
+      ? easeOut((t - 2.2) / 0.4) * clamp((routeGap - 10) / 36, 0, 1)
+      : 0;
     if (routeLine) {
-      routeLine.setAttribute('x1', frontEdgeX.toFixed(1));
-      routeLine.setAttribute('x2', '275');
-      routeLine.setAttribute('stroke-dashoffset', String(((t * -42) % 24).toFixed(1)));
+      routeLine.setAttribute('x1', brushTipX.toFixed(1));
+      routeLine.setAttribute('x2', '298');
+      routeLine.setAttribute('stroke-dashoffset', String(((t * -44) % 24).toFixed(1)));
       routeLine.setAttribute('opacity', routeOp.toFixed(3));
     }
     if (routeDist) {
-      routeDist.setAttribute('x', ((frontEdgeX + 275) / 2).toFixed(1));
-      routeDist.setAttribute('opacity', routeOp.toFixed(3));
+      routeDist.setAttribute('x', ((brushTipX + 298) / 2).toFixed(1));
+      routeDist.setAttribute('opacity', (routeOp * clamp((routeGap - 45) / 40, 0, 1)).toFixed(3));
     }
     if (miniMap) {
-      var mmOp = (t >= 2.2 && t < 4.8) ? easeOut((t - 2.2) / 0.35) * (t < 4.2 ? 1 : 1 - (t - 4.2) / 0.6) : 0;
+      var mmOp = (t >= 2.2 && t < 5.2) ? easeOut((t - 2.2) / 0.35) * (t < 4.4 ? 1 : Math.max(0, 1 - (t - 4.4) / 0.8)) : 0;
       miniMap.setAttribute('opacity', mmOp.toFixed(3));
       if (miniDot) {
         var mp = easeIO((t - 2.5) / 1.4);
@@ -246,50 +269,81 @@
       }
     }
 
-    /* Smooth exterior-to-cutaway transition: closed in 01–02, opens smoothly across 03 Collect */
-    var cutawayP = easeIO((t - 4.35) / 1.25);
+    /* CONTACT-LOCKED LEAF PILE ABSORPTION:
+       1) Base mound clip stays full width (x: 115..315) until brushTipX reaches the pile.
+          Once the brush enters the pile, the clip seam tucks cleanly behind the opaque white brush center (+20px)! */
+    if (pileClipRect) {
+      var clipRight = clamp(brushTipX + 20, 115, 315);
+      var clipW = Math.max(0, clipRight - 115);
+      pileClipRect.setAttribute('width', clipW.toFixed(1));
+    }
+
+    /* 2) Each individual autumn leaf remains 100% motionless on the ground until brushTipX reaches (leaf.x + 12).
+          Only upon real contact does that leaf lift into the spinning front white brushes and enter the intake! */
+    for (var li = 0; li < pileLeaves.length; li++) {
+      var lf = pileLeaves[li];
+      var contactDist = (lf.x + 12) - brushTipX;
+      if (contactDist <= 0) {
+        lf.el.setAttribute('transform', '');
+        lf.el.setAttribute('opacity', '1');
+      } else {
+        var lp = clamp(contactDist / 44, 0, 1);
+        var liftX = lp * 40;
+        var liftY = -Math.sin(lp * Math.PI * 0.72) * 32 - lp * 22;
+        var rot = lp * -55;
+        var lop = Math.max(0, 1 - easeIn((lp - 0.18) / 0.82));
+        lf.el.setAttribute(
+          'transform',
+          'translate(' + liftX.toFixed(1) + ',' + liftY.toFixed(1) + ') rotate(' + rot.toFixed(1) + ' ' + lf.x + ' ' + lf.y + ')'
+        );
+        lf.el.setAttribute('opacity', lop.toFixed(3));
+      }
+    }
+
+    /* 3) Robot-attached intake sweeping stream ONLY appears while the front brush is actively sweeping through the pile! */
+    var inPile = brushTipX <= PILE_RIGHT_X + 2 && brushTipX >= PILE_LEFT_X - 18;
+    var intakeEnv = 0;
+    if (inPile) {
+      var enterF = clamp((PILE_RIGHT_X + 2 - brushTipX) / 22, 0, 1);
+      var exitF = clamp((brushTipX - (PILE_LEFT_X - 18)) / 24, 0, 1);
+      intakeEnv = Math.min(enterF, exitF);
+    }
+    if (intakeStream) {
+      intakeStream.setAttribute('opacity', intakeEnv.toFixed(3));
+      var flow = ((t * 48) % 24) - 8;
+      intakeStream.setAttribute('transform', 'translate(' + flow.toFixed(1) + ',' + (-flow * 0.45).toFixed(1) + ')');
+    }
+
+    /* Smooth exterior-to-cutaway transition: stays closed during approach, glides open once leaves enter intake */
+    var cutawayP = easeIO((t - 5.45) / 1.2);
     if (outerCover) {
       outerCover.setAttribute('opacity', (1 - cutawayP).toFixed(3));
       outerCover.setAttribute('transform', 'translate(0,' + (-cutawayP * 28).toFixed(1) + ')');
     }
 
-    /* Shrinking dry leaf pile on the ground (never disappears abruptly) */
-    var pileRemain = 1 - easeIO((t - 4.6) / 2.2) * 0.92;
-    if (pileDry) {
-      pileDry.setAttribute('transform', 'translate(215,342) scale(' + Math.max(0.08, pileRemain).toFixed(3) + ',' + Math.max(0.08, pileRemain).toFixed(3) + ') translate(-215,-342)');
-      pileDry.setAttribute('opacity', (pileRemain > 0.12 ? 1 : pileRemain * 7).toFixed(3));
-    }
-
-    /* Intake leaf stream flowing into front brushes (4.5 – 7.4s) */
-    var intakeOp = (t >= 4.45 && t < 7.5) ? easeOut((t - 4.45) / 0.35) * (t < 6.8 ? 1 : 1 - (t - 6.8) / 0.7) : 0;
-    if (intakeStream) {
-      intakeStream.setAttribute('opacity', intakeOp.toFixed(3));
-      intakeStream.setAttribute('transform', 'translate(' + (((t * 58) % 28) - 10).toFixed(1) + ',0)');
-    }
-
     /* Counter-rotating dual 8-tooth shredder blades inside bright aluminum chamber */
-    var bladeSpin = t >= 6.4 ? ((t - 6.4) * 180) % 360 : 0;
+    var bladeSpin = t >= 6.4 ? ((t - 6.4) * 195) % 360 : 0;
     if (bladeA) bladeA.setAttribute('transform', 'rotate(' + bladeSpin.toFixed(1) + ' 595 268)');
     if (bladeB) bladeB.setAttribute('transform', 'rotate(' + (-bladeSpin * 1.05 + 18).toFixed(1) + ' 643 268)');
 
-    /* Dry shredded amber fragments inside chamber (6.5 – 10.6s, tint fades as mist saturates them) */
+    /* Dry shredded amber fragments inside chamber (only appear AFTER leaves have been collected inside!) */
     var dryShredOp = 0;
-    if (t >= 6.2 && t < 10.8) {
-      dryShredOp = easeOut((t - 6.2) / 0.5);
-      if (t > 9.4) dryShredOp *= Math.max(0, 1 - (t - 9.4) / 1.3);
+    if (t >= 6.8 && t < 11.0) {
+      dryShredOp = easeOut((t - 6.8) / 0.55);
+      if (t > 9.7) dryShredOp *= Math.max(0, 1 - (t - 9.7) / 1.25);
     }
     if (dryShreds) {
       dryShreds.setAttribute('opacity', dryShredOp.toFixed(3));
       dryShreds.setAttribute('transform', 'translate(' + (Math.sin(t * 7) * 3).toFixed(1) + ',' + (Math.cos(t * 9) * 2.5).toFixed(1) + ')');
     }
 
-    /* Overhead 3-nozzle water mist cones (9.1 – 11.6s) */
-    var mistOp = (t >= 9.05 && t < 11.6) ? easeOut((t - 9.05) / 0.35) * (t < 11.0 ? 1 : 1 - (t - 11.0) / 0.6) : 0;
+    /* Overhead 3-nozzle water mist cones (9.5 – 11.8s) */
+    var mistOp = (t >= 9.5 && t < 11.8) ? easeOut((t - 9.5) / 0.35) * (t < 11.2 ? 1 : Math.max(0, 1 - (t - 11.2) / 0.6)) : 0;
     if (mistRail) mistRail.setAttribute('opacity', mistOp.toFixed(3));
 
-    /* Cohesive moist olive-green leaf puree pool inside chamber (9.3 – 14.0s, settles slightly as pouring) */
-    var pulpFill = easeOut((t - 9.3) / 1.2);
-    var pulpDrain = easeIO((t - 11.6) / 2.2) * 0.42;
+    /* Cohesive moist olive-green leaf puree pool inside chamber (9.7 – 14.0s) */
+    var pulpFill = easeOut((t - 9.7) / 1.1);
+    var pulpDrain = easeIO((t - 11.8) / 2.2) * 0.24;
     if (wetPulpPool) {
       var scaleY = Math.max(0, pulpFill - pulpDrain);
       wetPulpPool.setAttribute('opacity', (scaleY > 0.02 ? 1 : 0).toFixed(3));
@@ -297,30 +351,33 @@
     }
 
     /* Continuous rear-bottom underbody puree pour (NO rear tube, flush from chassis underside to soil!) */
-    var pourP = (t >= 11.35) ? easeOut((t - 11.35) / 0.35) : 0;
+    var pourP = (t >= 11.55) ? easeOut((t - 11.55) / 0.35) : 0;
     if (underPour) {
       underPour.setAttribute('opacity', pourP.toFixed(3));
-      var pulseW = 1 + Math.sin(t * 14) * 0.08;
-      underPour.setAttribute('transform', 'translate(690,320) scale(' + pulseW.toFixed(3) + ',1) translate(-690,-320)');
+      var pulseW = 1 + Math.sin(t * 14) * 0.06;
+      underPour.setAttribute('transform', 'translate(696,324) scale(' + pulseW.toFixed(3) + ',1) translate(-696,-324)');
     }
 
-    /* Ground before-and-after strip behind the robot as it moves left */
-    var clearedW = Math.max(0, collectP * 190 + midP * 30);
+    /* Ground cleared dry strip grows STRICTLY behind the front brush as it sweeps across x = 304 -> 126 */
+    var clearedLeft = clamp(brushTipX, PILE_LEFT_X - 4, PILE_RIGHT_X);
+    var clearedW = Math.max(0, PILE_RIGHT_X - clearedLeft);
     if (groundCleared) {
-      groundCleared.setAttribute('x', (485 - clearedW).toFixed(1));
+      groundCleared.setAttribute('x', clearedLeft.toFixed(1));
       groundCleared.setAttribute('width', clearedW.toFixed(1));
       groundCleared.setAttribute('opacity', (clearedW > 6 ? 1 : 0).toFixed(3));
     }
 
-    var afterLen = easeOut((t - 11.45) / 2.1) * 145;
+    /* Ground moist puree strip trails behind rear-bottom underbody pour slot (x = 690 + robX) */
+    var pourX = 692 + robX;
+    var afterLen = easeOut((t - 11.65) / 2.1) * 165;
     if (groundAfter) {
-      groundAfter.setAttribute('x', (692 + robX).toFixed(1));
+      groundAfter.setAttribute('x', pourX.toFixed(1));
       groundAfter.setAttribute('width', afterLen.toFixed(1));
-      groundAfter.setAttribute('opacity', (afterLen > 4 ? 0.96 : 0).toFixed(3));
+      groundAfter.setAttribute('opacity', (afterLen > 4 ? 0.98 : 0).toFixed(3));
     }
 
     if (beforeAfterTag) {
-      beforeAfterTag.setAttribute('opacity', (t >= 11.9 ? easeOut((t - 11.9) / 0.5) : 0).toFixed(3));
+      beforeAfterTag.setAttribute('opacity', (t >= 12.0 ? easeOut((t - 12.0) / 0.5) : 0).toFixed(3));
     }
   }
 
@@ -420,20 +477,16 @@
     }
   });
 
-  renderAt(reducedMotion ? 13.0 : 1.35);
-  setPlayLabel();
+  renderAt(reducedMotion ? STAGES[5].snap : STAGES[0].snap);
 
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reducedMotion) {
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;
-      if (inView) {
-        if (!reducedMotion && !userPaused && !playing && !document.hidden) {
-          if (t >= 1.3 && t < 1.4) renderAt(0);
-          start(false);
-        }
-      } else if (playing || holdTimer) {
+      if (inView && !userPaused && !playing && !document.hidden) {
+        start(t >= TOTAL - 0.05);
+      } else if (!inView && (playing || holdTimer)) {
         stopLoop();
       }
-    }, { threshold: 0.25 }).observe(card);
+    }, { threshold: 0.2 }).observe(card);
   }
 })();
