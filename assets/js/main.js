@@ -273,6 +273,16 @@
       if (lbClose) lbClose.focus();
     });
   });
+  var posterLbBtn = $('[data-open-poster-lb]');
+  if (posterLbBtn && lb && triggers.length > 3) {
+    posterLbBtn.addEventListener('click', function () {
+      lbLastFocus = posterLbBtn;
+      showLb(3);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lbClose) lbClose.focus();
+    });
+  }
   if (lbClose) lbClose.addEventListener('click', closeLb);
   if (lbPrev) lbPrev.addEventListener('click', function () { showLb(lbIndex - 1); });
   if (lbNext) lbNext.addEventListener('click', function () { showLb(lbIndex + 1); });
@@ -311,6 +321,8 @@
   var paraB = $('[data-parallax="b"]');
   var bgNums = $$('[data-bg-num]');
   var velSkewEls = $$('[data-vel-skew]');
+  var journeyList = $('.journey-list');
+  var journeyItems = $$('.journey-item');
   var currentAmbientTheme = 'dark';
   var smoothY = window.scrollY || 0;
   var lastScrollY = window.scrollY || 0;
@@ -356,7 +368,23 @@
       });
       if (chapterRail && chapterLabel) {
         chapterRail.classList.toggle('is-on-light', theme === 'light');
+        chapterRail.classList.toggle('is-at-hero', targetY < vh * 0.28);
         chapterLabel.textContent = chapterMeta[activeId] || 'PYROGUARD';
+      }
+    }
+
+    if (journeyList) {
+      if (reducedMotion) {
+        journeyList.style.setProperty('--journey-p', '1');
+        journeyItems.forEach(function (item) { item.classList.add('is-reached'); });
+      } else {
+        var jr = journeyList.getBoundingClientRect();
+        var jp = clamp((vh * 0.65 - jr.top) / Math.max(1, jr.height), 0, 1);
+        journeyList.style.setProperty('--journey-p', jp.toFixed(4));
+        journeyItems.forEach(function (item) {
+          var ir = item.getBoundingClientRect();
+          item.classList.toggle('is-reached', ir.top <= vh * 0.65);
+        });
       }
     }
 
@@ -537,6 +565,8 @@
       }
     };
 
+    var denseCards = $$('.pg-card, .award-card, .ip-box');
+
     var drawParticles = function () {
       pRaf = 0;
       if (document.hidden) return;
@@ -570,6 +600,14 @@
         ctx.fillRect(0, 0, cw, ch);
       }
 
+      var denseRects = [];
+      for (var di = 0; di < denseCards.length; di++) {
+        var dr = denseCards[di].getBoundingClientRect();
+        if (dr.bottom > 0 && dr.top < ch && dr.right > 0 && dr.left < cw) {
+          denseRects.push(dr);
+        }
+      }
+
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         var near = 0;
@@ -597,18 +635,33 @@
         if (p.y < -26) p.y = ch + 26;
         if (p.y > ch + 26) p.y = -26;
 
+        // Soft central alpha attenuation across dense card regions; full vibrancy on cursor wake
+        var cardAtten = 1;
+        if (denseRects.length) {
+          var minFade = 1;
+          for (var ri = 0; ri < denseRects.length; ri++) {
+            var dr2 = denseRects[ri];
+            if (p.x >= dr2.left && p.x <= dr2.right && p.y >= dr2.top && p.y <= dr2.bottom) {
+              var edge = Math.min(p.x - dr2.left, dr2.right - p.x, p.y - dr2.top, dr2.bottom - p.y);
+              var feather = clamp(edge / 42, 0, 1);
+              minFade = Math.min(minFade, 1 - feather * 0.78);
+            }
+          }
+          cardAtten = minFade + (1 - minFade) * clamp(near * 1.4, 0, 1);
+        }
+
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
 
         if (p.kind === 'leaf') {
-          var la = clamp(curPal.leafAlpha * p.alphaVar + near * 0.44, 0.04, 0.76);
+          var la = clamp((curPal.leafAlpha * p.alphaVar + near * 0.44) * cardAtten, 0.02, 0.76);
           ctx.fillStyle = near > 0.2 ? rgbStr(curPal.leafB, la) : rgbStr(curPal.leafA, la);
           ctx.beginPath();
           ctx.ellipse(0, 0, p.r * 1.48, p.r * 0.62, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          var ea = clamp((curPal.leafAlpha * 0.85 * curPal.emberBoost) * p.alphaVar + near * 0.46, 0.03, 0.74);
+          var ea = clamp(((curPal.leafAlpha * 0.85 * curPal.emberBoost) * p.alphaVar + near * 0.46) * cardAtten, 0.02, 0.74);
           ctx.fillStyle = rgbStr(curPal.ember, ea);
           ctx.beginPath();
           ctx.ellipse(0, 0, p.r * 0.92, p.r * 0.54, 0, 0, Math.PI * 2);

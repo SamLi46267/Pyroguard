@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=wc-3" />
-<link rel="stylesheet" href="assets/css/process.css?v=wc-3" />
+<link rel="stylesheet" href="assets/css/style.css?v=wc-4" />
+<link rel="stylesheet" href="assets/css/process.css?v=wc-4" />
 <noscript><style>.pg-static{display:block!important}.pg-controls{display:none!important}</style></noscript>
 </head>
 <body>
@@ -96,6 +96,7 @@
     <img src="assets/img/hero-1.jpg" width="1600" height="900" fetchpriority="high" decoding="sync" alt="" />
     <div class="hero__glow"></div>
     <div class="hero__scrim"></div>
+    <div class="hero__keylight" aria-hidden="true"></div>
   </div>
   <div class="hero__curtain" data-hero-curtain aria-hidden="true"></div>
 
@@ -153,6 +154,7 @@
       </div>
     </div>
   </div>
+  <a class="hero__scroll-cue" href="#about" aria-label="Scroll to Mission"><span class="hero__scroll-line"></span><span>Scroll</span></a>
 </section>
 
 <!-- ===================== 02. MISSION & VERIFIED WILDFIRE CONTEXT ===================== -->
@@ -196,17 +198,56 @@
         </div>
       </div>
 
-      <div class="diptych">
-        <figure class="curtain" data-curtain data-parallax="a">
-          <span class="media-tag">Authentic Field Photo</span>
-          <img src="assets/img/orig/innovator.jpg" alt="PyroGuard dual-track chassis on dry autumn forest floor leaves" loading="lazy" />
-          <figcaption>Symmetric tracked prototype with full-height white rotary brushes on dry litter.</figcaption>
-        </figure>
-        <figure class="curtain curtain--d1" data-curtain data-parallax="b">
-          <span class="media-tag">Authentic Studio Photo</span>
-          <img src="assets/img/orig/innovator-1.jpg" alt="PyroGuard student team testing software and hardware in their studio" loading="lazy" />
-          <figcaption>FIRST Robotics Competition (FRC) student builders testing vision and hardware integration.</figcaption>
-        </figure>
+      <div class="mission-visual-col">
+        <div class="diptych">
+          <figure class="curtain" data-curtain data-parallax="a">
+            <span class="media-tag">Authentic Field Photo</span>
+            <img src="assets/img/orig/innovator.jpg" alt="PyroGuard dual-track chassis on dry autumn forest floor leaves" loading="lazy" />
+            <figcaption>Symmetric tracked prototype with full-height white rotary brushes on dry litter.</figcaption>
+          </figure>
+          <figure class="curtain curtain--d1" data-curtain data-parallax="b">
+            <span class="media-tag">Authentic Studio Photo</span>
+            <img src="assets/img/orig/innovator-1.jpg" alt="PyroGuard student team testing software and hardware in their studio" loading="lazy" />
+            <figcaption>FIRST Robotics Competition (FRC) student builders testing vision and hardware integration.</figcaption>
+          </figure>
+        </div>
+
+        <aside class="mission-spec-card reveal reveal-d1" data-spotlight aria-label="On-site three-stage fuel conversion pipeline">
+          <div class="mission-spec-card__head">
+            <span class="mission-spec-card__eyebrow">Fuel Conversion Flow</span>
+            <span class="mission-spec-card__badge">On-Site Prototype Cycle</span>
+          </div>
+          <div class="fuel-flow">
+            <div class="fuel-flow__step">
+              <span class="fuel-flow__num">01</span>
+              <strong>Dry Leaf Litter</strong>
+              <small>Loose surface fuel</small>
+            </div>
+            <svg class="fuel-flow__conn" viewBox="0 0 42 20" aria-hidden="true">
+              <line class="fuel-flow__line" x1="2" y1="10" x2="34" y2="10" />
+              <path d="M31 5l6 5-6 5" fill="none" stroke="#e06a29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="fuel-flow__step">
+              <span class="fuel-flow__num">02</span>
+              <strong>Shred + 3-Nozzle Mist</strong>
+              <small>Dual blades &amp; water</small>
+            </div>
+            <svg class="fuel-flow__conn" viewBox="0 0 42 20" aria-hidden="true">
+              <line class="fuel-flow__line fuel-flow__line--wet" x1="2" y1="10" x2="34" y2="10" />
+              <path d="M31 5l6 5-6 5" fill="none" stroke="#9db97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="fuel-flow__step fuel-flow__step--out">
+              <span class="fuel-flow__num">03</span>
+              <strong>Moist Underbody Puree</strong>
+              <small>Floor discharge</small>
+            </div>
+          </div>
+          <div class="mission-spec-chips" aria-label="Verified prototype hardware attributes">
+            <span class="mission-spec-chip">6061-T6 Chassis</span>
+            <span class="mission-spec-chip">Full-Height Dual Brushes</span>
+            <span class="mission-spec-chip">Rear-Bottom Discharge</span>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
@@ -255,24 +296,28 @@
       <div class="dossier__list" role="tablist" aria-label="PyroGuard hardware subsystems">
         <button class="dossier__tab is-active" type="button" role="tab" id="ptab-tracks" aria-selected="true" aria-controls="ppanel-tracks" data-dossier-tab data-dossier-label="MODULE 01 · LOCOMOTION" data-spotlight>
           <span class="dossier__num">01 · Locomotion</span>
+          <span class="dossier__chip"><span class="dossier__chip-dot" aria-hidden="true"></span>30° TARGET</span>
           <span class="dossier__title">Dual-Layer Symmetric Tank Tracks</span>
           <span class="dossier__desc">Symmetric geometry allows bidirectional driving after steep-slope rollovers; climbs up to 30° (design target).</span>
         </button>
 
         <button class="dossier__tab" type="button" role="tab" id="ptab-vision" aria-selected="false" aria-controls="ppanel-vision" data-dossier-tab data-dossier-label="MODULE 02 · PERCEPTION" data-spotlight>
           <span class="dossier__num">02 · Perception</span>
+          <span class="dossier__chip"><span class="dossier__chip-dot" aria-hidden="true"></span>YOLOv11</span>
           <span class="dossier__title">YOLOv11 Vision &amp; Path Planning</span>
           <span class="dossier__desc">You Only Look Once (YOLO) v11 object detection isolates dry leaf piles and feeds a local route planner.</span>
         </button>
 
         <button class="dossier__tab" type="button" role="tab" id="ptab-solar" aria-selected="false" aria-controls="ppanel-solar" data-dossier-tab data-dossier-label="MODULE 03 · POWER" data-spotlight>
           <span class="dossier__num">03 · Power</span>
+          <span class="dossier__chip"><span class="dossier__chip-dot" aria-hidden="true"></span>2h+ SOLAR</span>
           <span class="dossier__title">Solar Charging &amp; Rain Hibernation</span>
           <span class="dossier__desc">Off-grid solar-assisted energy concept targeting 2h+ runtime with rain-adaptive sleep mode.</span>
         </button>
 
         <button class="dossier__tab" type="button" role="tab" id="ptab-iot" aria-selected="false" aria-controls="ppanel-iot" data-dossier-tab data-dossier-label="MODULE 04 · TELEMETRY" data-spotlight>
           <span class="dossier__num">04 · Telemetry Architecture</span>
+          <span class="dossier__chip"><span class="dossier__chip-dot" aria-hidden="true"></span>BEIDOU IOT</span>
           <span class="dossier__title">BeiDou &amp; IoT Fleet Concept</span>
           <span class="dossier__desc">Planned Internet of Things (IoT) platform integrating BeiDou satellite positioning and fault alerts for future fleets.</span>
         </button>
@@ -293,6 +338,7 @@
                 <div class="dossier__sheen" aria-hidden="true"></div>
                 <div class="dossier__sweep" aria-hidden="true"></div>
               </div>
+              <div class="dossier__reticles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </div>
             <div class="dossier__cap">
               <span>Status: <b>Prototype demonstrated · 30° endurance pending</b></span>
@@ -308,6 +354,7 @@
                 <div class="dossier__sheen" aria-hidden="true"></div>
                 <div class="dossier__sweep" aria-hidden="true"></div>
               </div>
+              <div class="dossier__reticles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </div>
             <div class="dossier__cap">
               <span>Evaluation: <b>&gt;90% reported target (logs pending)</b></span>
@@ -323,6 +370,7 @@
                 <div class="dossier__sheen" aria-hidden="true"></div>
                 <div class="dossier__sweep" aria-hidden="true"></div>
               </div>
+              <div class="dossier__reticles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </div>
             <div class="dossier__cap">
               <span>Status: <b>Design target (multi-weather trial pending)</b></span>
@@ -338,6 +386,7 @@
                 <div class="dossier__sheen" aria-hidden="true"></div>
                 <div class="dossier__sweep" aria-hidden="true"></div>
               </div>
+              <div class="dossier__reticles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             </div>
             <div class="dossier__cap">
               <span>Status: <b>Proposed multi-unit architecture</b></span>
@@ -369,6 +418,7 @@
 
     <div class="pg-card reveal" id="pg-demo" data-stage="identify" role="region" aria-label="PyroGuard six-stage illustrative processing cutaway">
       <div class="pg-topbar">
+        <span class="pg-live-dot" aria-hidden="true"></span>
         <span class="pg-topbar__status" id="pg-status">STAGE 01 / 06 · IDENTIFY</span>
         <span class="pg-topbar__tag">Illustrative Engineering Cutaway · Simulated Cycle</span>
       </div>
@@ -413,6 +463,32 @@
 
           <!-- Woodland Sky & Distant Layered Tree Silhouettes -->
           <rect x="0" y="0" width="960" height="340" fill="url(#pgSky)" />
+          <g class="pg-add-topo" id="pg-topo-parallax" aria-hidden="true">
+            <g fill="none" stroke="#9db97e" stroke-width="1" stroke-linecap="round">
+              <path d="M-60 98 Q140 62 340 94 T740 76 T1040 102" opacity="0.11" />
+              <path d="M-60 132 Q160 96 360 128 T760 112 T1040 136" opacity="0.09" />
+              <path d="M-60 168 Q190 134 390 164 T790 148 T1040 170" opacity="0.08" />
+              <path d="M-60 206 Q200 178 410 204 T820 188 T1040 208" opacity="0.07" />
+              <path d="M-60 246 Q180 222 400 242 T810 228 T1040 248" opacity="0.06" />
+            </g>
+            <g fill="#0e261e" opacity="0.58">
+              <polygon points="-24,340 2,168 28,340" />
+              <polygon points="122,340 152,146 182,340" />
+              <polygon points="186,340 212,184 238,340" />
+              <polygon points="334,340 364,158 394,340" />
+              <polygon points="520,340 554,142 588,340" />
+              <polygon points="590,340 618,176 646,340" />
+              <polygon points="754,340 784,154 814,340" />
+              <polygon points="908,340 936,166 964,340" />
+            </g>
+            <g fill="#123025" opacity="0.46">
+              <polygon points="14,340 42,196 70,340" />
+              <polygon points="300,340 326,204 352,340" />
+              <polygon points="486,340 510,208 534,340" />
+              <polygon points="628,340 656,192 684,340" />
+              <polygon points="798,340 824,198 850,340" />
+            </g>
+          </g>
           <g opacity="0.55">
             <rect x="76" y="88" width="22" height="252" fill="#0d211b" />
             <ellipse cx="87" cy="96" rx="74" ry="62" fill="#173a2c" />
@@ -436,6 +512,21 @@
             <ellipse cx="540" cy="370" rx="18" ry="4.5" />
             <ellipse cx="786" cy="390" rx="12" ry="3.5" />
             <ellipse cx="888" cy="362" rx="15" ry="3.8" />
+          </g>
+          <g class="pg-add-scale" aria-hidden="true" opacity="0.62">
+            <line x1="126" y1="422" x2="726" y2="422" stroke="#9db97e" stroke-width="1" stroke-opacity="0.55" />
+            <line x1="126" y1="417" x2="126" y2="426" stroke="#9db97e" stroke-width="1.2" />
+            <line x1="226" y1="420" x2="226" y2="424" stroke="#9db97e" stroke-width="0.8" />
+            <line x1="326" y1="417" x2="326" y2="426" stroke="#9db97e" stroke-width="1.2" />
+            <line x1="426" y1="420" x2="426" y2="424" stroke="#9db97e" stroke-width="0.8" />
+            <line x1="526" y1="417" x2="526" y2="426" stroke="#9db97e" stroke-width="1.2" />
+            <line x1="626" y1="420" x2="626" y2="424" stroke="#9db97e" stroke-width="0.8" />
+            <line x1="726" y1="417" x2="726" y2="426" stroke="#9db97e" stroke-width="1.2" />
+            <text x="126" y="413" text-anchor="middle" class="pg-mono" font-size="8.5" fill="#c9d9b4">0 m</text>
+            <text x="326" y="413" text-anchor="middle" class="pg-mono" font-size="8.5" fill="#c9d9b4">1 m</text>
+            <text x="526" y="413" text-anchor="middle" class="pg-mono" font-size="8.5" fill="#c9d9b4">2 m</text>
+            <text x="726" y="413" text-anchor="middle" class="pg-mono" font-size="8.5" fill="#c9d9b4">3 m</text>
+            <text x="742" y="425" class="pg-mono" font-size="7.5" fill="#a89982" letter-spacing="0.06em">APPROX. SCALE</text>
           </g>
 
           <!-- Before/After Cleared & Moistened Ground Comparison Strips -->
@@ -478,6 +569,7 @@
 
           <!-- Stage 01 Scan Cone (from small front camera lip) -->
           <polygon id="pg-scan-cone" points="534,218 126,282 290,340" fill="url(#pgScan)" opacity="0" />
+          <line id="pg-scan-beam" x1="534" y1="218" x2="290" y2="340" stroke="#f5d96a" stroke-width="2" stroke-linecap="round" opacity="0" />
 
           <!-- Stage 02 Route Line: STRICTLY from FRONT brush tip of robot to right edge of leaf pile -->
           <g id="pg-route-group">
@@ -529,6 +621,21 @@
               <polygon points="611.5,245 592,306 631,306" fill="url(#pgMist)" />
               <polygon points="644.5,245 625,306 664,306" fill="url(#pgMist)" />
               <polygon points="677.5,245 658,306 697,306" fill="url(#pgMist)" />
+            </g>
+            <!-- Subtle Falling Mist Droplets (Stage 05) -->
+            <g id="pg-mist-drops" opacity="0" fill="#a8e8fc">
+              <circle cx="604" cy="249" r="1.7" />
+              <circle cx="613" cy="252" r="1.3" />
+              <circle cx="621" cy="248" r="1.6" />
+              <circle cx="636" cy="250" r="1.5" />
+              <circle cx="645" cy="247" r="1.8" />
+              <circle cx="654" cy="252" r="1.3" />
+              <circle cx="669" cy="249" r="1.6" />
+              <circle cx="678" cy="251" r="1.4" />
+              <circle cx="687" cy="248" r="1.7" />
+              <circle cx="610" cy="254" r="1.2" />
+              <circle cx="642" cy="255" r="1.3" />
+              <circle cx="675" cy="254" r="1.2" />
             </g>
 
             <!-- Dual Counter-Rotating 8-Tooth Alloy Shredder Blades -->
@@ -721,6 +828,7 @@
     </div>
 
     <div class="journey-list">
+      <div class="journey-rail" aria-hidden="true"><span class="journey-rail__fill" data-journey-fill></span></div>
       <article class="journey-item reveal" data-spotlight>
         <span class="journey-item__step">Step 01</span>
         <div>
@@ -928,6 +1036,7 @@
           </div>
           <p>Application for the leaf-accumulation detection and control software system.</p>
         </div>
+        <button class="ip-box__exhibit-cta" type="button" data-open-poster-lb>Inspect Exhibition Display Poster →</button>
       </aside>
     </div>
 
@@ -988,47 +1097,59 @@
       <strong>Editorial clarity:</strong> The links below cover the 2026 Maker Faire Guangzhou International Innovation Carnival as a whole and do not constitute independent technical validation or product endorsement of PyroGuard.
     </p>
 
+    <div class="press-summary-bar reveal">
+      <span class="press-summary-bar__dot" aria-hidden="true"></span>
+      <span>7 Verified Event Reports · Oct 19–20, 2026 · Huangpu District Library</span>
+    </div>
+
     <div class="press-list reveal">
       <a class="press-row" data-spotlight href="https://cnews.chinadaily.com.cn/a/202610/20/WS6ad6d69ae4b09a165c790419.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-20</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-chinadaily.png" alt="" /></span>China Daily</span>
         <h3>Two days of tech and books: the 2026 Maker Faire Guangzhou International Innovation Carnival closes</h3>
+        <span class="press-row__tag">National English</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://static.nfnews.com/content/202610/20/c12919416.html?from=weChatMessage&amp;colID=36873&amp;appversion=14100&amp;firstColID=36873&amp;enterColumnId=36873&amp;date=&amp;layer=2" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-20</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-nanfang.png" alt="" /></span>Nanfang+</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__tag">Provincial Daily</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://c.m.163.com/news/a/L9JJUF6M054557O1.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-163.png" alt="" /></span>NetEase News</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival concludes successfully</h3>
+        <span class="press-row__tag">Major Portal</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://www.toutiao.com/article/7698197580861293090/" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-toutiao.png" alt="" /></span>Toutiao</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__tag">News Aggregator</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://m.topnews.cn/news/1451D5ED47BD4F78?categoryId=-" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-topnews.png" alt="" /></span>Top News</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival is held in grand style</h3>
+        <span class="press-row__tag">News Portal</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://m.hn.china.com/gundong/2026-10/19/content_1020268844.html" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-china.png" alt="" /></span>China.com</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival comes to a close</h3>
+        <span class="press-row__tag">National Portal</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
       <a class="press-row" data-spotlight href="https://www.52hrtt.com/cn/n/w/info/F1791624450182" target="_blank" rel="noopener noreferrer">
         <span class="press-row__date">2026-10-19</span>
         <span class="press-row__outlet"><span class="press-row__logo"><img src="assets/img/media/logo-hrtt.png" alt="" /></span>Chinese Headline</span>
         <h3>The 2026 Maker Faire Guangzhou International Innovation Carnival opens in grand style</h3>
+        <span class="press-row__tag">Global Chinese</span>
         <span class="press-row__go" aria-hidden="true">↗</span>
       </a>
     </div>
@@ -1156,6 +1277,14 @@
         <a href="https://pyroguard.tech" target="_blank" rel="noopener">pyroguard.tech</a>
       </nav>
     </div>
+
+    <div class="portfolio-bridge">
+      <div class="portfolio-bridge__meta">
+        <span class="portfolio-bridge__kicker">Sister Robotics Initiative</span>
+        <span class="portfolio-bridge__title">AquaSentry Autonomous Water-Rescue System</span>
+      </div>
+      <a class="portfolio-bridge__link" href="https://hydroaid.cn" target="_blank" rel="noopener noreferrer" data-magnetic data-flip>Explore AquaSentry →</a>
+    </div>
   </div>
 </footer>
 
@@ -1170,7 +1299,7 @@
   <p class="lightbox__cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/js/main.js?v=wc-3" defer></script>
-<script src="assets/js/process.js?v=wc-3" defer></script>
+<script src="assets/js/main.js?v=wc-4" defer></script>
+<script src="assets/js/process.js?v=wc-4" defer></script>
 </body>
 </html>

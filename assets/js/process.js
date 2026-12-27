@@ -143,6 +143,9 @@
   var treadBot = $('pg-tread-bot');
   var brushes = [].slice.call(card.querySelectorAll('[data-pg-brush]'));
   var beforeAfterTag = $('pg-before-after');
+  var topoParallax = $('pg-topo-parallax');
+  var scanBeam = $('pg-scan-beam');
+  var mistDrops = $('pg-mist-drops');
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function easeOut(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
@@ -184,6 +187,13 @@
     if (descEl) descEl.textContent = s.desc;
     if (calloutLbl) calloutLbl.textContent = s.lbl;
     if (calloutVal) calloutVal.textContent = s.val;
+    if (!reducedMotion && titleEl && descEl) {
+      titleEl.classList.remove('pg-copy-enter');
+      descEl.classList.remove('pg-copy-enter');
+      void titleEl.offsetWidth;
+      titleEl.classList.add('pg-copy-enter');
+      descEl.classList.add('pg-copy-enter');
+    }
     stepBtns.forEach(function (b, i) {
       if (i === idx) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
@@ -378,6 +388,45 @@
 
     if (beforeAfterTag) {
       beforeAfterTag.setAttribute('opacity', (t >= 12.0 ? easeOut((t - 12.0) / 0.5) : 0).toFixed(3));
+    }
+
+    /* Additive 2.5D backdrop parallax (distant topo & conifer layer trails robot motion) */
+    if (topoParallax && !reducedMotion) {
+      topoParallax.setAttribute('transform', 'translate(' + (-robX * 0.08).toFixed(2) + ',0)');
+    }
+
+    /* Additive Stage 01 sweeping optical scan beam (0.0 – 2.2s) */
+    if (scanBeam) {
+      if (t >= 0.0 && t <= 2.25 && !reducedMotion) {
+        var bp = 0.5 - 0.5 * Math.cos(((t / 1.1) % 2) * Math.PI);
+        var bx = 292 - bp * 166;
+        var by = 340 - bp * 58;
+        var bOp = Math.min(1, t / 0.25) * (t > 1.9 ? clamp((2.25 - t) / 0.35, 0, 1) : 1) * 0.9;
+        scanBeam.setAttribute('x1', (534 + robX).toFixed(1));
+        scanBeam.setAttribute('y1', '218');
+        scanBeam.setAttribute('x2', bx.toFixed(1));
+        scanBeam.setAttribute('y2', by.toFixed(1));
+        scanBeam.setAttribute('opacity', bOp.toFixed(3));
+      } else {
+        scanBeam.setAttribute('opacity', '0');
+      }
+    }
+
+    /* Additive Stage 05 falling mist droplets drifting beneath the 3 nozzles (9.5 – 11.8s) */
+    if (mistDrops) {
+      if (t >= 9.5 && t < 11.8 && mistOp > 0.01) {
+        mistDrops.setAttribute('opacity', (mistOp * 0.95).toFixed(3));
+        var dropChildren = mistDrops.children;
+        for (var mi = 0; mi < dropChildren.length; mi++) {
+          var phase = ((t - 9.5) * 1.85 + mi * 0.27) % 1;
+          var dy = reducedMotion ? (mi % 3) * 14 : phase * 52;
+          var dop = reducedMotion ? 0.65 : Math.sin(phase * Math.PI);
+          dropChildren[mi].setAttribute('transform', 'translate(0,' + dy.toFixed(1) + ')');
+          dropChildren[mi].setAttribute('opacity', dop.toFixed(3));
+        }
+      } else {
+        mistDrops.setAttribute('opacity', '0');
+      }
     }
   }
 

@@ -2147,3 +2147,759 @@ button:focus-visible .flipper__track {
     transform: none !important;
   }
 }
+
+/* =====================================================================
+   AWWWARDS ADDITIVE UPGRADE — PURELY ADDITIVE ENHANCEMENTS
+   Zero deleted rules · Zero non-data url() · Reduced-motion safe
+   ===================================================================== */
+
+/* 1. Hero Asymmetric Keylight, Scroll Cue & Polite Chapter Rail */
+.hero__keylight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    96deg,
+    rgba(10, 8, 6, 0.54) 0%,
+    rgba(10, 8, 6, 0.22) 40%,
+    transparent 68%
+  );
+  z-index: 1;
+}
+.hero__keylight::before {
+  content: "";
+  position: absolute;
+  inset: -10% -6%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.78;
+  background:
+    radial-gradient(ellipse 34% 48% at 78% 48%, rgba(224, 106, 41, 0.26) 0%, transparent 66%),
+    radial-gradient(ellipse 28% 36% at 82% 28%, rgba(157, 185, 126, 0.24) 0%, transparent 70%);
+  animation: pgKeylightSweep 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes pgKeylightSweep {
+  0% { transform: translate3d(-4%, 3%, 0) scale(0.96); opacity: 0.62; }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.05); opacity: 0.92; }
+  100% { transform: translate3d(5%, 4%, 0) scale(1.02); opacity: 0.72; }
+}
+
+.hero__scroll-cue {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, 0.72);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 0.25s ease, transform 0.3s var(--expo-out);
+}
+.hero__scroll-cue:hover {
+  color: var(--ivory);
+  transform: translateY(2px);
+}
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 26px;
+  background: rgba(243, 239, 230, 0.26);
+  overflow: hidden;
+  border-radius: 999px;
+}
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(224, 106, 41, 0), var(--amber-bright) 60%, #e9e778 100%);
+  animation: pgScrollDrop 2.1s var(--expo-out) infinite;
+}
+@keyframes pgScrollDrop {
+  0% { transform: translateY(-100%); opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(240%); opacity: 0; }
+}
+
+.chapter-rail {
+  transition:
+    background 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    opacity 0.42s var(--expo-out),
+    transform 0.42s var(--expo-out);
+}
+.chapter-rail.is-at-hero {
+  opacity: 0.32;
+  transform: translateY(-6px) scale(0.95);
+}
+
+/* 2. Enhanced Cursor-Tracking Luminous Border Glow on [data-spotlight] */
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(233, 231, 120, 0.85),
+      rgba(224, 106, 41, 0.46) 38%,
+      rgba(157, 185, 126, 0.14) 68%,
+      transparent 82%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    z-index: 4;
+  }
+  .wf-stat[data-spotlight]::after,
+  .journey-item[data-spotlight]::after,
+  .press-row[data-spotlight]::after {
+    background: radial-gradient(
+      230px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(201, 84, 20, 0.82),
+      rgba(76, 100, 64, 0.4) 44%,
+      transparent 76%
+    );
+  }
+  [data-spotlight]:not(.dossier__tab):not(.journey-item)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      280px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(233, 231, 120, 0.13),
+      transparent 68%
+    );
+    transition: opacity 0.28s ease;
+    z-index: 1;
+  }
+  .wf-stat[data-spotlight]::before,
+  .press-row[data-spotlight]::before {
+    background: radial-gradient(
+      260px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(201, 84, 20, 0.09),
+      transparent 68%
+    );
+  }
+  [data-spotlight]:hover::after,
+  [data-spotlight]:not(.dossier__tab):not(.journey-item):hover::before {
+    opacity: 1;
+  }
+  .dossier__tab[data-spotlight]:hover {
+    background-image: radial-gradient(
+      260px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(233, 231, 120, 0.1),
+      transparent 70%
+    );
+  }
+  .journey-item[data-spotlight]:hover {
+    background-image: radial-gradient(
+      280px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(201, 84, 20, 0.08),
+      transparent 70%
+    );
+  }
+  .mission-spec-card[data-spotlight]::before {
+    z-index: 0;
+  }
+  .mission-spec-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* 3. Mission Band — Citation Specificity & Animated Fuel-Conversion Card */
+.mission-copy p.source-caption {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.mission-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mission-spec-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(157, 185, 126, 0.28);
+  background: linear-gradient(155deg, #17140f 0%, #0f1b17 100%);
+  color: var(--on-dark);
+  padding: 20px 20px 18px;
+  box-shadow: 0 20px 44px rgba(22, 19, 15, 0.14);
+}
+.mission-spec-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+.mission-spec-card__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lichen);
+}
+.mission-spec-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd7a6;
+}
+.mission-spec-card__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber-bright);
+  box-shadow: 0 0 0 0 rgba(224, 106, 41, 0.7);
+  animation: pgLivePulse 2.1s ease-out infinite;
+}
+
+.fuel-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1.15fr) 42px minmax(0, 1.08fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.fuel-flow__step {
+  padding: 12px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(243, 239, 230, 0.14);
+  background: rgba(243, 239, 230, 0.04);
+  min-width: 0;
+  transition: border-color 0.25s ease, transform 0.28s var(--expo-out);
+}
+.fuel-flow__step:hover {
+  border-color: rgba(157, 185, 126, 0.48);
+  transform: translateY(-2px);
+}
+.fuel-flow__step--out {
+  border-color: rgba(157, 185, 126, 0.34);
+  background: rgba(76, 100, 64, 0.16);
+}
+.fuel-flow__num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--amber-bright);
+  margin-bottom: 3px;
+}
+.fuel-flow__step--out .fuel-flow__num {
+  color: var(--lichen);
+}
+.fuel-flow__step strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+}
+.fuel-flow__step small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--on-dark-3);
+}
+.fuel-flow__conn {
+  width: 42px;
+  height: 20px;
+  overflow: visible;
+}
+.fuel-flow__line {
+  stroke: var(--amber-bright);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  animation: pgFlowDash 1.15s linear infinite;
+}
+.fuel-flow__line--wet {
+  stroke: var(--lichen);
+}
+@keyframes pgFlowDash {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mission-spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(243, 239, 230, 0.12);
+}
+.mission-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+  background: rgba(243, 239, 230, 0.07);
+  border: 1px solid rgba(157, 185, 126, 0.3);
+}
+.mission-spec-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lichen);
+}
+
+@media (max-width: 600px) {
+  .fuel-flow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .fuel-flow__conn {
+    transform: rotate(90deg);
+    margin: -2px auto;
+  }
+}
+
+/* 4. Hardware Architecture Dossier — Telemetry Chips & Viewfinder Reticles */
+.dossier__tab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+}
+.dossier__tab .dossier__num {
+  margin-bottom: 0;
+}
+.dossier__tab .dossier__title,
+.dossier__tab .dossier__desc {
+  flex-basis: 100%;
+}
+.dossier__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 239, 230, 0.16);
+  background: rgba(15, 13, 10, 0.48);
+  color: var(--on-dark-2);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+.dossier__tab.is-active .dossier__chip {
+  border-color: rgba(224, 106, 41, 0.56);
+  background: rgba(201, 84, 20, 0.18);
+  color: #ffd7a6;
+}
+.dossier__chip-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: rgba(243, 239, 230, 0.36);
+  flex-shrink: 0;
+}
+.dossier__tab.is-active .dossier__chip-dot {
+  background: var(--amber-bright);
+  box-shadow: 0 0 0 0 rgba(224, 106, 41, 0.72);
+  animation: pgLivePulse 1.9s ease-out infinite;
+}
+@keyframes pgLivePulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 106, 41, 0.72); }
+  70% { box-shadow: 0 0 0 7px rgba(224, 106, 41, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 106, 41, 0); }
+}
+
+.dossier__reticles {
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  z-index: 6;
+}
+.dossier__reticles span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(157, 185, 126, 0.62);
+  border-style: solid;
+  border-width: 0;
+  transition: transform 0.36s var(--expo-out), border-color 0.28s ease, opacity 0.28s ease;
+  opacity: 0.76;
+}
+.dossier__reticles span:nth-child(1) {
+  top: 0; left: 0;
+  border-top-width: 2px; border-left-width: 2px;
+  border-top-left-radius: 4px;
+}
+.dossier__reticles span:nth-child(2) {
+  top: 0; right: 0;
+  border-top-width: 2px; border-right-width: 2px;
+  border-top-right-radius: 4px;
+}
+.dossier__reticles span:nth-child(3) {
+  bottom: 0; right: 0;
+  border-bottom-width: 2px; border-right-width: 2px;
+  border-bottom-right-radius: 4px;
+}
+.dossier__reticles span:nth-child(4) {
+  bottom: 0; left: 0;
+  border-bottom-width: 2px; border-left-width: 2px;
+  border-bottom-left-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dossier__viewport:hover .dossier__reticles span {
+    border-color: #e9e778;
+    opacity: 1;
+  }
+  .dossier__viewport:hover .dossier__reticles span:nth-child(1) { transform: translate(-5px, -5px); }
+  .dossier__viewport:hover .dossier__reticles span:nth-child(2) { transform: translate(5px, -5px); }
+  .dossier__viewport:hover .dossier__reticles span:nth-child(3) { transform: translate(5px, 5px); }
+  .dossier__viewport:hover .dossier__reticles span:nth-child(4) { transform: translate(-5px, 5px); }
+}
+.dossier__panel.is-sweeping .dossier__reticles span:nth-child(1) {
+  animation: pgReticleTL 0.56s var(--expo-out) both;
+}
+.dossier__panel.is-sweeping .dossier__reticles span:nth-child(2) {
+  animation: pgReticleTR 0.56s var(--expo-out) both;
+}
+.dossier__panel.is-sweeping .dossier__reticles span:nth-child(3) {
+  animation: pgReticleBR 0.56s var(--expo-out) both;
+}
+.dossier__panel.is-sweeping .dossier__reticles span:nth-child(4) {
+  animation: pgReticleBL 0.56s var(--expo-out) both;
+}
+@keyframes pgReticleTL {
+  0% { transform: translate(-10px, -10px); border-color: #e9e778; opacity: 0.4; }
+  45% { transform: translate(2px, 2px); border-color: var(--amber-bright); opacity: 1; }
+  100% { transform: translate(0, 0); }
+}
+@keyframes pgReticleTR {
+  0% { transform: translate(10px, -10px); border-color: #e9e778; opacity: 0.4; }
+  45% { transform: translate(-2px, 2px); border-color: var(--amber-bright); opacity: 1; }
+  100% { transform: translate(0, 0); }
+}
+@keyframes pgReticleBR {
+  0% { transform: translate(10px, 10px); border-color: #e9e778; opacity: 0.4; }
+  45% { transform: translate(-2px, -2px); border-color: var(--amber-bright); opacity: 1; }
+  100% { transform: translate(0, 0); }
+}
+@keyframes pgReticleBL {
+  0% { transform: translate(-10px, 10px); border-color: #e9e778; opacity: 0.4; }
+  45% { transform: translate(2px, -2px); border-color: var(--amber-bright); opacity: 1; }
+  100% { transform: translate(0, 0); }
+}
+
+/* 6. Engineering Journey — Scroll-Driven Luminous Timeline Spine */
+.journey-list {
+  position: relative;
+}
+.journey-rail {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-light-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.journey-rail__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--olive) 0%, var(--amber) 58%, var(--amber-bright) 100%);
+  box-shadow: 0 0 12px rgba(224, 106, 41, 0.55);
+  transform-origin: top center;
+  transform: scaleY(var(--journey-p, 0));
+  will-change: transform;
+}
+.journey-item {
+  padding-left: 44px;
+}
+.journey-item::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: clamp(27px, 3.6vw, 39px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--line-light-strong);
+  z-index: 3;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.42s var(--spring);
+}
+.journey-item.is-reached::before {
+  background: var(--amber-bright);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 5px rgba(201, 84, 20, 0.16), 0 0 14px rgba(224, 106, 41, 0.46);
+  transform: scale(1.08);
+  animation: pgNodeIgnite 0.72s var(--expo-out) 1;
+}
+@keyframes pgNodeIgnite {
+  0% { box-shadow: 0 0 0 0 rgba(224, 106, 41, 0.65), 0 0 0 rgba(224, 106, 41, 0); transform: scale(0.92); }
+  55% { box-shadow: 0 0 0 10px rgba(224, 106, 41, 0.12), 0 0 18px rgba(224, 106, 41, 0.6); transform: scale(1.2); }
+  100% { box-shadow: 0 0 0 5px rgba(201, 84, 20, 0.16), 0 0 14px rgba(224, 106, 41, 0.46); transform: scale(1.08); }
+}
+@media (max-width: 900px) {
+  .journey-rail { left: 12px; }
+  .journey-item { padding-left: 36px; }
+  .journey-item::before { left: 6px; top: 26px; }
+}
+
+/* 7. Awards Balance, Press Tags, Team Portrait Matting & Portfolio Bridge */
+.awards-layout {
+  align-items: stretch;
+}
+.ip-box {
+  display: flex;
+  flex-direction: column;
+}
+.ip-box__exhibit-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(157, 185, 126, 0.34);
+  background: rgba(157, 185, 126, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lichen);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--expo-out);
+}
+.ip-box__exhibit-cta:hover {
+  background: rgba(201, 84, 20, 0.16);
+  border-color: var(--amber-bright);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.press-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--warm-white);
+  border: 1px solid var(--line-light-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.press-summary-bar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--olive);
+  flex-shrink: 0;
+}
+
+@media (min-width: 781px) {
+  .press-row {
+    grid-template-columns: 108px 168px minmax(0, 1fr) auto 28px;
+  }
+}
+.press-row__tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light-strong);
+  background: rgba(22, 19, 15, 0.04);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.press-row:hover .press-row__tag {
+  border-color: rgba(201, 84, 20, 0.42);
+  background: rgba(201, 84, 20, 0.09);
+  color: var(--amber);
+}
+@media (max-width: 780px) {
+  .press-row__tag {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .press-row__go {
+    grid-row: 1 / span 4;
+  }
+}
+
+/* Team Portrait Editorial Matting & Hairline Frame */
+.member__ph {
+  position: relative;
+  background: linear-gradient(180deg, #071e1b 0%, #0e322d 100%);
+}
+.member__ph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 0 8px rgba(8, 36, 32, 0.88), inset 0 -28px 34px -18px rgba(8, 36, 32, 0.72);
+}
+.member__ph::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(157, 185, 126, 0.34);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color 0.3s ease;
+}
+.member:hover .member__ph::after {
+  border-color: rgba(233, 231, 120, 0.62);
+}
+.member:hover .member__ph img {
+  transform: scale(1.035);
+}
+
+/* Cross-Site Portfolio Bridge */
+.portfolio-bridge {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(157, 185, 126, 0.24);
+  background: linear-gradient(120deg, rgba(8, 36, 32, 0.56) 0%, rgba(22, 19, 15, 0.78) 65%, rgba(201, 84, 20, 0.14) 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  transition: border-color 0.28s ease;
+}
+.portfolio-bridge:hover {
+  border-color: rgba(157, 185, 126, 0.54);
+}
+.portfolio-bridge__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.portfolio-bridge__kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lichen);
+}
+.portfolio-bridge__title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ivory);
+}
+.portfolio-bridge__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(157, 185, 126, 0.45);
+  background: rgba(157, 185, 126, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background 0.24s ease, border-color 0.24s ease;
+}
+.portfolio-bridge__link:hover {
+  background: var(--amber);
+  border-color: var(--amber-bright);
+}
+
+/* Reduced-Motion Accessibility for All Additive Enhancements */
+@media (prefers-reduced-motion: reduce) {
+  .hero__keylight::before,
+  .hero__scroll-line::after,
+  .mission-spec-card__badge::before,
+  .fuel-flow__line,
+  .dossier__tab.is-active .dossier__chip-dot,
+  .dossier__panel.is-sweeping .dossier__reticles span,
+  .journey-item.is-reached::before {
+    animation: none !important;
+  }
+  .hero__keylight::before {
+    transform: none !important;
+    opacity: 0.5 !important;
+  }
+  .chapter-rail.is-at-hero {
+    transform: none !important;
+  }
+  .journey-rail__fill {
+    transform: scaleY(1) !important;
+  }
+  .journey-item::before {
+    transform: none !important;
+  }
+  .member:hover .member__ph img {
+    transform: none !important;
+  }
+  .dossier__viewport:hover .dossier__reticles span {
+    transform: none !important;
+  }
+}
+
