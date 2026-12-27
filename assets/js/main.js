@@ -296,15 +296,20 @@
 
   /* ---------- 8. Copy URL Button ---------- */
   var copyBtn = $('[data-copy-url]');
+  var copyResetTimer = 0;
   if (copyBtn) {
-    var defTxt = copyBtn.textContent.trim();
+    var getCopyDefault = function () {
+      return window.__PG_LANG === 'zh' ? '复制 pyroguard.tech 链接' : 'Copy pyroguard.tech URL';
+    };
     copyBtn.addEventListener('click', function () {
       var url = copyBtn.getAttribute('data-copy-url') || 'https://pyroguard.tech';
       var done = function () {
-        copyBtn.textContent = 'COPIED!';
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyBtn.textContent = window.__PG_LANG === 'zh' ? '已复制！' : 'COPIED!';
         copyBtn.classList.add('is-copied');
-        setTimeout(function () {
-          copyBtn.textContent = defTxt;
+        copyResetTimer = setTimeout(function () {
+          copyResetTimer = 0;
+          copyBtn.textContent = getCopyDefault();
           copyBtn.classList.remove('is-copied');
         }, 2200);
       };
@@ -314,6 +319,60 @@
         done();
       }
     });
+  }
+
+  /* Sync dynamic JS strings when switching EN ↔ 中文 */
+  var chapterMetaEn = {
+    top: '01 · HERO',
+    about: '02 · MISSION',
+    advantages: '03 · HARDWARE',
+    'how-it-works': '04 · CUTAWAY',
+    journey: '05 · JOURNEY',
+    film: '06 · FIELD FILM',
+    awards: '07 · AWARDS & IP',
+    press: '08 · MEDIA',
+    team: '09 · TEAM',
+    contact: '10 · CONTACT'
+  };
+  var chapterMetaZh = {
+    top: '01 · 首页',
+    about: '02 · 使命背景',
+    advantages: '03 · 硬件架构',
+    'how-it-works': '04 · 剖面演示',
+    journey: '05 · 研发历程',
+    film: '06 · 实地影片',
+    awards: '07 · 荣誉与专利',
+    press: '08 · 媒体报道',
+    team: '09 · 研发团队',
+    contact: '10 · 联系我们'
+  };
+  function syncLangUI() {
+    var isZh = window.__PG_LANG === 'zh';
+    chapterMeta = isZh ? chapterMetaZh : chapterMetaEn;
+    if (dossier) {
+      var activeTagEl = $('[data-dossier-active-tag]', dossier);
+      var activeTab = $('.dossier__tab.is-active', dossier);
+      if (activeTagEl && activeTab) {
+        var lbl = isZh ? activeTab.getAttribute('data-dossier-label-zh') : activeTab.getAttribute('data-dossier-label');
+        if (lbl) activeTagEl.textContent = lbl;
+      }
+    }
+    if (copyBtn && !copyBtn.classList.contains('is-copied')) {
+      copyBtn.textContent = isZh ? '复制 pyroguard.tech 链接' : 'Copy pyroguard.tech URL';
+    }
+    if (lb && !lb.hidden) showLb(lbIndex);
+    if (typeof updateScroll === 'function') updateScroll();
+  }
+  window.addEventListener('langchange', syncLangUI);
+  if (window.__PG_LANG === 'zh') {
+    chapterMeta = chapterMetaZh;
+    if (dossier) {
+      var initTag = $('[data-dossier-active-tag]', dossier);
+      var initTab = $('.dossier__tab.is-active', dossier);
+      if (initTag && initTab && initTab.getAttribute('data-dossier-label-zh')) {
+        initTag.textContent = initTab.getAttribute('data-dossier-label-zh');
+      }
+    }
   }
 
   /* ---------- 9. Lerp-Damped Scroll Choreography Engine (Velocity + Parallax + Numerals + Zoom) ---------- */

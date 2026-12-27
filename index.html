@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/style.css?v=wc-4" />
-<link rel="stylesheet" href="assets/css/process.css?v=wc-4" />
+<link rel="stylesheet" href="assets/css/style.css?v=wc-5" />
+<link rel="stylesheet" href="assets/css/process.css?v=wc-5" />
 <noscript><style>.pg-static{display:block!important}.pg-controls{display:none!important}</style></noscript>
 </head>
 <body>
@@ -29,10 +29,16 @@
 <!-- ===================== ADAPTIVE 3-THEME HEADER ===================== -->
 <header class="hdr" id="hdr">
   <div class="hdr__in">
-    <a class="brand" href="#top" aria-label="PyroGuard Forest Bot home">
-      <img class="brand__light" src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="136" height="36" />
-      <img class="brand__dark" src="assets/img/orig/logo-orig.png" alt="PyroGuard" width="124" height="36" />
-    </a>
+    <div class="hdr__left">
+      <div class="lang-switch" role="group" aria-label="Language selector / 语言切换">
+        <button class="lang-switch__btn is-active" type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+        <button class="lang-switch__btn" type="button" data-lang-btn="zh" aria-pressed="false" lang="zh-CN">中文</button>
+      </div>
+      <a class="brand" href="#top" aria-label="PyroGuard Forest Bot home">
+        <img class="brand__light" src="assets/img/logo-pyroguard-alt.png" alt="PyroGuard" width="136" height="36" />
+        <img class="brand__dark" src="assets/img/orig/logo-orig.png" alt="PyroGuard" width="124" height="36" />
+      </a>
+    </div>
 
     <nav class="hdr__nav" aria-label="Primary navigation">
       <a class="hdr__link" href="#about" data-flip>Mission</a>
@@ -1299,7 +1305,8 @@
   <p class="lightbox__cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/js/main.js?v=wc-4" defer></script>
-<script src="assets/js/process.js?v=wc-4" defer></script>
+<script src="assets/js/i18n.js?v=wc-5" defer></script>
+<script src="assets/js/main.js?v=wc-5" defer></script>
+<script src="assets/js/process.js?v=wc-5" defer></script>
 </body>
 </html>

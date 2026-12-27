@@ -26,7 +26,7 @@
   var PILE_RIGHT_X = 304;
   var PILE_LEFT_X = 126;
 
-  var STAGES = [
+  var STAGES_EN = [
     {
       id: 'identify',
       label: 'Identify',
@@ -100,6 +100,101 @@
       val: 'Reduces loose dry surface fuel on the cleared path. Not finished compost and does not guarantee prevention of all wildfires.'
     }
   ];
+
+  var STAGES_ZH = [
+    {
+      id: 'identify',
+      label: '识别',
+      start: 0.0,
+      end: 2.2,
+      snap: 1.4,
+      status: '阶段 01 / 06 · 识别',
+      title: '识别林地表面干燥枯叶堆积',
+      desc: '前置小型光学相机扫描林地表面，框选机器人前方堆积的干燥枯叶区域。',
+      lbl: '子系统 · 视觉识别（模拟）',
+      val: 'YOLOv11 检测目标（项目汇报评估 >90%；户外光照测试方案待完整公布）。'
+    },
+    {
+      id: 'plan',
+      label: '规划',
+      start: 2.2,
+      end: 4.2,
+      snap: 3.4,
+      status: '阶段 02 / 06 · 规划',
+      title: '规划短距离接近路线',
+      desc: '虚线从机器人前部滚刷直接连接至枯叶堆边缘；左上角概念小地图示意在障碍间选择较短路径。',
+      lbl: '子系统 · 路径规划',
+      val: '示意性局部路径规划（概念小地图；并非实时 GPS/北斗集群遥测）。'
+    },
+    {
+      id: 'collect',
+      label: '收集',
+      start: 4.2,
+      end: 7.4,
+      snap: 6.15,
+      status: '阶段 03 / 06 · 收集',
+      title: '行驶接触后将枯叶扫入机体',
+      desc: '履带首先将机器人稳步送至叶堆前——在全高前置白色滚刷物理接触叶堆之前，枯叶保持原位不被提前吸入。',
+      lbl: '子系统 · 履带与滚刷吸入',
+      val: '双层对称履带 + 前后全高滚刷机构；仅在滚刷真正触碰叶堆时启动扫入。'
+    },
+    {
+      id: 'shred',
+      label: '粉碎',
+      start: 7.4,
+      end: 9.6,
+      snap: 8.5,
+      status: '阶段 04 / 06 · 粉碎',
+      title: '内部剖面：双 8 齿粉碎腔',
+      desc: '扫入的干燥琥珀色枯叶进入明亮的 6061 铝合金腔体，经双 8 齿对转合金刀盘切割为细小干碎屑。',
+      lbl: '子系统 · 粉碎腔体',
+      val: '剖面动画展示收集到的枯叶如何连续送入对转刀盘粉碎腔。'
+    },
+    {
+      id: 'pulp',
+      label: '润浆',
+      start: 9.6,
+      end: 11.6,
+      snap: 10.6,
+      status: '阶段 05 / 06 · 润浆',
+      title: '顶部三喷嘴水雾润湿碎屑',
+      desc: '顶部三个细雾喷嘴向干燥碎屑均匀混入水分，使物料从干琥珀色碎屑转化为粘合的湿润橄榄绿叶泥。',
+      lbl: '子系统 · 喷雾润湿',
+      val: '加速湿润叶泥自然腐解属于工程目标，仍需多季节实地验证。'
+    },
+    {
+      id: 'discharge',
+      label: '排料',
+      start: 11.6,
+      end: 14.0,
+      snap: 13.1,
+      status: '阶段 06 / 06 · 排料',
+      title: '车体后下部底排湿润叶泥',
+      desc: '湿润橄榄绿叶泥从底盘后部下方直接排落至深棕色林地土壤上——无外置尾管——形成清晰的前后对比带。',
+      lbl: '结果 · 仅作目标说明',
+      val: '可减少清理路径上的松散干燥可燃物。并非成品堆肥，亦不能保证预防所有山火。'
+    }
+  ];
+
+  var I18N_PG = {
+    en: {
+      pause: 'Pause animation',
+      playAgain: 'Play again',
+      resume: 'Resume animation',
+      play: 'Play animation',
+      of: ' of '
+    },
+    zh: {
+      pause: '暂停动画',
+      playAgain: '再看一遍',
+      resume: '继续动画',
+      play: '播放动画',
+      of: ' / '
+    }
+  };
+
+  function getLang() { return window.__PG_LANG === 'zh' ? 'zh' : 'en'; }
+  var STAGES = getLang() === 'zh' ? STAGES_ZH : STAGES_EN;
 
   var $ = function (id) { return document.getElementById(id); };
   var statusEl = $('pg-status');
@@ -207,7 +302,7 @@
 
     if (scrubber) {
       scrubber.value = t.toFixed(2);
-      scrubber.setAttribute('aria-valuetext', STAGES[idx].label + ', ' + fmtTime(t) + ' of ' + fmtTime(TOTAL));
+      scrubber.setAttribute('aria-valuetext', STAGES[idx].label + ', ' + fmtTime(t) + I18N_PG[getLang()].of + fmtTime(TOTAL));
     }
     if (timeEl) timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(TOTAL);
 
@@ -432,11 +527,19 @@
 
   function setPlayLabel() {
     if (!playBtn) return;
-    if (playing) playBtn.textContent = 'Pause animation';
-    else if (t >= TOTAL - 0.05) playBtn.textContent = 'Play again';
-    else if (t > 0.05) playBtn.textContent = 'Resume animation';
-    else playBtn.textContent = 'Play animation';
+    var dict = I18N_PG[getLang()];
+    if (playing) playBtn.textContent = dict.pause;
+    else if (t >= TOTAL - 0.05) playBtn.textContent = dict.playAgain;
+    else if (t > 0.05) playBtn.textContent = dict.resume;
+    else playBtn.textContent = dict.play;
   }
+
+  window.addEventListener('langchange', function () {
+    STAGES = getLang() === 'zh' ? STAGES_ZH : STAGES_EN;
+    currentIdx = -1;
+    setPlayLabel();
+    renderAt(t);
+  });
 
   function stopLoop() {
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
